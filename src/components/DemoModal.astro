@@ -1,0 +1,66 @@
+---
+// Demo request modal. Opens from any [data-demo] element or the #demo hash; posts to /api/contact.
+// CSS: src/styles/demo-modal.css (emitted by BaseLayout when demoModal is set).
+---
+<div class="modal-overlay" id="demoModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <button class="modal-close" id="demoClose" aria-label="Close">&times;</button>
+    <div id="demoFormWrap">
+      <h3 id="demoTitle">Request a demo</h3>
+      <p class="modal-sub">Tell us about your boards and we will set up a walkthrough for your team.</p>
+      <form id="demoForm" novalidate>
+        <label>Name<input type="text" name="name" required autocomplete="name" /></label>
+        <label>Work email<input type="email" name="email" required autocomplete="email" /></label>
+        <label>Organization<input type="text" name="organization" autocomplete="organization" /></label>
+        <label>Role<select name="role"><option value="" disabled selected>Select your role...</option><option>Clerk / Recorder</option><option>Staff Liaison / Assistant</option><option>Board Member / Commissioner</option><option>IT / Security Leadership</option><option>City / County Administration</option><option>Other</option></select></label>
+        <label>What is your top priority for your boards?<textarea name="message" rows="3" required placeholder="e.g., onboarding, open meeting compliance, document management..."></textarea></label>
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="modal-submit" id="demoSubmit">Send request</button>
+        <p class="modal-status" id="demoStatus" role="status"></p>
+      </form>
+    </div>
+    <div class="modal-success" id="demoSuccess" hidden>
+      <div class="ms-check">&#10003;</div>
+      <h3>Thanks, your request is in.</h3>
+      <p>We will reply to the email you gave us shortly. You can also reach us directly at info@golocal.org.</p>
+      <button class="modal-submit" id="demoDone">Close</button>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function(){
+    const modal=document.getElementById('demoModal');
+    if(!modal) return;
+    const form=document.getElementById('demoForm');
+    const wrap=document.getElementById('demoFormWrap');
+    const statusEl=document.getElementById('demoStatus');
+    const submitBtn=document.getElementById('demoSubmit');
+    const successEl=document.getElementById('demoSuccess');
+    const titleEl=document.getElementById('demoTitle');
+    let lastFocus=null;
+    function openModal(e,label){ if(e) e.preventDefault(); lastFocus=document.activeElement; modal.hidden=false; document.body.classList.add('modal-open'); wrap.hidden=false; successEl.hidden=true; statusEl.textContent=''; if(label) titleEl.textContent=label; const f=form.querySelector('input[name=name]'); if(f) f.focus(); }
+    function closeModal(){ modal.hidden=true; document.body.classList.remove('modal-open'); form.reset(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); if(location.hash==='#demo') history.replaceState(null,'',location.pathname+location.search); }
+    document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('click',(e)=>openModal(e, el.getAttribute('data-demo')||'')));
+    document.getElementById('demoClose').addEventListener('click',closeModal);
+    document.getElementById('demoDone').addEventListener('click',closeModal);
+    modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && !modal.hidden) closeModal(); });
+    function openFromHash(){ if(location.hash==='#demo' && modal.hidden) openModal(null,'Request a demo'); }
+    openFromHash();
+    window.addEventListener('hashchange',openFromHash);
+    form.addEventListener('submit',async (e)=>{
+      e.preventDefault();
+      statusEl.textContent='';
+      const data=Object.fromEntries(new FormData(form).entries());
+      if(!data.name||!data.email||!data.message){ statusEl.textContent='Please fill in your name, email, and a short note.'; return; }
+      submitBtn.disabled=true; const orig=submitBtn.textContent; submitBtn.textContent='Sending...';
+      try{
+        const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        const j=await r.json().catch(()=>({}));
+        if(r.ok && j.ok){ wrap.hidden=true; successEl.hidden=false; }
+        else { statusEl.textContent=(j&&j.error)||'Could not send. Please email info@golocal.org directly.'; }
+      }catch(err){ statusEl.textContent='Network error. Please email info@golocal.org directly.'; }
+      finally{ submitBtn.disabled=false; submitBtn.textContent=orig; }
+    });
+  });
+</script>

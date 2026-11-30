@@ -1,0 +1,17 @@
+/* Legal document pages (privacy, terms): page CSS shared by both. */
+:root{
+    --maxw:820px;
+  }
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--warm-white);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .doc{max-width:var(--maxw);margin:0 auto;padding:56px 28px 80px}
+  .doc-title{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(2rem,4vw,2.7rem);color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+  .doc-meta{font-size:.95rem;color:var(--muted);margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+  .doc h2{font-size:1.28rem;font-weight:700;color:var(--navy);margin:38px 0 12px;letter-spacing:-.01em}
+  .doc h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:24px 0 8px}
+  .doc p{margin-bottom:14px;color:var(--ink)}
+  .doc ul{margin:0 0 16px;padding-left:24px}
+  .doc li{margin-bottom:8px;color:var(--ink)}
+  .doc-contact{margin-top:6px;line-height:1.7}
+  @media (max-width:620px){ .doc{padding:40px 22px 60px} }

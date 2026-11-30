@@ -1,55 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GoLocal | Software for local government boards and commissions</title>
-<link rel="icon" href="favicon.ico" sizes="any" />
-<link rel="icon" type="image/svg+xml" href="icon0.svg" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="apple-icon.png" />
-<meta name="description" content="GoLocal is the workspace local governments use to run their boards and commissions. Onboarding, meetings, documents, and communication in one place, built for the people who actually serve." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
-<style>
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="GoLocal | Software for local government boards and commissions"
+  description="GoLocal is the workspace local governments use to run their boards and commissions. Onboarding, meetings, documents, and communication in one place, built for the people who actually serve."
+  variant="home"
+  bodyId="top"
+  demoModal
+>
+<style is:inline slot="head">
   :root {
-    --navy:#034872; --navy-deep:#022f49; --amber:#FDA62B; --amber-warm:#FFB020; --coral:#F9795E;
-    --warm-white:#f7f4ef; --white:#fff; --ink:#16242e; --muted:#5d6c78;
-    --line:#e7e2d9; --line-cool:#e3eaf0;
     --tint-amber:#fff6e8; --tint-navy:#eef4f8; --tint-coral:#fdeee9; --tint-mint:#edf5f2;
     --radius:22px; --radius-sm:14px;
     --shadow-sm:0 2px 10px rgba(3,72,114,.06); --shadow-md:0 14px 40px rgba(3,72,114,.10); --shadow-lg:0 30px 70px rgba(3,72,114,.16);
     --maxw:1120px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
   body{font-family:"DM Sans",system-ui,sans-serif;background:var(--warm-white);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   h1,h2,h3{letter-spacing:-.022em;line-height:1.08;font-weight:700}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   .serif-accent{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500}
-  nav{position:sticky;top:0;z-index:60;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s,backdrop-filter .25s}
-  nav.scrolled{background:rgba(247,244,239,.82);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid rgba(231,226,217,.7)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center}
-  .brand-logo{height:30px;width:auto;display:block}
-  .foot-logo{height:30px;width:auto;display:block}
-  .mark{width:28px;height:28px;display:block}
-  .nav-right{display:flex;align-items:center;gap:22px}
-  .nav-link{font-weight:500;font-size:.96rem;color:var(--muted);transition:color .18s}
-  .nav-link:hover{color:var(--navy)}
-  .nav-cta{background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.94rem;transition:background .2s,transform .2s,box-shadow .2s}
-  .nav-cta:hover{background:var(--navy-deep);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-  .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;border:1px solid var(--line-cool);border-radius:12px;background:var(--white);cursor:pointer;padding:0}
-  .nav-toggle span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;margin:0 auto;transition:transform .2s,opacity .2s}
-  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .mobile-menu{display:none;flex-direction:column;padding:6px 28px 16px;background:rgba(247,244,239,.97);border-top:1px solid rgba(231,226,217,.7)}
-  .mobile-menu.open{display:flex}
-  .mobile-menu a{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid rgba(231,226,217,.6)}
-  .mobile-menu a:last-child{border-bottom:none}
   .hero{position:relative;padding:48px 0 76px;overflow:hidden}
   .hero::before{content:"";position:absolute;top:-240px;right:-160px;width:720px;height:720px;background:radial-gradient(circle at center,rgba(253,166,43,.20),rgba(249,121,94,.10) 42%,transparent 68%);pointer-events:none;z-index:0}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
@@ -179,12 +149,6 @@
   .final{background:var(--white);text-align:center}
   .final h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:16px}
   .final p{font-size:1.15rem;color:var(--muted);max-width:540px;margin:0 auto 32px}
-  footer{background:var(--navy-deep);color:rgba(247,244,239,.72);padding:54px 0 38px}
-  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:34px}
-  .foot-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.3rem;color:var(--warm-white)}
-  .foot-note{max-width:360px;font-size:.92rem;line-height:1.6}
-  .foot-contact a{color:var(--amber-warm);font-weight:600}
-  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.85rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
   .reveal.in{opacity:1;transform:none}
   /* brand: two-tone headline highlight */
@@ -206,53 +170,11 @@
     .aud-grid{grid-template-columns:1fr}
     section{padding:64px 0}
     .founder-card{padding:34px 26px}
-    .nav-link{display:none}
-    .nav-toggle{display:flex}
-    .nav-right{gap:14px}
-    .nav-cta{padding:9px 15px;font-size:.9rem}
-    .brand-logo{height:26px}
-    .foot-logo{height:26px}
     .onb-quiz{position:absolute !important;z-index:6;top:auto !important;left:auto !important;right:4px !important;bottom:-72px !important;width:158px !important;transform:scale(.85) !important;transform-origin:bottom right !important;margin:0 !important}
     .onb-quiz .q-extra{display:none}
     .onb-quiz > div:nth-last-child(3){margin-bottom:0 !important}
   }
-  .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(2,47,73,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
-  .modal-overlay[hidden]{display:none}
-  .modal-card{position:relative;width:100%;max-width:480px;background:var(--white);border-radius:22px;box-shadow:var(--shadow-lg);padding:34px 32px;max-height:92vh;overflow:auto}
-  .modal-close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:1.7rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
-  .modal-close:hover{color:var(--navy)}
-  .modal-card h3{font-size:1.5rem;color:var(--navy);margin-bottom:8px}
-  .modal-sub{font-size:.95rem;color:var(--muted);margin-bottom:22px;line-height:1.5}
-  #demoForm{display:flex;flex-direction:column;gap:14px}
-  #demoForm label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink)}
-  #demoForm input,#demoForm textarea,#demoForm select{font:inherit;font-size:.95rem;font-weight:400;color:var(--ink);padding:11px 13px;border:1px solid var(--line-cool);border-radius:11px;background:var(--warm-white);transition:border-color .15s,box-shadow .15s}
-  #demoForm select{appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23034872' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:16px}
-  #demoForm select:has(option[value=""]:checked){color:var(--muted)}
-  #demoForm input:focus,#demoForm textarea:focus,#demoForm select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(3,72,114,.12)}
-  #demoForm textarea{resize:vertical}
-  .hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
-  .modal-submit{margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
-  .modal-submit:hover{background:var(--navy-deep);transform:translateY(-1px)}
-  .modal-submit:disabled{opacity:.6;cursor:default;transform:none}
-  .modal-status{font-size:.86rem;color:var(--coral);min-height:1em;margin:0}
-  .modal-success{text-align:center;padding:10px 0 4px}
-  .modal-success .ms-check{width:52px;height:52px;border-radius:50%;background:var(--tint-mint);color:#1f9d6b;font-size:1.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
-  .modal-success p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom:20px}
-  body.modal-open{overflow:hidden}
 </style>
-</head>
-<body id="top">
-<nav>
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><img class="brand-logo" src="logo-dark.png" alt="GoLocal" /></a>
-    <div class="nav-right"><a class="nav-link" href="#how">How it works</a><a class="nav-link" href="#who">Who it serves</a><a class="nav-link" href="#faq">FAQ</a><a class="nav-cta" href="#contact" data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#how">How it works</a>
-    <a href="#who">Who it serves</a>
-    <a href="#faq">FAQ</a>
-  </div>
-</nav>
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -438,97 +360,8 @@
 <section class="final" id="contact">
   <div class="wrap"><h2>See it in action on <span class="hl-coral">your own boards.</span></h2><p>Request a short walkthrough to see how GoLocal handles onboarding, packets, and board communication in one place.</p><a class="btn-primary" href="#contact" data-demo="Get in touch">Get in touch</a></div>
 </section>
-<footer class="grain">
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <div class="foot-brand"><img class="foot-logo" src="logo-light.png" alt="GoLocal" /></div>
-        <p style="margin-top:14px;font-size:.92rem;max-width:300px;">Software for the people who serve local government boards and commissions.</p>
-      </div>
-      <div class="foot-contact"><p style="margin-bottom:6px;font-weight:600;color:var(--warm-white);">Contact</p><a href="mailto:info@golocal.org">info@golocal.org</a></div>
-    </div>
-    <div class="foot-bottom"><span>&copy; 2026 Go Local LLC. All rights reserved.</span><span><a href="/privacy" style="color:var(--amber-warm);font-weight:600">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/terms" style="color:var(--amber-warm);font-weight:600">Terms of Use</a></span></div>
-  </div>
-</footer>
-<script>
+<script is:inline slot="end">
   const obs=new IntersectionObserver((es)=>{es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach((el)=>obs.observe(el));
-  const navEl=document.querySelector('nav');
-  const onScroll=()=>{ if(navEl) navEl.classList.toggle('scrolled', window.scrollY>24); };
-  onScroll();
-  window.addEventListener('scroll', onScroll, {passive:true});
-  const navToggle=document.querySelector('.nav-toggle');
-  const mobileMenu=document.getElementById('mobileMenu');
-  if(navToggle&&mobileMenu){
-    navToggle.addEventListener('click',()=>{
-      const open=mobileMenu.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded',open?'true':'false');
-    });
-    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded','false');
-    }));
-  }
-  document.addEventListener('DOMContentLoaded', function(){
-    const modal=document.getElementById('demoModal');
-    if(!modal) return;
-    const form=document.getElementById('demoForm');
-    const wrap=document.getElementById('demoFormWrap');
-    const statusEl=document.getElementById('demoStatus');
-    const submitBtn=document.getElementById('demoSubmit');
-    const successEl=document.getElementById('demoSuccess');
-    const titleEl=document.getElementById('demoTitle');
-    let lastFocus=null;
-    function openModal(e,label){ if(e) e.preventDefault(); lastFocus=document.activeElement; modal.hidden=false; document.body.classList.add('modal-open'); wrap.hidden=false; successEl.hidden=true; statusEl.textContent=''; if(label) titleEl.textContent=label; const f=form.querySelector('input[name=name]'); if(f) f.focus(); }
-    function closeModal(){ modal.hidden=true; document.body.classList.remove('modal-open'); form.reset(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); if(location.hash==='#demo') history.replaceState(null,'',location.pathname+location.search); }
-    document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('click',(e)=>openModal(e, el.getAttribute('data-demo')||'')));
-    document.getElementById('demoClose').addEventListener('click',closeModal);
-    document.getElementById('demoDone').addEventListener('click',closeModal);
-    modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });
-    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && !modal.hidden) closeModal(); });
-    function openFromHash(){ if(location.hash==='#demo' && modal.hidden) openModal(null,'Request a demo'); }
-    openFromHash();
-    window.addEventListener('hashchange',openFromHash);
-    form.addEventListener('submit',async (e)=>{
-      e.preventDefault();
-      statusEl.textContent='';
-      const data=Object.fromEntries(new FormData(form).entries());
-      if(!data.name||!data.email||!data.message){ statusEl.textContent='Please fill in your name, email, and a short note.'; return; }
-      submitBtn.disabled=true; const orig=submitBtn.textContent; submitBtn.textContent='Sending...';
-      try{
-        const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-        const j=await r.json().catch(()=>({}));
-        if(r.ok && j.ok){ wrap.hidden=true; successEl.hidden=false; }
-        else { statusEl.textContent=(j&&j.error)||'Could not send. Please email info@golocal.org directly.'; }
-      }catch(err){ statusEl.textContent='Network error. Please email info@golocal.org directly.'; }
-      finally{ submitBtn.disabled=false; submitBtn.textContent=orig; }
-    });
-  });
 </script>
-<div class="modal-overlay" id="demoModal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
-    <button class="modal-close" id="demoClose" aria-label="Close">&times;</button>
-    <div id="demoFormWrap">
-      <h3 id="demoTitle">Request a demo</h3>
-      <p class="modal-sub">Tell us about your boards and we will set up a walkthrough for your team.</p>
-      <form id="demoForm" novalidate>
-        <label>Name<input type="text" name="name" required autocomplete="name" /></label>
-        <label>Work email<input type="email" name="email" required autocomplete="email" /></label>
-        <label>Organization<input type="text" name="organization" autocomplete="organization" /></label>
-        <label>Role<select name="role"><option value="" disabled selected>Select your role...</option><option>Clerk / Recorder</option><option>Staff Liaison / Assistant</option><option>Board Member / Commissioner</option><option>IT / Security Leadership</option><option>City / County Administration</option><option>Other</option></select></label>
-        <label>What is your top priority for your boards?<textarea name="message" rows="3" required placeholder="e.g., onboarding, open meeting compliance, document management..."></textarea></label>
-        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button type="submit" class="modal-submit" id="demoSubmit">Send request</button>
-        <p class="modal-status" id="demoStatus" role="status"></p>
-      </form>
-    </div>
-    <div class="modal-success" id="demoSuccess" hidden>
-      <div class="ms-check">&#10003;</div>
-      <h3>Thanks, your request is in.</h3>
-      <p>We will reply to the email you gave us shortly. You can also reach us directly at info@golocal.org.</p>
-      <button class="modal-submit" id="demoDone">Close</button>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+</BaseLayout>
