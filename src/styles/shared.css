@@ -1,0 +1,9 @@
+/* Shared by every page: brand tokens and reset (identical on all original pages). */
+:root {
+    --navy:#034872; --navy-deep:#022f49; --amber:#FDA62B; --amber-warm:#FFB020; --coral:#F9795E;
+    --warm-white:#f7f4ef; --white:#fff; --ink:#16242e; --muted:#5d6c78;
+    --line:#e7e2d9; --line-cool:#e3eaf0;
+    --shadow-sm:0 2px 10px rgba(3,72,114,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}

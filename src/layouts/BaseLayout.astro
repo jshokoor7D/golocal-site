@@ -1,0 +1,59 @@
+---
+// Page shell used by every page: <head>, shared CSS, header, footer, and (optionally) the demo modal.
+//
+// CSS is emitted inline in <head>, verbatim, and only the pieces a page uses.
+// (Astro would otherwise put the CSS of every imported component on every page,
+// and the home and legal header/footer rules use the same selectors.)
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import DemoModal from '../components/DemoModal.astro';
+import sharedCss from '../styles/shared.css?raw';
+import headerHomeCss from '../styles/header-home.css?raw';
+import headerLegalCss from '../styles/header-legal.css?raw';
+import footerHomeCss from '../styles/footer-home.css?raw';
+import footerLegalCss from '../styles/footer-legal.css?raw';
+import demoModalCss from '../styles/demo-modal.css?raw';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which header and footer to use: the homepage ones or the legal-page ones. */
+  variant: 'home' | 'legal';
+  /** id on <body> (the homepage uses "top" as the logo link target). */
+  bodyId?: string;
+  /** Include the demo request modal (homepage only today). */
+  demoModal?: boolean;
+}
+const { title, description, variant, bodyId, demoModal = false } = Astro.props;
+const css = [
+  sharedCss,
+  variant === 'home' ? headerHomeCss : headerLegalCss,
+  variant === 'home' ? footerHomeCss : footerLegalCss,
+  demoModal ? demoModalCss : null,
+].filter(Boolean);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="icon0.svg" />
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="apple-icon.png" />
+<meta name="description" content={description} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+{css.map((c) => <style is:inline set:html={c}></style>)}
+<slot name="head" />
+</head>
+<body id={bodyId}>
+<SiteHeader variant={variant} />
+<slot />
+<SiteFooter variant={variant} />
+<slot name="end" />
+{demoModal && <DemoModal />}
+</body>
+</html>

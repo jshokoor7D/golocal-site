@@ -1,0 +1,47 @@
+---
+// Site header. variant="home": sticky nav with section links, demo button and mobile menu.
+// variant="legal": simple bar with logo and "Back to home" (privacy, terms).
+// CSS: src/styles/header-home.css, src/styles/header-legal.css (emitted by BaseLayout).
+interface Props { variant: 'home' | 'legal' }
+const { variant } = Astro.props;
+---
+{variant === 'home' ? (
+<Fragment>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><img class="brand-logo" src="logo-dark.png" alt="GoLocal" /></a>
+    <div class="nav-right"><a class="nav-link" href="#how">How it works</a><a class="nav-link" href="#who">Who it serves</a><a class="nav-link" href="#faq">FAQ</a><a class="nav-cta" href="#contact" data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how">How it works</a>
+    <a href="#who">Who it serves</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+<script is:inline>
+  const navEl=document.querySelector('nav');
+  const onScroll=()=>{ if(navEl) navEl.classList.toggle('scrolled', window.scrollY>24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+  const navToggle=document.querySelector('.nav-toggle');
+  const mobileMenu=document.getElementById('mobileMenu');
+  if(navToggle&&mobileMenu){
+    navToggle.addEventListener('click',()=>{
+      const open=mobileMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }));
+  }
+</script>
+</Fragment>
+) : (
+<nav class="legal-nav">
+  <div class="inner">
+    <a href="/"><img src="logo-dark.png" alt="GoLocal" /></a>
+    <a class="back" href="/">Back to home</a>
+  </div>
+</nav>
+)}
