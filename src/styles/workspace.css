@@ -1,0 +1,140 @@
+/* Homepage: "The member workspace" section (src/components/home/WorkspaceSection.astro).
+   A fixed 960x680 composition (computer view + overlapping phone view + callout).
+   >=1040px: full size. 700-1039px: the whole stage scales down. <700px: phone view only,
+   with the callout as a line of text above it.
+   Amber: only the "New task" icon (.tone-amber) and the GoLocal logo image. */
+.workspace{background:var(--white)}
+.workspace .sec-head{margin-bottom:0}
+.ws-callout-line{display:none}
+
+/* --- stage and scaling --- */
+.ws-fit{--s:1;width:calc(960px * var(--s));height:calc(680px * var(--s));margin:76px auto 0}
+.ws-stage{position:relative;width:960px;height:680px;transform:scale(var(--s));transform-origin:top left;font-size:12px;line-height:1.45;color:var(--ink)}
+.ws-stage svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:1039px){ .ws-fit{--s:.85;margin-top:calc(76px * .85)} }
+@media (max-width:899px){ .ws-fit{--s:.66;margin-top:calc(76px * .66)} }
+
+/* --- callout --- */
+.ws-callout{position:absolute;left:58px;top:-58px;display:flex;align-items:flex-start;gap:4px;z-index:3}
+.ws-arrow{margin-top:14px;stroke:var(--coral-deep) !important}
+.ws-note{background:var(--white);border:1px solid var(--line-tint);border-radius:14px;padding:10px 14px;box-shadow:0 14px 34px rgba(3,72,114,.14);font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* --- shared bits --- */
+.ws-av{width:26px;height:26px;border-radius:50%;font-size:9.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.av-coral{background:var(--tint-coral);color:var(--coral-deep)}
+.av-navy{background:#e3edf4;color:var(--navy)}
+.av-teal{background:#d9f3f7;color:#1b6f7d}
+.ws-card{background:var(--white);border:1px solid var(--line-cool);border-radius:12px;padding:10px 14px}
+.ws-card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.ws-card-h .link{font-size:11px;font-weight:600}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot-coral{background:var(--coral)} .dot-coral-deep{background:var(--coral-deep)} .dot-navy{background:var(--navy)} .dot-green{background:#2f9e6e}
+.ws-tag{font-size:9.5px;font-weight:600;color:var(--navy);background:var(--tint-navy);padding:1px 5px;border-radius:4px}
+.ws-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ws-ic svg{width:15px;height:15px}
+.ws-ic.round{border-radius:50%}
+.tone-navy{background:#e3edf4;color:var(--navy)}
+.tone-amber{background:#fff4e0;color:#e0900a}   /* approved exception: amber "New task" icon */
+.tone-coral{background:var(--tint-coral);color:var(--coral-deep)}
+.ws-msg{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f6}
+.ws-msg:last-child{border-bottom:0}
+.ws-msg .body{min-width:0}
+.ws-msg .who{font-size:11.5px;font-weight:700}
+.ws-msg .txt{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-msg .txt.muted{color:var(--muted);font-size:10.5px}
+.ws-date{width:34px;text-align:center;border-radius:8px;background:#eef2f6;padding:3px 0;flex:none}
+.ws-date .m{font-size:9px;font-weight:700;color:var(--navy);text-transform:uppercase}
+.ws-date .d{font-size:15px;font-weight:700;line-height:1.1}
+.ws-date.next{background:var(--tint-coral)}
+.ws-date.next .m{color:var(--coral-deep)}
+.ws-meet{border:1px solid var(--line-cool);border-radius:10px;padding:9px 10px}
+.ws-meet + .ws-meet{margin-top:8px}
+.ws-meet.flat{border:0;padding:4px 0 2px}
+.ws-meet .row{display:flex;gap:9px;align-items:center}
+.ws-meet .t{font-size:12px;font-weight:700}
+.ws-meet .s{font-size:10.5px;color:var(--muted)}
+.ws-meet .docs{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid #eef2f6}
+.ws-meet .docs span{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--navy);font-weight:600}
+.ws-meet .docs svg{width:12px;height:12px}
+.ws-meet .docs .ok{font-size:10px;color:#1f6b54;font-weight:700;margin-top:2px}
+
+/* --- computer view --- */
+.ws-desktop{position:absolute;left:0;top:0;width:780px;height:620px;display:flex;overflow:hidden;background:var(--white);border:1px solid var(--line-tint);border-radius:var(--radius);box-shadow:var(--shadow-md)}
+.ws-side{width:180px;flex:none;background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:2px;color:#fff}
+.ws-logo{height:20px;width:auto;align-self:flex-start;margin:2px 4px 16px}
+.ws-me{display:flex;align-items:center;gap:8px;margin:0 4px 14px}
+.ws-me .nm{font-size:12px;font-weight:700;line-height:1.3}
+.ws-me .sb{font-size:10.5px;color:rgba(255,255,255,.75);line-height:1.35}
+.ws-navlabel{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.75);margin:0 6px 6px}
+.ws-nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:13px;font-weight:500}
+.ws-nav svg{width:15px;height:15px}
+.ws-nav.active{font-weight:700;background:rgba(255,255,255,.12);box-shadow:inset 3px 0 0 #fff}
+.ws-main{flex:1;min-width:0;background:#f6f8fa;display:flex;flex-direction:column}
+.ws-top{background:var(--white);border-bottom:1px solid var(--line-cool);padding:12px 18px}
+.ws-hello{font-size:18px;font-weight:700;line-height:1.3}
+.ws-sub{font-size:11px;color:var(--muted)}
+.ws-body{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.ws-stats{display:flex;background:var(--white);border:1px solid var(--line-cool);border-radius:12px}
+.ws-stat{flex:1;padding:12px 14px}
+.ws-stat + .ws-stat{border-left:1px solid var(--line-cool)}
+.ws-stat .k{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.ws-stat .k svg{width:13px;height:13px;color:var(--navy)}
+.ws-stat .v{display:flex;align-items:baseline;gap:6px;margin-top:6px;white-space:nowrap}
+.ws-stat .v b{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+.ws-stat .v span{font-size:11px;color:var(--muted)}
+.ws-actions{display:flex;gap:8px}
+.ws-action{flex:1;background:var(--white);border:1px solid var(--line-cool);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.ws-action .t{font-size:12.5px;font-weight:700;line-height:1.3}
+.ws-action .s{font-size:10.5px;color:var(--muted)}
+.ws-cols{display:flex;gap:10px;align-items:flex-start}
+.ws-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ws-col-wide{flex:1.15}
+.ws-col:not(.ws-col-wide) .ws-card{padding:10px 12px}
+.ws-task{display:flex;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid #eef2f6}
+.ws-task:last-child{border-bottom:0}
+.ws-task .box{width:13px;height:13px;border-radius:50%;border:1.5px solid #b8c6d2;flex:none}
+.ws-task .body{flex:1;min-width:0}
+.ws-task .t{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-task .s{font-size:10px;color:var(--muted)}
+.ws-task .due{font-size:10.5px;font-weight:600;color:var(--muted)}
+.ws-task .due.soon{color:var(--coral-deep)}
+.ws-liaison{display:flex;gap:8px;align-items:center}
+.ws-liaison .body{flex:1;min-width:0}
+.ws-liaison .who{font-size:11.5px;font-weight:700}
+.ws-liaison .s{font-size:10px;color:var(--muted)}
+.ws-liaison .btn{background:var(--navy);color:#fff;font-size:10px;font-weight:700;padding:5px 9px;border-radius:7px}
+
+/* --- phone view --- */
+.ws-phone{position:absolute;right:0;top:40px;width:290px;height:620px;border-radius:42px;background:#0f2433;padding:10px;box-shadow:var(--shadow-lg);z-index:2}
+.ws-screen{width:100%;height:100%;border-radius:33px;background:#f6f8fa;overflow:hidden;display:flex;flex-direction:column}
+.ws-pbar{background:var(--navy);padding:30px 12px 10px;display:flex;align-items:center;gap:8px;color:#fff}
+.ws-pbtn{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;flex:none}
+.ws-pbtn svg{width:14px;height:14px}
+.ws-plogo{flex:1;display:flex;align-items:center}
+.ws-plogo img{height:18px;width:auto}
+.ws-pbar .ws-av{width:28px;height:28px}
+.ws-pbody{padding:12px 12px 0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.ws-pbody .ws-card{border-radius:14px;padding:10px 12px}
+.ws-pdate{font-size:11px;color:var(--muted);margin-bottom:-10px}
+.ws-phello{font-size:19px;font-weight:700;line-height:1.35}
+.ws-board{display:flex;gap:10px;align-items:center}
+.ws-board .bic{width:32px;height:32px;border-radius:9px;background:#eef2f6;color:var(--navy);display:grid;place-items:center;flex:none}
+.ws-board .bic svg{width:16px;height:16px}
+.ws-board .t{font-size:13px;font-weight:700}
+.ws-board .s{font-size:10.5px;color:var(--muted);line-height:1.35}
+.ws-tiles{display:flex;gap:6px}
+.ws-tile{flex:1;background:var(--white);border:1px solid var(--line-cool);border-radius:14px;padding:8px 4px;text-align:center;font-size:11px;font-weight:700}
+.ws-tile .ws-ic{display:inline-grid;margin-bottom:5px}
+.ws-tabs{background:var(--white);border-top:1px solid var(--line-cool);display:flex;padding:0 4px 14px}
+.ws-tab{flex:1;text-align:center;font-size:9.5px;font-weight:500;color:var(--muted);padding-top:7px;border-top:2px solid transparent}
+.ws-tab svg{width:16px;height:16px}
+.ws-tab.active{color:var(--navy);font-weight:700;border-top-color:var(--navy)}
+
+/* --- phones: phone view only, callout as text --- */
+@media (max-width:699px){
+  .ws-callout-line{display:block;text-align:center;margin:36px 0 0;font-size:.95rem;font-weight:700;color:var(--navy)}
+  .ws-fit{--s:1;width:290px;height:620px;margin:16px auto 0}
+  .ws-stage{width:290px;height:620px}
+  .ws-callout,.ws-desktop{display:none}
+  .ws-phone{right:auto;left:0;top:0}
+}
