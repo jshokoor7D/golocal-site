@@ -3,6 +3,8 @@
   --navy:#034872; --navy-deep:#022f49; --coral:#F9795E;
   --coral-text:#c2492f;   /* coral for small text on white */
   --coral-deep:#b43f27;   /* coral for small text on tints and pills: eyebrows, coral pills (AA on white, navy tint, coral tint) */
+  --coral-heading:#E2553A; /* coral for large heading highlights on light backgrounds (3:1+ on white, hero gradient, navy tint) */
+  --coral-light:#FFAB98;  /* coral for small text on navy (4.5:1+ on navy and navy cards) */
   --white:#fff; --ink:#16242e; --muted:#5d6c78;
   --line-cool:#e3eaf0;    /* lines on white */
   --line-tint:#dbe6ee;    /* card borders on navy-tint sections */

@@ -18,7 +18,7 @@
   .modal-submit{font-family:inherit;margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
   .modal-submit:hover{background:var(--navy-deep);transform:translateY(-1px)}
   .modal-submit:disabled{opacity:.6;cursor:default;transform:none}
-  .modal-status{font-size:.86rem;color:var(--coral);min-height:1em;margin:0}
+  .modal-status{font-size:.86rem;color:var(--coral-deep);min-height:1em;margin:0}
   .modal-success{text-align:center;padding:10px 0 4px}
   .modal-success .ms-check{width:52px;height:52px;border-radius:50%;background:var(--tint-mint);color:#1f9d6b;font-size:1.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
   .modal-success p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom:20px}

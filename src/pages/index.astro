@@ -45,7 +45,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .card-mini .label{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
   .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
   .progress-row .v{font-size:.82rem;font-weight:600;color:var(--navy)}
-  .progress-row .c{font-size:.78rem;color:var(--coral);font-weight:600}
+  .progress-row .c{font-size:.78rem;color:var(--coral-deep);font-weight:600}
   .bar{height:8px;border-radius:999px;background:#eef2f6;overflow:hidden}
   .bar i{display:block;height:100%;width:67%;border-radius:999px}
   .hero .bar i{background:linear-gradient(90deg,var(--amber),var(--amber-warm))}
@@ -54,7 +54,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .doc-row .chip svg{width:13px;height:13px;stroke:var(--navy)}
   .meet{display:flex;align-items:center;gap:12px}
   .meet .date{text-align:center;background:var(--tint-coral);border-radius:10px;padding:7px 11px}
-  .meet .date .m{font-size:.62rem;font-weight:700;color:var(--coral);text-transform:uppercase}
+  .meet .date .m{font-size:.62rem;font-weight:700;color:var(--coral-deep);text-transform:uppercase}
   .meet .date .day{font-size:1.1rem;font-weight:700;color:var(--navy);line-height:1}
   .meet .mt{font-size:.86rem;font-weight:600;color:var(--navy)}
   .meet .ms{font-size:.76rem;color:var(--muted)}
@@ -107,7 +107,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .fv-msg .reply{background:#fff;border:1px solid var(--line-cool);border-radius:14px;padding:11px 14px;margin-left:26px}
   .fv-msg .reply .who{font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:3px}
   .fv-msg .reply .txt{font-size:.84rem;color:var(--ink)}
-  .fv-msg .lock{margin-top:13px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:#1f9d6b;font-weight:600}
+  .fv-msg .lock{margin-top:13px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:#1f6b54;font-weight:600}
   .fv-msg .lock svg{width:15px;height:15px;stroke:#1f9d6b}
   /* status tags used in the new mocks */
   .stag{display:inline-block;font-size:.66rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.4}
@@ -157,7 +157,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .auds .sec-head h2 .hl-coral{color:var(--coral)}
   .aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .aud{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px 28px}
-  .aud .tag{font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;display:inline-block;color:var(--coral)}
+  .aud .tag{font-weight:700;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px;display:inline-block;color:var(--coral-light)}
   .aud .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
   .aud .ic svg{width:26px;height:26px;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .aud .ic{background:rgba(255,255,255,.08)} .aud .ic svg{stroke:#fff}
@@ -171,7 +171,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .founder-card::before{content:"";position:absolute;bottom:-120px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(249,121,94,.10),transparent 66%)}
   .founder-card .eyebrow{color:var(--coral-deep);display:block;margin-bottom:16px;position:relative}
   .founder-card h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:18px;position:relative;color:var(--navy)}
-  .founder-card h2 .hl{color:var(--coral)}
+  .founder-card h2 .hl{color:var(--coral-heading)}
   .founder-card p.lead{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:600;color:var(--navy);margin-bottom:20px;position:relative}
   .founder-card p{font-size:1.08rem;color:var(--muted);margin-bottom:15px;position:relative}
   /* faq */
@@ -193,7 +193,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
   .reveal.in{opacity:1;transform:none}
   /* brand: two-tone headline highlight */
-  .hl-coral{color:var(--coral)}
+  .hl-coral{color:var(--coral-heading)}
   /* founder corner accent (CIVIC-guide tab motif) */
   .founder-card .corner{position:absolute;top:0;left:54px;width:62px;height:6px;background:var(--coral);border-radius:0 0 7px 7px;z-index:1}
   @media (max-width:940px){
@@ -233,7 +233,7 @@ import workspaceCss from '../styles/workspace.css?raw';
         <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="title">Housing Commission workspace</span></div>
         <div class="mock-body">
           <div class="mock-head"><span class="bname">Housing Commission</span><span class="seal">County</span></div>
-          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#F9795E">RB</span><span style="background:#FDA62B">JL</span><span style="background:#1f9d6b">AO</span><span style="background:#7a6cc4">+3</span></div>
+          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#b43f27">RB</span><span style="background:#FDA62B;color:var(--navy-deep)">JL</span><span style="background:#1f6b54">AO</span><span style="background:#6a5bb5">+3</span></div>
           <div class="card-mini"><div class="label">Onboarding</div><div class="progress-row"><span class="v">New member setup</span><span class="c">4 of 6</span></div><div class="bar"><i></i></div></div>
           <div class="card-mini"><div class="label">Next meeting</div>
             <div class="meet"><div class="date"><div class="m">Jun</div><div class="day">18</div></div><div><div class="mt">Regular Session</div><div class="ms">2 documents attached</div></div></div>
@@ -256,7 +256,7 @@ import workspaceCss from '../styles/workspace.css?raw';
         <div style="display:flex;gap:22px;margin-bottom:14px">
           <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Avg attendance</div><div style="font-size:1.25rem;font-weight:700;color:#1f9d6b">87%</div></div>
           <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Quorum</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy)">96%</div></div>
-          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Open seats</div><div style="font-size:1.25rem;font-weight:700;color:var(--coral)">3</div></div>
+          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Open seats</div><div style="font-size:1.25rem;font-weight:700;color:var(--coral-heading)">3</div></div>
         </div>
         <div style="font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Attendance over time, all boards</div>
         <svg viewBox="0 0 320 96" width="100%" style="display:block" fill="none" font-family="DM Sans, sans-serif">
@@ -297,12 +297,12 @@ import workspaceCss from '../styles/workspace.css?raw';
     <div class="prow reveal">
       <div class="ptext"><div class="plabel pl-violet">Meetings</div><h3>Organize Every Meeting in One Place</h3><p class="fix">Your board's meetings live in their own space, separate from your work and personal calendars. Members get the agenda and packet in their dashboard, see what to review beforehand, and confirm whether they will attend. Staff track quorum ahead of time and keep a clean attendance record afterward.</p></div>
       <div class="fvisual" style="padding-bottom:72px">
-        <div class="mock-head" style="margin-bottom:16px"><span class="bname">Regular Session</span><span class="seal" style="background:var(--tint-coral);color:var(--coral)">June 18, 7:00 PM</span></div>
+        <div class="mock-head" style="margin-bottom:16px"><span class="bname">Regular Session</span><span class="seal" style="background:var(--tint-coral);color:var(--coral-deep)">June 18, 7:00 PM</span></div>
         <div class="card-mini" style="margin-bottom:12px"><div class="label">Meeting packet</div>
           <div class="doc-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Agenda - June 18.pdf</div>
           <div class="doc-row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Staff memo - rezoning.pdf</div>
         </div>
-        <div class="card-mini"><div class="label">Attendance</div><div class="progress-row"><span class="v">Confirmed for this meeting</span><span class="c" style="color:#1f9d6b">7 of 9</span></div><div class="bar"><i style="width:78%;background:linear-gradient(90deg,#1f9d6b,#34c98a)"></i></div></div>
+        <div class="card-mini"><div class="label">Attendance</div><div class="progress-row"><span class="v">Confirmed for this meeting</span><span class="c" style="color:#1f6b54">7 of 9</span></div><div class="bar"><i style="width:78%;background:linear-gradient(90deg,#1f9d6b,#34c98a)"></i></div></div>
         <div style="position:absolute;left:16px;bottom:-16px;width:236px;background:#fff;border:1px solid var(--line-cool);border-radius:14px;box-shadow:var(--shadow-md);transform:rotate(0deg);padding:12px 16px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><span style="font-size:.66rem;font-weight:700;letter-spacing:.05em;color:var(--coral-text)">YOUR TASK</span><span style="font-size:.62rem;font-weight:700;color:var(--coral-deep);background:var(--tint-coral);padding:2px 9px;border-radius:999px">Due Jun 17</span></div>
           <div style="display:flex;align-items:center;gap:10px"><span style="width:15px;height:15px;border-radius:4px;border:2px solid var(--navy);flex:none"></span><span style="font-size:.84rem;font-weight:600;color:var(--ink)">Review the May 21 minutes</span></div>
@@ -325,7 +325,7 @@ import workspaceCss from '../styles/workspace.css?raw';
           <div style="display:flex;align-items:center;gap:11px;padding:9px 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="flex:1;font-size:.86rem;color:var(--ink)">May 21 minutes</span><span style="font-size:.72rem;font-weight:700;color:var(--muted)">PDF</span></div>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#F9795E">RB</span><span style="background:#c2492f">JL</span><span style="background:#1f9d6b">AO</span><span style="background:#7a6cc4">+5</span></div>
+          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#b43f27">RB</span><span style="background:#c2492f">JL</span><span style="background:#1f6b54">AO</span><span style="background:#6a5bb5">+5</span></div>
           <span style="font-size:.78rem;font-weight:600;color:var(--navy)">Shared with all 9 members</span>
         </div>
       </div>
@@ -393,7 +393,7 @@ import workspaceCss from '../styles/workspace.css?raw';
 <WorkspaceSection />
 <section class="auds grain" id="who" style="background:var(--navy)">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow" style="color:var(--coral)">Who it serves</span><h2>Built for everyone who <span class="hl-coral">keeps a board running.</span></h2></div>
+    <div class="sec-head"><span class="eyebrow" style="color:var(--coral-light)">Who it serves</span><h2>Built for everyone who <span class="hl-coral">keeps a board running.</span></h2></div>
     <div class="aud-grid">
       <div class="aud reveal">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
