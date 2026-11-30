@@ -15,7 +15,7 @@
   #demoForm input:focus,#demoForm textarea:focus,#demoForm select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(3,72,114,.12)}
   #demoForm textarea{resize:vertical}
   .hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
-  .modal-submit{margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
+  .modal-submit{font-family:inherit;margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
   .modal-submit:hover{background:var(--navy-deep);transform:translateY(-1px)}
   .modal-submit:disabled{opacity:.6;cursor:default;transform:none}
   .modal-status{font-size:.86rem;color:var(--coral);min-height:1em;margin:0}
