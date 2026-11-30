@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkspaceSection from '../components/home/WorkspaceSection.astro';
+import workspaceCss from '../styles/workspace.css?raw';
 ---
 <BaseLayout
   title="GoLocal | Software for local government boards and commissions"
@@ -13,12 +15,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   body{overflow-x:hidden}
   h1,h2,h3{letter-spacing:-.022em;line-height:1.08;font-weight:700}
-  .serif-accent{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500}
   .hero{position:relative;margin-top:-72px;padding:120px 0 76px;overflow:hidden;background:linear-gradient(180deg,var(--hero-top) 0%,var(--white) 100%)}
   .hero::before{content:"";position:absolute;top:-168px;right:-160px;width:720px;height:720px;background:radial-gradient(circle at center,rgba(253,166,43,.20),rgba(249,121,94,.10) 42%,transparent 68%);pointer-events:none;z-index:0}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
   .hero h1{font-size:clamp(2.7rem,5.4vw,4.35rem);color:var(--navy);margin-bottom:22px;letter-spacing:-.02em}
-  .hero h1 .serif-accent{color:var(--coral)}
   .hero p.sub{font-size:clamp(1.08rem,1.6vw,1.24rem);color:var(--muted);max-width:540px;margin-bottom:30px}
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .btn-primary{background:var(--navy);color:#fff;padding:14px 28px;border-radius:999px;font-weight:700;font-size:1rem;box-shadow:0 10px 26px rgba(3,72,114,.22);transition:transform .2s,box-shadow .2s}
@@ -108,6 +108,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .fv-msg .reply .txt{font-size:.84rem;color:var(--ink)}
   .fv-msg .lock{margin-top:13px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:#1f9d6b;font-weight:600}
   .fv-msg .lock svg{width:15px;height:15px;stroke:#1f9d6b}
+  /* status tags used in the new mocks */
+  .stag{display:inline-block;font-size:.66rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;line-height:1.4}
+  .stag-ok{color:#1f6b54;background:#e6f4ef}
+  .stag-review{color:var(--navy);background:var(--tint-navy)}
+  .stag-late{color:var(--coral-deep);background:var(--tint-coral)}
+  /* appointments: stage columns */
+  /* the four stage columns need a little more width than half the row */
+  .prow.prow-wide{grid-template-columns:.82fr 1.18fr}
+  .fv-appts{padding:16px}
+  .fv-appts .mock-head{margin-bottom:12px}
+  .ap-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .ap-col{background:#f6f9fb;border-radius:12px;padding:9px 6px}
+  .ap-col-h{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 3px 8px}
+  .ap-card{background:var(--white);border:1px solid var(--line-cool);border-radius:10px;padding:8px 7px;display:flex;gap:7px;align-items:center;margin-bottom:6px}
+  @media (min-width:941px) and (max-width:1119px){ .ap-cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .ap-av{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.58rem;font-weight:700;color:#fff}
+  .ap-card .n{font-size:.76rem;font-weight:600;color:var(--navy);line-height:1.3}
+  .ap-card .w{font-size:.68rem;color:var(--muted);line-height:1.3}
+  /* records: tracked document with floating notes */
+  .fv-records{padding:0;overflow:visible}
+  .rec-panel{position:relative;background:#e3edf4;border-radius:var(--radius);padding:28px 40px 64px}
+  .rec-card{background:var(--white);border:1px solid var(--line-tint);border-radius:16px;box-shadow:var(--shadow-md);padding:18px 20px}
+  .rec-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .rec-card .ttl{font-weight:700;color:var(--navy);font-size:.94rem}
+  .rec-card .cnt{font-size:.75rem;font-weight:700;color:var(--navy);white-space:nowrap}
+  .rec-card .sub{font-size:.72rem;color:var(--muted);margin:2px 0 10px}
+  .rec-card .bar{height:6px;margin-bottom:6px;background:var(--line-cool)}
+  .rec-card .bar i{width:73%;background:var(--navy)}
+  .rec-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f6}
+  .rec-row:last-child{border-bottom:0}
+  .rec-row .av{width:26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--navy);font-size:.6rem;font-weight:700;display:grid;place-items:center;flex:none}
+  .rec-row .nm{flex:1;font-size:.82rem;font-weight:600;color:var(--ink)}
+  .rec-note{position:absolute;display:flex;gap:8px;align-items:center;border-radius:12px;padding:10px 14px}
+  .rec-note svg{width:14px;height:14px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rec-remind{left:14px;bottom:22px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:600;box-shadow:0 14px 30px rgba(3,72,114,.25)}
+  .rec-remind svg{stroke:#fff}
+  .rec-filed{right:14px;top:238px;background:var(--white);border:1px solid var(--line-tint);border-radius:14px;box-shadow:0 16px 36px rgba(3,72,114,.16);gap:10px}
+  .rec-filed .tk{width:28px;height:28px;border-radius:8px;background:#e6f4ef;display:grid;place-items:center;flex:none}
+  .rec-filed svg{stroke:#1f6b54;width:15px;height:15px}
+  .rec-filed .ft{font-size:.78rem;font-weight:700;color:var(--navy);line-height:1.3}
+  .rec-filed .fs{font-size:.69rem;color:var(--muted);line-height:1.3}
   /* audiences */
   .auds{background:var(--navy);color:#fff}
   .auds .sec-head h2{color:#fff}
@@ -159,14 +200,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .mock-stage{max-width:460px}
     .prow,.prow.flip .ptext{grid-template-columns:1fr;order:0}
     .prow{gap:26px}
+    .prow.prow-wide{grid-template-columns:1fr}
     .aud-grid{grid-template-columns:1fr}
     section{padding:64px 0}
     .founder-card{padding:34px 26px}
     .onb-quiz{position:absolute !important;z-index:6;top:auto !important;left:auto !important;right:4px !important;bottom:-72px !important;width:158px !important;transform:scale(.85) !important;transform-origin:bottom right !important;margin:0 !important}
     .onb-quiz .q-extra{display:none}
     .onb-quiz > div:nth-last-child(3){margin-bottom:0 !important}
+    /* keep the hero "8 of 9 opened" card inside the screen */
+    .float-badge{left:12px}
+  }
+  @media (max-width:700px){
+    .ap-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){
+    .rec-panel{padding:16px 12px}
+    .rec-note{position:static;margin-top:10px;width:fit-content}
   }
 </style>
+<style is:inline slot="head" set:html={workspaceCss}></style>
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -195,7 +247,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <section id="how">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">What we do</span><h2>Tools to manage and support local <span class="hl-coral">boards and commissions.</span></h2></div>
-    <div class="prow reveal">
+    <div class="prow prow-wide reveal">
+      <div class="ptext"><div class="plabel pl-coral">Appointments</div><h3>Fill Open Seats From Vacancy to Appointment</h3><p class="fix">Publish your boards, members and open seats on public pages, take applications online, and review and appoint from one list. Once someone is appointed, their term is recorded and their onboarding starts in the same place.</p></div>
+      <div class="fvisual fv-appts">
+        <div class="mock-head"><span class="bname">Planning Commission</span><span class="stag stag-late">2 open seats</span></div>
+        <div class="ap-cols">
+          <div class="ap-col"><div class="ap-col-h"><span>New</span><span>2</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#5b3fa0">LP</span><div><div class="n">Lena Park</div><div class="w">Ward 3</div></div></div>
+            <div class="ap-card"><span class="ap-av" style="background:#b43f27">MB</span><div><div class="n">Marcus Bell</div><div class="w">Ward 2</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Review</span><span>2</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#3a6a8c">DR</span><div><div class="n">Dana Ruiz</div><div class="w">Ward 3</div></div></div>
+            <div class="ap-card"><span class="ap-av" style="background:#a0522d">AS</span><div><div class="n">Ana Soto</div><div class="w">Ward 1</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Interview</span><span>1</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#2f7d6b">KO</span><div><div class="n">Kwame Osei</div><div class="w">Ward 1</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Appointed</span><span>1</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#034872">JW</span><div><div class="n">Joe Watts</div><div class="w">Ward 2</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prow flip reveal">
       <div class="ptext"><div class="plabel pl-navy">Onboarding</div><h3>Standardize Training with Custom Onboarding Modules</h3><p class="fix">Build structured orientation paths tailored to your jurisdiction. GoLocal provides ready-to-use templates for city-wide compliance (like open meeting laws and codes of conduct), alongside a module builder to track board-specific knowledge. Staff can monitor completion progress in real time, ensuring every appointee is trained and prepared to serve.</p></div>
       <div class="fvisual fv-onboard">
         <div style="font-weight:700;color:var(--navy);font-size:1.05rem;margin-bottom:18px">My Onboarding</div>
@@ -214,7 +288,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="step next"><span class="n next">5</span><span class="t">Meet your board<small>Up next</small></span></div>
       </div>
     </div>
-    <div class="prow flip reveal">
+    <div class="prow reveal">
       <div class="ptext"><div class="plabel pl-violet">Meetings</div><h3>Organize Every Meeting in One Place</h3><p class="fix">Your board's meetings live in their own space, separate from your work and personal calendars. Members get the agenda and packet in their dashboard, see what to review beforehand, and confirm whether they will attend. Staff track quorum ahead of time and keep a clean attendance record afterward.</p></div>
       <div class="fvisual" style="padding-bottom:72px">
         <div class="mock-head" style="margin-bottom:16px"><span class="bname">Regular Session</span><span class="seal" style="background:var(--tint-coral);color:var(--coral)">June 18, 7:00 PM</span></div>
@@ -229,7 +303,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <div class="prow reveal">
+    <div class="prow flip reveal">
       <div class="ptext"><div class="plabel pl-navy">Documents</div><h3>One Secure Home for Every Board Document</h3><p class="fix">Share every board document in one secure place where the whole board can find it. Bylaws, past minutes, reports, and reference material stay organized and accessible, not scattered across inboxes and personal drives. And because it lives with the board, the knowledge survives both member and staff turnover.</p></div>
       <div class="fvisual">
         <span class="bname" style="font-size:1.02rem;font-weight:700;color:var(--navy)">Board library</span>
@@ -250,13 +324,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
     </div>
-    <div class="prow flip reveal">
+    <div class="prow reveal">
       <div class="ptext"><div class="plabel pl-coral">Compliance</div><h3>Protect Your Jurisdiction with Built-In Open Meeting Guardrails</h3><p class="fix">Eliminate the legal anxieties of accidental reply-all deliberations. GoLocal's structured communication framework ensures your announcements reach every board member, but their replies stay strictly private. You get an organized, auditable record of official communication while keeping your jurisdiction safe from quorum violations.</p></div>
       <div class="fvisual fv-msg">
         <div style="font-weight:700;color:var(--navy);font-size:1.05rem;margin-bottom:16px">Messages</div>
         <div class="ann"><div class="who"><span class="tag">Liaison</span> Maria Reyes</div><div class="txt">Reminder, the rezoning memo is now in your June packet. Please review before Tuesday.</div></div>
         <div class="reply"><div class="who">James Carter (private reply)</div><div class="txt">Got it, thank you. One question on the parking section.</div></div>
         <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> No accidental quorum. No reply-all deliberation.</div>
+      </div>
+    </div>
+    <div class="prow flip reveal">
+      <div class="ptext"><div class="plabel pl-violet">Records</div><h3>Send Official Letters and Track What Comes Back</h3><p class="fix">Send appointment letters, notices and reminders from the clerk's office to any member or board. Documents members need to complete and return are tracked in their records, so you always know what is still outstanding.</p></div>
+      <div class="fvisual fv-records">
+        <div class="rec-panel">
+          <div class="rec-card">
+            <div class="top"><span class="ttl">Conflict of interest disclosure</span><span class="cnt">8 of 11 returned</span></div>
+            <div class="sub">Planning Commission · due 1/15/2027</div>
+            <div class="bar"><i></i></div>
+            <div class="rec-row"><span class="av">MD</span><span class="nm">Maria Delgado</span><span class="stag stag-ok">Accepted</span></div>
+            <div class="rec-row"><span class="av">JO</span><span class="nm">James Okafor</span><span class="stag stag-ok">Accepted</span></div>
+            <div class="rec-row"><span class="av">PR</span><span class="nm">Priya Raman</span><span class="stag stag-review">To review</span></div>
+            <div class="rec-row"><span class="av">ET</span><span class="nm">Elena Torres</span><span class="stag stag-ok">Accepted</span></div>
+            <div class="rec-row"><span class="av">TB</span><span class="nm">Tom Becker</span><span class="stag stag-late">Overdue</span></div>
+          </div>
+          <div class="rec-note rec-remind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Reminder sent · 3 days before due</div>
+          <div class="rec-note rec-filed"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="ft">Filed in Elena's records</div><div class="fs">Accepted copy, locked</div></div></div>
+        </div>
       </div>
     </div>
     <div class="prow reveal">
@@ -274,7 +367,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
     <div class="prow flip reveal">
-      <div class="ptext"><div class="plabel pl-rose">Oversight</div><h3>Gain Real Visibility Across Every Board</h3><p class="fix">GoLocal turns board activity into analytics leadership can actually use. See attendance, tenure, quorum, and task completion across every board, compare boards side by side, or focus on a single member. Then export what you need as a CSV, a detailed PDF, or a chart.</p></div>
+      <div class="ptext"><div class="plabel pl-rose">Oversight</div><h3>Gain Real Visibility Across Every Board</h3><p class="fix">GoLocal turns board activity into analytics leadership can actually use. See attendance, tenure, quorum, and task completion across every board, compare boards side by side, or focus on a single member. Then export what you need as a CSV or a chart. Clerks can search the whole platform for any member, board, seat or meeting.</p></div>
       <div class="fvisual">
         <div class="mock-head" style="margin-bottom:14px"><span class="bname">Analytics</span><span class="seal">All boards</span></div>
         <div style="display:flex;gap:22px;margin-bottom:14px">
@@ -296,11 +389,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <g font-size="9" font-weight="700" fill="#16242e" text-anchor="middle"><text x="22" y="51">83%</text><text x="77" y="43">86%</text><text x="132" y="46">85%</text><text x="187" y="35">89%</text><text x="242" y="38">88%</text><text x="297" y="29">91%</text></g>
           <g font-size="9" fill="#5d6c78" text-anchor="middle"><text x="22" y="88">Jan</text><text x="77" y="88">Feb</text><text x="132" y="88">Mar</text><text x="187" y="88">Apr</text><text x="242" y="88">May</text><text x="297" y="88">Jun</text></g>
         </svg>
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:10px"><span style="font-size:.74rem;font-weight:700;color:var(--ink);margin-right:2px">Export</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">CSV</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">PDF</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">PNG</span></div>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:10px"><span style="font-size:.74rem;font-weight:700;color:var(--ink);margin-right:2px">Export</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">CSV</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">PNG</span></div>
       </div>
     </div>
   </div>
 </section>
+<WorkspaceSection />
 <section class="auds grain" id="who" style="background:var(--navy)">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow" style="color:var(--coral)">Who it serves</span><h2>Built for everyone who <span class="hl-coral">keeps a board running.</span></h2></div>
@@ -340,11 +434,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="faq-list">
       <details><summary>What is GoLocal? <span class="pm"></span></summary><div class="ans">GoLocal is a board management and compliance workspace that brings onboarding, documents, and communication into one place. It replaces fragmented email chains and personal drives with a secure center designed specifically for how local government operates. The result is less busywork for clerks and liaisons, a simpler workspace for volunteers, and protected institutional knowledge for the jurisdiction.</div></details>
       <details><summary>What types of boards and committees does it support? <span class="pm"></span></summary><div class="ans">GoLocal manages any appointed advisory, regulatory, or oversight body across a jurisdiction, including planning commissions, housing authorities, zoning boards, and ethics committees. It works whether you are running a single board or overseeing dozens of committees across a city or county.</div></details>
-      <details><summary>How does GoLocal handle Open Meetings Law and FOIA compliance? <span class="pm"></span></summary><div class="ans">Compliance is built into how GoLocal works. Because staff send announcements and members reply privately, no reply-all thread forms on the platform, and giving members a sanctioned channel reduces the pull toward the group texts and email chains that create accidental serial meetings. The result is an organized, auditable record of official communication that cuts the time it takes to search for and produce records under a FOIA request.</div></details>
-      <details><summary>What makes the appointee onboarding module different? <span class="pm"></span></summary><div class="ans">GoLocal includes a customizable onboarding builder. Staff can build structured orientation paths using eight built-in content types, including documents, training videos, acknowledgments, and custom quizzes. That lets you handle city-wide ethics compliance alongside board-specific training, and track completion in real time so members arrive at their first meeting prepared.</div></details>
+      <details><summary>How does GoLocal handle Open Meetings Law and FOIA compliance? <span class="pm"></span></summary><div class="ans">Compliance is built into how GoLocal works. Because staff send announcements and members reply privately, no reply-all thread forms on the platform, and giving members a sanctioned channel reduces the pull toward the group texts and email chains that create accidental serial meetings. Members can message each other one to one, but there are no group conversations, so a quorum cannot deliberate in a single thread. The result is an organized, auditable record of official communication that cuts the time it takes to search for and produce records under a FOIA request.</div></details>
+      <details><summary>What makes the appointee onboarding module different? <span class="pm"></span></summary><div class="ans">GoLocal includes a customizable onboarding builder. Staff can build structured orientation paths using built-in content types, including documents, training videos, and custom quizzes. That lets you handle city-wide ethics compliance alongside board-specific training, and track completion in real time so members arrive at their first meeting prepared.</div></details>
       <details><summary>What happens when a new board member joins? <span class="pm"></span></summary><div class="ans">When a member is appointed, the staff liaison invites them using their preferred email address, and GoLocal handles the welcome from there. It walks the new member through a short tour and opens your custom onboarding module, and the liaison or board chair can add a personal welcome message right in the app. The new member arrives ready to serve, without a chain of manual setup emails.</div></details>
       <details><summary>Do board members have to log in from a computer every time? <span class="pm"></span></summary><div class="ans">No. GoLocal is mobile first, so members are not tied to a desktop. Most board members are working professionals serving on evenings and weekends, so they can review meeting packets, track their tasks, and pull up the bylaws right from a phone or tablet. The board's business stays organized and separate from their personal email and files.</div></details>
       <details><summary>Who owns our data? <span class="pm"></span></summary><div class="ans">Your jurisdiction owns its data. The institutional knowledge a board builds stays with the jurisdiction even after members leave, and we will walk your team and your attorney through exactly how data is handled and how you can export it whenever you want.</div></details>
+      <details><summary>Can it carry our city's branding? <span class="pm"></span></summary><div class="ans">Yes. Your workspace and public board pages carry your city's name, colors and logo, run at your own web address, and send email in your city's name. GoLocal's name does not appear.</div></details>
       <details><summary>How does implementation work for our jurisdiction? <span class="pm"></span></summary><div class="ans">Implementation takes no technical heavy lifting from your team. We handle the initial setup, importing your active rosters, boards, and historical reference documents into the platform. We train your staff liaisons and clerks directly, so your administration starts saving hours on meeting prep right away.</div></details>
     </div>
   </div>

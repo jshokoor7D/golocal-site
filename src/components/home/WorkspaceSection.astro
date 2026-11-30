@@ -1,0 +1,183 @@
+---
+// Homepage "member workspace" section: a computer view and a phone view of a member's
+// portal, built in HTML and CSS. Styles live in src/styles/workspace.css (inlined in
+// <head> by the homepage). Amber appears here only on the "New task" icon (approved
+// exception) and in the GoLocal logo (exempt).
+
+// Icon paths (24x24, stroke icons).
+const icon = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  tasks: '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+  onboarding: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  records: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',
+  building: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+};
+
+const nav = [
+  { label: 'Overview', i: icon.grid, active: true },
+  { label: 'Calendar', i: icon.calendar },
+  { label: 'Documents', i: icon.folder },
+  { label: 'Messages', i: icon.message },
+  { label: 'Tasks', i: icon.tasks },
+  { label: 'Onboarding', i: icon.onboarding },
+  { label: 'My records', i: icon.records },
+  { label: 'Board info', i: icon.building },
+];
+
+const stats = [
+  { label: 'Next meeting', i: icon.calendar, v: 'Jun 18', s: 'in 3 days' },
+  { label: 'Tasks due', i: icon.tasks, v: '2', s: 'this week' },
+  { label: 'New documents', i: icon.folder, v: '3', s: 'not opened yet' },
+];
+
+// tone: navy | amber | coral (icon color on its tint)
+const actions = [
+  { t: 'Upload document', s: 'To My files', short: 'Upload', i: icon.upload, tone: 'navy' },
+  { t: 'New task', s: 'Personal reminder', short: 'New task', i: icon.tasks, tone: 'amber' },
+  { t: 'New message', s: 'To liaison or a member', short: 'New message', i: icon.message, tone: 'coral' },
+];
+
+// av: avatar tone class
+const messages = [
+  { who: 'Lorraine Abernathy', ini: 'LA', av: 'av-navy', tag: 'Board', txt: 'Staff report on the rezoning request is posted' },
+  { who: 'Omar Haddad', ini: 'OH', av: 'av-teal', tag: 'Direct', txt: 'Welcome to the board, Elena!' },
+  { who: 'Lorraine Abernathy', ini: 'LA', av: 'av-navy', tag: 'Direct', txt: "Thanks for confirming you'll attend." },
+];
+
+const tabs = [
+  { label: 'Overview', i: icon.grid, active: true },
+  { label: 'Calendar', i: icon.calendar },
+  { label: 'Documents', i: icon.folder },
+  { label: 'Messages', i: icon.message },
+  { label: 'Tasks', i: icon.tasks },
+];
+---
+<section class="workspace" id="workspace">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">The member workspace</span><h2>Everything a member needs, <span class="hl-coral">on any device.</span></h2><p>Each member gets a dedicated place for their board: meetings and materials, tasks, documents, messages, onboarding and their own records, along with their term and attendance. It works the same on a phone as it does on a computer.</p></div>
+
+    <p class="ws-callout-line">Add your city's logo and colors</p>
+
+    <div class="ws-fit reveal">
+      <div class="ws-stage" aria-hidden="true">
+
+        <!-- callout pointing at the sidebar logo -->
+        <div class="ws-callout">
+          <svg class="ws-arrow" width="54" height="56" viewBox="0 0 54 56" fill="none"><path d="M52 6 C 30 6, 16 20, 10 46" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><path d="M4 40 L10 48 L17 41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="ws-note">Add your city's logo and colors</div>
+        </div>
+
+        <!-- computer view -->
+        <div class="ws-desktop">
+          <div class="ws-side">
+            <img class="ws-logo" src="/logo-light.png" alt="" />
+            <div class="ws-me">
+              <span class="ws-av av-coral">ET</span>
+              <div><div class="nm">Elena Torres</div><div class="sb">Member</div><div class="sb">Onboarding 4 of 6</div></div>
+            </div>
+            <div class="ws-navlabel">My portal</div>
+            {nav.map((n) => (
+              <div class:list={['ws-nav', { active: n.active }]}><svg viewBox="0 0 24 24" set:html={n.i} />{n.label}</div>
+            ))}
+          </div>
+
+          <div class="ws-main">
+            <div class="ws-top"><div class="ws-hello">Good afternoon, Elena</div><div class="ws-sub">Your City · Housing Commission · Monday, June 15</div></div>
+            <div class="ws-body">
+              <div class="ws-stats">
+                {stats.map((s) => (
+                  <div class="ws-stat"><div class="k"><svg viewBox="0 0 24 24" set:html={s.i} />{s.label}</div><div class="v"><b>{s.v}</b><span>{s.s}</span></div></div>
+                ))}
+              </div>
+              <div class="ws-actions">
+                {actions.map((a) => (
+                  <div class="ws-action"><span class:list={['ws-ic', `tone-${a.tone}`]}><svg viewBox="0 0 24 24" set:html={a.i} /></span><div><div class="t">{a.t}</div><div class="s">{a.s}</div></div></div>
+                ))}
+              </div>
+              <div class="ws-cols">
+                <div class="ws-col ws-col-wide">
+                  <div class="ws-card">
+                    <div class="ws-card-h"><span><i class="dot dot-coral"></i>Recent messages</span><span class="link">View all</span></div>
+                    {messages.map((m) => (
+                      <div class="ws-msg"><span class:list={['ws-av', m.av]}>{m.ini}</span><div class="body"><div class="who">{m.who} <span class="ws-tag">{m.tag}</span></div><div class="txt">{m.txt}</div></div></div>
+                    ))}
+                  </div>
+                  <div class="ws-card">
+                    <div class="ws-card-h"><span><i class="dot dot-navy"></i>Current tasks</span><span class="link">View all</span></div>
+                    <div class="ws-task"><span class="box"></span><div class="body"><div class="t">Read the rezoning staff report</div><div class="s">Assigned by Lorraine Abernathy</div></div><span class="due soon">Jun 17</span></div>
+                    <div class="ws-task"><span class="box"></span><div class="body"><div class="t">Submit comments on the housing chapter</div><div class="s">Assigned by Lorraine Abernathy</div></div><span class="due">Jun 22</span></div>
+                  </div>
+                </div>
+                <div class="ws-col">
+                  <div class="ws-card">
+                    <div class="ws-card-h"><span><i class="dot dot-coral-deep"></i>Upcoming meetings</span></div>
+                    <div class="ws-meet">
+                      <div class="row"><div class="ws-date next"><div class="m">Jun</div><div class="d">18</div></div><div><div class="t">Regular meeting</div><div class="s">7:00 PM · City Hall, Room 300</div></div></div>
+                      <div class="docs">
+                        <span><svg viewBox="0 0 24 24" set:html={icon.file} />Agenda, June 18</span>
+                        <span><svg viewBox="0 0 24 24" set:html={icon.file} />Staff report, rezoning request</span>
+                        <span class="ok">Attending · confirmed</span>
+                      </div>
+                    </div>
+                    <div class="ws-meet">
+                      <div class="row"><div class="ws-date"><div class="m">Jul</div><div class="d">16</div></div><div><div class="t">Work session</div><div class="s">6:30 PM · Community Center</div></div></div>
+                    </div>
+                  </div>
+                  <div class="ws-card">
+                    <div class="ws-card-h"><span><i class="dot dot-green"></i>Staff liaison</span></div>
+                    <div class="ws-liaison"><span class="ws-av av-navy">LA</span><div class="body"><div class="who">Lorraine Abernathy</div><div class="s">Liaison</div></div><span class="btn">Message</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- phone view -->
+        <div class="ws-phone">
+          <div class="ws-screen">
+            <div class="ws-pbar">
+              <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.menu} /></span>
+              <span class="ws-plogo"><img src="/logo-light.png" alt="" /></span>
+              <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.bell} /></span>
+              <span class="ws-av av-coral">ET</span>
+            </div>
+            <div class="ws-pbody">
+              <div class="ws-pdate">Monday, June 15</div>
+              <div class="ws-phello">Good afternoon, Elena</div>
+              <div class="ws-card ws-board"><span class="bic"><svg viewBox="0 0 24 24" set:html={icon.building} /></span><div><div class="t">Housing Commission</div><div class="s">Your City</div><div class="s">Member · Term ends 6/30/2029</div></div></div>
+              <div class="ws-tiles">
+                {actions.map((a) => (
+                  <div class="ws-tile"><span class:list={['ws-ic', 'round', `tone-${a.tone}`]}><svg viewBox="0 0 24 24" set:html={a.i} /></span><div>{a.short}</div></div>
+                ))}
+              </div>
+              <div class="ws-card">
+                <div class="ws-card-h"><span><i class="dot dot-coral-deep"></i>Upcoming meetings</span><span class="link">View calendar</span></div>
+                <div class="ws-meet flat"><div class="row"><div class="ws-date next"><div class="m">Jun</div><div class="d">18</div></div><div><div class="t">Regular meeting</div><div class="s">7:00 PM · City Hall, Room 300</div></div></div></div>
+              </div>
+              <div class="ws-card">
+                <div class="ws-card-h"><span><i class="dot dot-navy"></i>Messages</span><span class="link">View all</span></div>
+                {messages.slice(0, 2).map((m) => (
+                  <div class="ws-msg"><span class:list={['ws-av', m.av]}>{m.ini}</span><div class="body"><div class="who">{m.who} <span class="ws-tag">{m.tag}</span></div><div class="txt muted">{m.txt}</div></div></div>
+                ))}
+              </div>
+            </div>
+            <div class="ws-tabs">
+              {tabs.map((t) => (
+                <div class:list={['ws-tab', { active: t.active }]}><svg viewBox="0 0 24 24" set:html={t.i} /><div>{t.label}</div></div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

@@ -6,7 +6,7 @@
 .doc{max-width:var(--doc-maxw);margin:0 auto;padding:56px 28px 80px;line-height:1.65}
 .doc a{color:var(--navy)}
 .doc a:hover{text-decoration:underline}
-.doc-title{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(2rem,4vw,2.7rem);color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
+.doc-title{font-weight:700;font-size:clamp(2rem,4vw,2.7rem);color:var(--navy);letter-spacing:-.022em;line-height:1.1;margin-bottom:10px}
 .doc-meta{font-size:.95rem;color:var(--muted);margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line-cool)}
 .doc h2{font-size:1.28rem;font-weight:700;color:var(--navy);margin:38px 0 12px;letter-spacing:-.01em}
 .doc h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:24px 0 8px}
