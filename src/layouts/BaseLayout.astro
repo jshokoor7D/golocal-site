@@ -1,36 +1,49 @@
 ---
-// Page shell used by every page: <head>, shared CSS, header, footer, and (optionally) the demo modal.
+// Page shell used by every page: <head> (title, description, canonical, Open Graph and
+// Twitter tags, icons, fonts), shared CSS, the header, the footer and the demo modal.
 //
-// CSS is emitted inline in <head>, verbatim, and only the pieces a page uses.
-// (Astro would otherwise put the CSS of every imported component on every page,
-// and the home and legal header/footer rules use the same selectors.)
+// CSS is emitted inline in <head>, verbatim. Page-specific CSS goes in the page's
+// <style is:inline slot="head">.
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import DemoModal from '../components/DemoModal.astro';
 import sharedCss from '../styles/shared.css?raw';
-import headerHomeCss from '../styles/header-home.css?raw';
-import headerLegalCss from '../styles/header-legal.css?raw';
-import footerHomeCss from '../styles/footer-home.css?raw';
-import footerLegalCss from '../styles/footer-legal.css?raw';
+import headerCss from '../styles/header.css?raw';
+import footerCss from '../styles/footer.css?raw';
 import demoModalCss from '../styles/demo-modal.css?raw';
 
 interface Props {
   title: string;
   description: string;
-  /** Which header and footer to use: the homepage ones or the legal-page ones. */
-  variant: 'home' | 'legal';
+  /** Share image, as a site path. Defaults to the 1200x630 /og-image.png. */
+  image?: string;
+  /** Alt text for the share image. */
+  imageAlt?: string;
   /** id on <body> (the homepage uses "top" as the logo link target). */
   bodyId?: string;
-  /** Include the demo request modal (homepage only today). */
-  demoModal?: boolean;
 }
-const { title, description, variant, bodyId, demoModal = false } = Astro.props;
-const css = [
-  sharedCss,
-  variant === 'home' ? headerHomeCss : headerLegalCss,
-  variant === 'home' ? footerHomeCss : footerLegalCss,
-  demoModal ? demoModalCss : null,
-].filter(Boolean);
+const {
+  title,
+  description,
+  image = '/og-image.png',
+  imageAlt = 'One place to run your boards and commissions.',
+  bodyId,
+} = Astro.props;
+
+// Clean path for this page: "/", "/privacy", "/terms" (never ".html").
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const isHome = path === '/';
+// Canonical and og:url always point at production (site in astro.config.mjs).
+const canonical = new URL(path, Astro.site).href;
+// The share image must resolve where the page is served. On Vercel preview builds it uses
+// that deployment's own URL (production does not have a new image until merge); everywhere
+// else it uses production.
+const imageOrigin =
+  process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : Astro.site;
+const imageUrl = new URL(image, imageOrigin).href;
+const css = [sharedCss, headerCss, footerCss, demoModalCss];
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -38,11 +51,26 @@ const css = [
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
-<link rel="icon" href="favicon.ico" sizes="any" />
-<link rel="icon" type="image/svg+xml" href="icon0.svg" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="apple-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/icon0.svg" />
+<link rel="icon" type="image/png" href="/icon.png" />
+<link rel="apple-touch-icon" href="/apple-icon.png" />
 <meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GoLocal" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
@@ -50,10 +78,10 @@ const css = [
 <slot name="head" />
 </head>
 <body id={bodyId}>
-<SiteHeader variant={variant} />
+<SiteHeader isHome={isHome} />
 <slot />
-<SiteFooter variant={variant} />
+<SiteFooter isHome={isHome} />
 <slot name="end" />
-{demoModal && <DemoModal />}
+<DemoModal />
 </body>
 </html>

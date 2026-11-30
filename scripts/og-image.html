@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (the 1200x630 link-preview image).
+  Regenerate from the repo root (see README, "Share image"):
+    npx -y playwright@1 screenshot --viewport-size "1200, 630" --wait-for-timeout 2000 "file:///<repo>/scripts/og-image.html" public/og-image.png
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GoLocal share image</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,700&display=block" rel="stylesheet" />
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{background:#034872;font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+  /* same subtle grain as the navy sections of the site */
+  body::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:4px 4px}
+  .frame{position:relative;z-index:1;height:100%;padding:84px 96px 92px;display:flex;flex-direction:column;justify-content:space-between}
+  .logo{height:56px;width:auto;display:block;align-self:flex-start}
+  h1{font-size:78px;line-height:1.05;letter-spacing:-.022em;font-weight:700;color:#fff;max-width:960px}
+  h1 span{color:#F9795E}
+</style>
+</head>
+<body>
+  <div class="frame">
+    <img class="logo" src="../public/logo-light.png" alt="GoLocal" />
+    <h1><span>One place</span> to run your boards and commissions.</h1>
+  </div>
+</body>
+</html>

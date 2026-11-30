@@ -1,20 +1,21 @@
-/* DemoModal (from index.html). */
+/* DemoModal, on every page. */
   .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(2,47,73,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
   .modal-overlay[hidden]{display:none}
   .modal-card{position:relative;width:100%;max-width:480px;background:var(--white);border-radius:22px;box-shadow:var(--shadow-lg);padding:34px 32px;max-height:92vh;overflow:auto}
   .modal-close{position:absolute;top:14px;right:16px;border:none;background:none;font-size:1.7rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
   .modal-close:hover{color:var(--navy)}
-  .modal-card h3{font-size:1.5rem;color:var(--navy);margin-bottom:8px}
+  .modal-card{line-height:1.6}
+  .modal-card h3{font-size:1.5rem;color:var(--navy);margin-bottom:8px;letter-spacing:-.022em;line-height:1.08;font-weight:700}
   .modal-sub{font-size:.95rem;color:var(--muted);margin-bottom:22px;line-height:1.5}
   #demoForm{display:flex;flex-direction:column;gap:14px}
   #demoForm label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700;color:var(--ink)}
-  #demoForm input,#demoForm textarea,#demoForm select{font:inherit;font-size:.95rem;font-weight:400;color:var(--ink);padding:11px 13px;border:1px solid var(--line-cool);border-radius:11px;background:var(--warm-white);transition:border-color .15s,box-shadow .15s}
+  #demoForm input,#demoForm textarea,#demoForm select{font:inherit;font-size:.95rem;font-weight:400;color:var(--ink);padding:11px 13px;border:1px solid var(--line-tint);border-radius:11px;background:var(--hero-top);transition:border-color .15s,box-shadow .15s}
   #demoForm select{appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23034872' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:16px}
   #demoForm select:has(option[value=""]:checked){color:var(--muted)}
   #demoForm input:focus,#demoForm textarea:focus,#demoForm select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(3,72,114,.12)}
   #demoForm textarea{resize:vertical}
   .hp{position:absolute !important;left:-9999px !important;width:1px;height:1px;opacity:0}
-  .modal-submit{margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
+  .modal-submit{font-family:inherit;margin-top:6px;background:var(--navy);color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s}
   .modal-submit:hover{background:var(--navy-deep);transform:translateY(-1px)}
   .modal-submit:disabled{opacity:.6;cursor:default;transform:none}
   .modal-status{font-size:.86rem;color:var(--coral);min-height:1em;margin:0}
