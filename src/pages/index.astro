@@ -36,6 +36,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .mock-body{padding:20px;display:grid;gap:14px}
   .mock-head{display:flex;align-items:center;justify-content:space-between}
   .mock-head .bname{font-weight:700;color:var(--navy);font-size:1.02rem}
+  .mock-sub{font-size:.76rem;color:var(--muted);line-height:1.4;margin-top:2px}
   .mock-head .seal{font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:4px 9px;border-radius:999px}
   .hero .mock-head .seal{color:var(--amber-text);background:var(--tint-amber)}
   .avatars{display:flex}
@@ -116,7 +117,8 @@ import workspaceCss from '../styles/workspace.css?raw';
   /* appointments: stage columns */
   /* appointments: stage columns. Four columns with stacked applicant cards where there is room,
      2x2 with side-by-side applicant cards where four columns would squeeze the names. */
-  .fv-appts .mock-head{margin-bottom:16px}
+  .fv-appts .mock-head{margin-bottom:16px;align-items:flex-start}
+  .fv-appts .mock-head .stag{margin-top:3px}
   .ap-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .fv-appts{padding:22px 20px}
   .ap-col{background:#f6f9fb;border-radius:12px;padding:10px 5px 4px}
@@ -130,14 +132,13 @@ import workspaceCss from '../styles/workspace.css?raw';
     .ap-card{flex-direction:row;align-items:center;gap:9px}
   }
   /* records: the tracker is the card; two notes overlap its edges */
-  .fv-records{padding-top:38px;padding-bottom:44px}
   .rec-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .rec-top .ttl{font-weight:700;color:var(--navy);font-size:1.02rem}
   .rec-top .cnt{font-size:.78rem;font-weight:700;color:var(--navy);white-space:nowrap}
-  .fv-records .sub{font-size:.76rem;color:var(--muted);margin:2px 0 12px}
-  .fv-records .bar{height:6px;margin-bottom:6px;background:var(--line-cool)}
+  .fv-records .mock-sub{margin-bottom:22px}
+  .fv-records .bar{height:6px;margin-bottom:10px;background:var(--line-cool)}
   .fv-records .bar i{width:73%;background:var(--navy)}
-  .rec-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f6}
+  .rec-row{display:flex;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid #eef2f6}
   .rec-row:not(:has(+ .rec-row)){border-bottom:0}
   .rec-row .av{width:26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--navy);font-size:.6rem;font-weight:700;display:grid;place-items:center;flex:none}
   .rec-row .nm{flex:1;min-width:0;font-size:.86rem;font-weight:600;color:var(--ink)}
@@ -145,7 +146,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .rec-note svg{width:14px;height:14px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .rec-remind{left:16px;bottom:-18px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:600;box-shadow:0 14px 30px rgba(3,72,114,.25)}
   .rec-remind svg{stroke:#fff}
-  .rec-filed{right:-18px;top:-22px;background:var(--white);border:1px solid var(--line-cool);border-radius:14px;box-shadow:var(--shadow-md);gap:10px}
+  .rec-filed{right:-18px;top:-30px;background:var(--white);border:1px solid var(--line-cool);border-radius:14px;box-shadow:var(--shadow-md);gap:10px}
   .rec-filed .tk{width:28px;height:28px;border-radius:8px;background:#e6f4ef;display:grid;place-items:center;flex:none}
   .rec-filed svg{stroke:#1f6b54;width:15px;height:15px}
   .rec-filed .ft{font-size:.78rem;font-weight:700;color:var(--navy);line-height:1.3}
@@ -217,7 +218,6 @@ import workspaceCss from '../styles/workspace.css?raw';
   }
   @media (max-width:600px){
     .fv-appts{padding:20px 16px}
-    .fv-records{padding:40px 18px 46px}
   }
 </style>
 <style is:inline slot="head" set:html={workspaceCss}></style>
@@ -343,10 +343,8 @@ import workspaceCss from '../styles/workspace.css?raw';
       <div class="ptext"><div class="plabel pl-violet">Records</div><h3>Send Official Letters and Track What Comes Back</h3><p class="fix">Send appointment letters, notices and reminders from the clerk's office to any member or board. Documents members need to complete and return are tracked in their records, so you always know what is still outstanding.</p></div>
       <div class="fvisual fv-records">
         <div class="rec-top"><span class="ttl">Conflict of interest disclosure</span><span class="cnt">8 of 11 returned</span></div>
-        <div class="sub">Planning Commission · due 1/15/2027</div>
+        <div class="mock-sub">Planning Commission · due 1/15/2027</div>
         <div class="bar"><i></i></div>
-        <div class="rec-row"><span class="av">MD</span><span class="nm">Maria Delgado</span><span class="stag stag-ok">Accepted</span></div>
-        <div class="rec-row"><span class="av">JO</span><span class="nm">James Okafor</span><span class="stag stag-ok">Accepted</span></div>
         <div class="rec-row"><span class="av">PR</span><span class="nm">Priya Raman</span><span class="stag stag-review">To review</span></div>
         <div class="rec-row"><span class="av">ET</span><span class="nm">Elena Torres</span><span class="stag stag-ok">Accepted</span></div>
         <div class="rec-row"><span class="av">TB</span><span class="nm">Tom Becker</span><span class="stag stag-late">Overdue</span></div>
@@ -357,7 +355,7 @@ import workspaceCss from '../styles/workspace.css?raw';
     <div class="prow reveal">
       <div class="ptext"><div class="plabel pl-coral">Appointments</div><h3>Fill Open Seats From Vacancy to Appointment</h3><p class="fix">Publish your boards, members and open seats on public pages, take applications online, and review and appoint from one list. Once someone is appointed, their term is recorded and their onboarding starts in the same place.</p></div>
       <div class="fvisual fv-appts">
-        <div class="mock-head"><span class="bname">Planning Commission</span><span class="stag stag-late">2 open seats</span></div>
+        <div class="mock-head"><div><div class="bname">Planning Commission</div><div class="mock-sub">6 applications</div></div><span class="stag stag-late">2 open seats</span></div>
         <div class="ap-cols">
           <div class="ap-col"><div class="ap-col-h"><span>New</span><span>2</span></div>
             <div class="ap-card"><span class="ap-av" style="background:#5b3fa0">LP</span><div><div class="n">Lena Park</div><div class="w">Ward 3</div></div></div>
