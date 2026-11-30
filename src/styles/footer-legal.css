@@ -1,7 +1,0 @@
-/* SiteFooter variant="legal" (from privacy.html / terms.html). */
-  footer{background:var(--navy-deep);color:rgba(247,244,239,.72);padding:40px 0 32px;margin-top:40px}
-  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-  .foot-inner img{height:26px;width:auto;display:block}
-  .foot-links{display:flex;gap:22px;font-size:.9rem}
-  .foot-links a{color:var(--amber-warm);font-weight:600}
-  .foot-copy{width:100%;max-width:var(--maxw);margin:22px auto 0;padding:18px 28px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.84rem;color:rgba(247,244,239,.6)}

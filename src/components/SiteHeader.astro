@@ -1,21 +1,26 @@
 ---
-// Site header. variant="home": sticky nav with section links, demo button and mobile menu.
-// variant="legal": simple bar with logo and "Back to home" (privacy, terms).
-// CSS: src/styles/header-home.css, src/styles/header-legal.css (emitted by BaseLayout).
-interface Props { variant: 'home' | 'legal' }
-const { variant } = Astro.props;
+// Site header, the same on every page: logo, section links, "Get in touch" (opens the
+// demo modal), and the mobile menu. CSS: src/styles/header.css (emitted by BaseLayout).
+//
+// On the homepage, section links are plain fragments (#how) so they scroll in place even
+// when the URL has a query string (e.g. ?utm_source=...). Everywhere else they are /#how.
+interface Props { isHome: boolean }
+const { isHome } = Astro.props;
+const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 ---
-{variant === 'home' ? (
-<Fragment>
 <nav>
   <div class="wrap nav-inner">
-    <a class="brand" href="#top"><img class="brand-logo" src="logo-dark.png" alt="GoLocal" /></a>
-    <div class="nav-right"><a class="nav-link" href="#how">How it works</a><a class="nav-link" href="#who">Who it serves</a><a class="nav-link" href="#faq">FAQ</a><a class="nav-cta" href="#contact" data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    <a class="brand" href={isHome ? '#top' : '/'}><img class="brand-logo" src="/logo-dark.png" alt="GoLocal" /></a>
+    <div class="nav-right"><a class="nav-link" href={sec('how')}>How it works</a><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#how">How it works</a>
-    <a href="#who">Who it serves</a>
-    <a href="#faq">FAQ</a>
+    <div class="mobile-menu-clip">
+      <div class="mobile-menu-list">
+        <a href={sec('how')}>How it works</a>
+        <a href={sec('who')}>Who it serves</a>
+        <a href={sec('faq')}>FAQ</a>
+      </div>
+    </div>
   </div>
 </nav>
 <script is:inline>
@@ -36,12 +41,3 @@ const { variant } = Astro.props;
     }));
   }
 </script>
-</Fragment>
-) : (
-<nav class="legal-nav">
-  <div class="inner">
-    <a href="/"><img src="logo-dark.png" alt="GoLocal" /></a>
-    <a class="back" href="/">Back to home</a>
-  </div>
-</nav>
-)}
