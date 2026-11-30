@@ -114,37 +114,38 @@ import workspaceCss from '../styles/workspace.css?raw';
   .stag-review{color:var(--navy);background:var(--tint-navy)}
   .stag-late{color:var(--coral-deep);background:var(--tint-coral)}
   /* appointments: stage columns */
-  /* the four stage columns need a little more width than half the row */
-  .prow.prow-wide{grid-template-columns:.82fr 1.18fr}
-  .fv-appts{padding:16px}
-  .fv-appts .mock-head{margin-bottom:12px}
-  .ap-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .ap-col{background:#f6f9fb;border-radius:12px;padding:9px 6px}
-  .ap-col-h{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 3px 8px}
-  .ap-card{background:var(--white);border:1px solid var(--line-cool);border-radius:10px;padding:8px 7px;display:flex;gap:7px;align-items:center;margin-bottom:6px}
-  @media (min-width:941px) and (max-width:1119px){ .ap-cols{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  .ap-av{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.58rem;font-weight:700;color:#fff}
-  .ap-card .n{font-size:.76rem;font-weight:600;color:var(--navy);line-height:1.3}
-  .ap-card .w{font-size:.68rem;color:var(--muted);line-height:1.3}
-  /* records: tracked document with floating notes */
-  .fv-records{padding:0;overflow:visible}
-  .rec-panel{position:relative;background:#e3edf4;border-radius:var(--radius);padding:28px 40px 64px}
-  .rec-card{background:var(--white);border:1px solid var(--line-tint);border-radius:16px;box-shadow:var(--shadow-md);padding:18px 20px}
-  .rec-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .rec-card .ttl{font-weight:700;color:var(--navy);font-size:.94rem}
-  .rec-card .cnt{font-size:.75rem;font-weight:700;color:var(--navy);white-space:nowrap}
-  .rec-card .sub{font-size:.72rem;color:var(--muted);margin:2px 0 10px}
-  .rec-card .bar{height:6px;margin-bottom:6px;background:var(--line-cool)}
-  .rec-card .bar i{width:73%;background:var(--navy)}
+  /* appointments: stage columns. Four columns with stacked applicant cards where there is room,
+     2x2 with side-by-side applicant cards where four columns would squeeze the names. */
+  .fv-appts .mock-head{margin-bottom:16px}
+  .ap-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .fv-appts{padding:22px 20px}
+  .ap-col{background:#f6f9fb;border-radius:12px;padding:10px 5px 4px}
+  .ap-col-h{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 3px 10px}
+  .ap-card{background:var(--white);border:1px solid var(--line-cool);border-radius:10px;padding:10px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-bottom:7px}
+  .ap-av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.6rem;font-weight:700;color:#fff}
+  .ap-card .n{font-size:.78rem;font-weight:600;color:var(--navy);line-height:1.3;white-space:nowrap}
+  .ap-card .w{font-size:.7rem;color:var(--muted);line-height:1.3}
+  @media (min-width:941px) and (max-width:1119px){
+    .ap-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ap-card{flex-direction:row;align-items:center;gap:9px}
+  }
+  /* records: the tracker is the card; two notes overlap its edges */
+  .fv-records{padding-top:38px;padding-bottom:44px}
+  .rec-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .rec-top .ttl{font-weight:700;color:var(--navy);font-size:1.02rem}
+  .rec-top .cnt{font-size:.78rem;font-weight:700;color:var(--navy);white-space:nowrap}
+  .fv-records .sub{font-size:.76rem;color:var(--muted);margin:2px 0 12px}
+  .fv-records .bar{height:6px;margin-bottom:6px;background:var(--line-cool)}
+  .fv-records .bar i{width:73%;background:var(--navy)}
   .rec-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef2f6}
-  .rec-row:last-child{border-bottom:0}
+  .rec-row:not(:has(+ .rec-row)){border-bottom:0}
   .rec-row .av{width:26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--navy);font-size:.6rem;font-weight:700;display:grid;place-items:center;flex:none}
-  .rec-row .nm{flex:1;font-size:.82rem;font-weight:600;color:var(--ink)}
-  .rec-note{position:absolute;display:flex;gap:8px;align-items:center;border-radius:12px;padding:10px 14px}
+  .rec-row .nm{flex:1;min-width:0;font-size:.86rem;font-weight:600;color:var(--ink)}
+  .rec-note{position:absolute;z-index:2;display:flex;gap:8px;align-items:center;border-radius:12px;padding:10px 14px}
   .rec-note svg{width:14px;height:14px;flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .rec-remind{left:14px;bottom:22px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:600;box-shadow:0 14px 30px rgba(3,72,114,.25)}
+  .rec-remind{left:16px;bottom:-18px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:600;box-shadow:0 14px 30px rgba(3,72,114,.25)}
   .rec-remind svg{stroke:#fff}
-  .rec-filed{right:14px;top:238px;background:var(--white);border:1px solid var(--line-tint);border-radius:14px;box-shadow:0 16px 36px rgba(3,72,114,.16);gap:10px}
+  .rec-filed{right:-18px;top:-22px;background:var(--white);border:1px solid var(--line-cool);border-radius:14px;box-shadow:var(--shadow-md);gap:10px}
   .rec-filed .tk{width:28px;height:28px;border-radius:8px;background:#e6f4ef;display:grid;place-items:center;flex:none}
   .rec-filed svg{stroke:#1f6b54;width:15px;height:15px}
   .rec-filed .ft{font-size:.78rem;font-weight:700;color:var(--navy);line-height:1.3}
@@ -200,7 +201,7 @@ import workspaceCss from '../styles/workspace.css?raw';
     .mock-stage{max-width:460px}
     .prow,.prow.flip .ptext{grid-template-columns:1fr;order:0}
     .prow{gap:26px}
-    .prow.prow-wide{grid-template-columns:1fr}
+    .rec-filed{right:12px}
     .aud-grid{grid-template-columns:1fr}
     section{padding:64px 0}
     .founder-card{padding:34px 26px}
@@ -212,10 +213,11 @@ import workspaceCss from '../styles/workspace.css?raw';
   }
   @media (max-width:700px){
     .ap-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ap-card{flex-direction:row;align-items:center;gap:8px;padding:9px 8px}
   }
   @media (max-width:600px){
-    .rec-panel{padding:16px 12px}
-    .rec-note{position:static;margin-top:10px;width:fit-content}
+    .fv-appts{padding:20px 16px}
+    .fv-records{padding:40px 18px 46px}
   }
 </style>
 <style is:inline slot="head" set:html={workspaceCss}></style>
@@ -247,26 +249,30 @@ import workspaceCss from '../styles/workspace.css?raw';
 <section id="how">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">What we do</span><h2>Tools to manage and support local <span class="hl-coral">boards and commissions.</span></h2></div>
-    <div class="prow prow-wide reveal">
-      <div class="ptext"><div class="plabel pl-coral">Appointments</div><h3>Fill Open Seats From Vacancy to Appointment</h3><p class="fix">Publish your boards, members and open seats on public pages, take applications online, and review and appoint from one list. Once someone is appointed, their term is recorded and their onboarding starts in the same place.</p></div>
-      <div class="fvisual fv-appts">
-        <div class="mock-head"><span class="bname">Planning Commission</span><span class="stag stag-late">2 open seats</span></div>
-        <div class="ap-cols">
-          <div class="ap-col"><div class="ap-col-h"><span>New</span><span>2</span></div>
-            <div class="ap-card"><span class="ap-av" style="background:#5b3fa0">LP</span><div><div class="n">Lena Park</div><div class="w">Ward 3</div></div></div>
-            <div class="ap-card"><span class="ap-av" style="background:#b43f27">MB</span><div><div class="n">Marcus Bell</div><div class="w">Ward 2</div></div></div>
-          </div>
-          <div class="ap-col"><div class="ap-col-h"><span>Review</span><span>2</span></div>
-            <div class="ap-card"><span class="ap-av" style="background:#3a6a8c">DR</span><div><div class="n">Dana Ruiz</div><div class="w">Ward 3</div></div></div>
-            <div class="ap-card"><span class="ap-av" style="background:#a0522d">AS</span><div><div class="n">Ana Soto</div><div class="w">Ward 1</div></div></div>
-          </div>
-          <div class="ap-col"><div class="ap-col-h"><span>Interview</span><span>1</span></div>
-            <div class="ap-card"><span class="ap-av" style="background:#2f7d6b">KO</span><div><div class="n">Kwame Osei</div><div class="w">Ward 1</div></div></div>
-          </div>
-          <div class="ap-col"><div class="ap-col-h"><span>Appointed</span><span>1</span></div>
-            <div class="ap-card"><span class="ap-av" style="background:#034872">JW</span><div><div class="n">Joe Watts</div><div class="w">Ward 2</div></div></div>
-          </div>
+    <div class="prow reveal">
+      <div class="ptext"><div class="plabel pl-rose">Oversight</div><h3>Gain Real Visibility Across Every Board</h3><p class="fix">GoLocal turns board activity into analytics leadership can actually use. See attendance, tenure, quorum, and task completion across every board, compare boards side by side, or focus on a single member. Then export what you need as a CSV or a chart. Clerks can search the whole platform for any member, board, seat or meeting.</p></div>
+      <div class="fvisual">
+        <div class="mock-head" style="margin-bottom:14px"><span class="bname">Analytics</span><span class="seal">All boards</span></div>
+        <div style="display:flex;gap:22px;margin-bottom:14px">
+          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Avg attendance</div><div style="font-size:1.25rem;font-weight:700;color:#1f9d6b">87%</div></div>
+          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Quorum</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy)">96%</div></div>
+          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Open seats</div><div style="font-size:1.25rem;font-weight:700;color:var(--coral)">3</div></div>
         </div>
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Attendance over time, all boards</div>
+        <svg viewBox="0 0 320 96" width="100%" style="display:block" fill="none" font-family="DM Sans, sans-serif">
+          <line x1="14" y1="72" x2="306" y2="72" stroke="#e3eaf0" stroke-width="1"/>
+          <polygon points="22,72 22,58.4 77,50.2 132,52.9 187,42 242,44.7 297,36.5 297,72" fill="#034872" fill-opacity="0.07"/>
+          <polyline points="22,58.4 77,50.2 132,52.9 187,42 242,44.7 297,36.5" stroke="#034872" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="58.4" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="77" cy="50.2" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="132" cy="52.9" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="187" cy="42" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="242" cy="44.7" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="297" cy="36.5" r="4.5" fill="#F9795E" stroke="#fff" stroke-width="1.5"/>
+          <g font-size="9" font-weight="700" fill="#16242e" text-anchor="middle"><text x="22" y="51">83%</text><text x="77" y="43">86%</text><text x="132" y="46">85%</text><text x="187" y="35">89%</text><text x="242" y="38">88%</text><text x="297" y="29">91%</text></g>
+          <g font-size="9" fill="#5d6c78" text-anchor="middle"><text x="22" y="88">Jan</text><text x="77" y="88">Feb</text><text x="132" y="88">Mar</text><text x="187" y="88">Apr</text><text x="242" y="88">May</text><text x="297" y="88">Jun</text></g>
+        </svg>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:10px"><span style="font-size:.74rem;font-weight:700;color:var(--ink);margin-right:2px">Export</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">CSV</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">PNG</span></div>
       </div>
     </div>
     <div class="prow flip reveal">
@@ -336,23 +342,41 @@ import workspaceCss from '../styles/workspace.css?raw';
     <div class="prow flip reveal">
       <div class="ptext"><div class="plabel pl-violet">Records</div><h3>Send Official Letters and Track What Comes Back</h3><p class="fix">Send appointment letters, notices and reminders from the clerk's office to any member or board. Documents members need to complete and return are tracked in their records, so you always know what is still outstanding.</p></div>
       <div class="fvisual fv-records">
-        <div class="rec-panel">
-          <div class="rec-card">
-            <div class="top"><span class="ttl">Conflict of interest disclosure</span><span class="cnt">8 of 11 returned</span></div>
-            <div class="sub">Planning Commission · due 1/15/2027</div>
-            <div class="bar"><i></i></div>
-            <div class="rec-row"><span class="av">MD</span><span class="nm">Maria Delgado</span><span class="stag stag-ok">Accepted</span></div>
-            <div class="rec-row"><span class="av">JO</span><span class="nm">James Okafor</span><span class="stag stag-ok">Accepted</span></div>
-            <div class="rec-row"><span class="av">PR</span><span class="nm">Priya Raman</span><span class="stag stag-review">To review</span></div>
-            <div class="rec-row"><span class="av">ET</span><span class="nm">Elena Torres</span><span class="stag stag-ok">Accepted</span></div>
-            <div class="rec-row"><span class="av">TB</span><span class="nm">Tom Becker</span><span class="stag stag-late">Overdue</span></div>
-          </div>
-          <div class="rec-note rec-remind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Reminder sent · 3 days before due</div>
-          <div class="rec-note rec-filed"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="ft">Filed in Elena's records</div><div class="fs">Accepted copy, locked</div></div></div>
-        </div>
+        <div class="rec-top"><span class="ttl">Conflict of interest disclosure</span><span class="cnt">8 of 11 returned</span></div>
+        <div class="sub">Planning Commission · due 1/15/2027</div>
+        <div class="bar"><i></i></div>
+        <div class="rec-row"><span class="av">MD</span><span class="nm">Maria Delgado</span><span class="stag stag-ok">Accepted</span></div>
+        <div class="rec-row"><span class="av">JO</span><span class="nm">James Okafor</span><span class="stag stag-ok">Accepted</span></div>
+        <div class="rec-row"><span class="av">PR</span><span class="nm">Priya Raman</span><span class="stag stag-review">To review</span></div>
+        <div class="rec-row"><span class="av">ET</span><span class="nm">Elena Torres</span><span class="stag stag-ok">Accepted</span></div>
+        <div class="rec-row"><span class="av">TB</span><span class="nm">Tom Becker</span><span class="stag stag-late">Overdue</span></div>
+        <div class="rec-note rec-remind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Reminder sent · 3 days before due</div>
+        <div class="rec-note rec-filed"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="ft">Filed in Elena's records</div><div class="fs">Accepted copy, locked</div></div></div>
       </div>
     </div>
     <div class="prow reveal">
+      <div class="ptext"><div class="plabel pl-coral">Appointments</div><h3>Fill Open Seats From Vacancy to Appointment</h3><p class="fix">Publish your boards, members and open seats on public pages, take applications online, and review and appoint from one list. Once someone is appointed, their term is recorded and their onboarding starts in the same place.</p></div>
+      <div class="fvisual fv-appts">
+        <div class="mock-head"><span class="bname">Planning Commission</span><span class="stag stag-late">2 open seats</span></div>
+        <div class="ap-cols">
+          <div class="ap-col"><div class="ap-col-h"><span>New</span><span>2</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#5b3fa0">LP</span><div><div class="n">Lena Park</div><div class="w">Ward 3</div></div></div>
+            <div class="ap-card"><span class="ap-av" style="background:#b43f27">MB</span><div><div class="n">Marcus Bell</div><div class="w">Ward 2</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Review</span><span>2</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#3a6a8c">DR</span><div><div class="n">Dana Ruiz</div><div class="w">Ward 3</div></div></div>
+            <div class="ap-card"><span class="ap-av" style="background:#a0522d">AS</span><div><div class="n">Ana Soto</div><div class="w">Ward 1</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Interview</span><span>1</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#2f7d6b">KO</span><div><div class="n">Kwame Osei</div><div class="w">Ward 1</div></div></div>
+          </div>
+          <div class="ap-col"><div class="ap-col-h"><span>Appointed</span><span>1</span></div>
+            <div class="ap-card"><span class="ap-av" style="background:#034872">JW</span><div><div class="n">Joe Watts</div><div class="w">Ward 2</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="prow flip reveal">
       <div class="ptext"><div class="plabel pl-mint">Surveys</div><h3>Capture Member Input with Structured Surveys</h3><p class="fix">Read the room between meetings without a tangle of reply-all email, from a quick engagement pulse to an exit survey when a member's term ends. Send to the whole board or to specific members and collect every response in one place. Responses can be anonymous when candor matters.</p></div>
       <div class="fvisual">
         <div class="mock-head" style="margin-bottom:16px"><span class="bname">Engagement pulse</span><span class="seal" style="background:var(--tint-navy);color:var(--navy)">Anonymous</span></div>
@@ -364,32 +388,6 @@ import workspaceCss from '../styles/workspace.css?raw';
           <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line-cool)"><span style="width:14px;height:14px;border-radius:50%;border:2px solid #cdd7df;flex:none"></span><span style="font-size:.86rem;color:var(--ink);flex:1">Not really</span><span style="font-size:.72rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:2px 10px;border-radius:999px">1</span></div>
         </div>
         <div class="doc-row" style="color:var(--muted);margin-top:6px"><span class="chip" style="background:var(--tint-mint)"><svg viewBox="0 0 24 24" fill="none" style="stroke:#1f9d6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> 6 of 9 members responded</div>
-      </div>
-    </div>
-    <div class="prow flip reveal">
-      <div class="ptext"><div class="plabel pl-rose">Oversight</div><h3>Gain Real Visibility Across Every Board</h3><p class="fix">GoLocal turns board activity into analytics leadership can actually use. See attendance, tenure, quorum, and task completion across every board, compare boards side by side, or focus on a single member. Then export what you need as a CSV or a chart. Clerks can search the whole platform for any member, board, seat or meeting.</p></div>
-      <div class="fvisual">
-        <div class="mock-head" style="margin-bottom:14px"><span class="bname">Analytics</span><span class="seal">All boards</span></div>
-        <div style="display:flex;gap:22px;margin-bottom:14px">
-          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Avg attendance</div><div style="font-size:1.25rem;font-weight:700;color:#1f9d6b">87%</div></div>
-          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Quorum</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy)">96%</div></div>
-          <div><div style="font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Open seats</div><div style="font-size:1.25rem;font-weight:700;color:var(--coral)">3</div></div>
-        </div>
-        <div style="font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Attendance over time, all boards</div>
-        <svg viewBox="0 0 320 96" width="100%" style="display:block" fill="none" font-family="DM Sans, sans-serif">
-          <line x1="14" y1="72" x2="306" y2="72" stroke="#e3eaf0" stroke-width="1"/>
-          <polygon points="22,72 22,58.4 77,50.2 132,52.9 187,42 242,44.7 297,36.5 297,72" fill="#034872" fill-opacity="0.07"/>
-          <polyline points="22,58.4 77,50.2 132,52.9 187,42 242,44.7 297,36.5" stroke="#034872" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="22" cy="58.4" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="77" cy="50.2" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="132" cy="52.9" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="187" cy="42" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="242" cy="44.7" r="3.5" fill="#034872" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="297" cy="36.5" r="4.5" fill="#F9795E" stroke="#fff" stroke-width="1.5"/>
-          <g font-size="9" font-weight="700" fill="#16242e" text-anchor="middle"><text x="22" y="51">83%</text><text x="77" y="43">86%</text><text x="132" y="46">85%</text><text x="187" y="35">89%</text><text x="242" y="38">88%</text><text x="297" y="29">91%</text></g>
-          <g font-size="9" fill="#5d6c78" text-anchor="middle"><text x="22" y="88">Jan</text><text x="77" y="88">Feb</text><text x="132" y="88">Mar</text><text x="187" y="88">Apr</text><text x="242" y="88">May</text><text x="297" y="88">Jun</text></g>
-        </svg>
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:10px"><span style="font-size:.74rem;font-weight:700;color:var(--ink);margin-right:2px">Export</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">CSV</span><span style="font-size:.7rem;font-weight:700;color:var(--navy);background:var(--tint-navy);padding:3px 11px;border-radius:999px">PNG</span></div>
       </div>
     </div>
   </div>
