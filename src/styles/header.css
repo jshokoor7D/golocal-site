@@ -36,7 +36,7 @@ nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blu
 .pm-item{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:10px;font-size:.875rem;font-weight:600;color:var(--navy);transition:background .15s}
 .pm-item:hover{background:var(--hero-top)}
 .pm-col:nth-child(2) .pm-item:hover{background:var(--white)}
-.pm-ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#e3edf4;color:var(--navy)}
+.pm-ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--tint-navy-strong);color:var(--navy)}
 .pm-ic svg{width:16px;height:16px}
 .pm-coral .pm-ic{background:var(--tint-coral);color:var(--coral-deep)}
 .pmenu a:focus-visible,.nav-product-btn:focus-visible,.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}

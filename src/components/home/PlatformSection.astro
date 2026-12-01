@@ -1,0 +1,33 @@
+---
+// Homepage "The platform": one card per product page, right after the hero. Names, links, taglines
+// and icons come from src/data/product-nav.ts; the descriptions are approved copy. Each card has
+// one real link ("See Board workspace"); its ::after covers the card, so the whole card is
+// clickable and a screen reader announces one link per card. Styles: index.astro (.plat-*), on top
+// of the product-card rules in marketing.css (.inc-*).
+import Icon from '../Icon.astro';
+import SectionHead from '../product/SectionHead.astro';
+import { products } from '../../data/product-nav';
+
+const descriptions: Record<string, string> = {
+  '/board-workspace': 'Meetings, documents, messages, tasks and onboarding for members and liaisons, on a phone or a computer.',
+  '/administration': "Oversight, seats and terms, records, office mail, training and surveys for the clerk's office.",
+  '/appointments': 'Public board pages, online applications and applicant tracking, from open seat to first meeting.',
+};
+---
+<section class="platform" aria-labelledby="platform-h">
+  <div class="wrap">
+    <SectionHead eyebrow="The platform" title="One platform," highlight="three parts." id="platform-h">
+      <p>Members and liaisons do the board's work in the workspace. The clerk's office runs every board from Administration and fills seats with Appointments.</p>
+    </SectionHead>
+    <div class="plat-grid">
+      {products.map((p) => (
+        <div class:list={['inc-card', 'plat-card', `plat-${p.tone}`]}>
+          <div class="plat-top"><span class="inc-ic plat-ic"><Icon name={p.icon} /></span><span class="plat-lbl">{p.name}</span></div>
+          <h3>{p.tagline}</h3>
+          <p>{descriptions[p.href]}</p>
+          <a class="inc-link plat-link" href={p.href}><span>See {p.name}</span> <Icon name="arrowRight" /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

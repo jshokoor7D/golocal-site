@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkspaceSection from '../components/home/WorkspaceSection.astro';
+import PlatformSection from '../components/home/PlatformSection.astro';
 import OversightMock from '../components/home/OversightMock.astro';
 import RecordsMock from '../components/home/RecordsMock.astro';
 import ApplicantColumnsMock from '../components/home/ApplicantColumnsMock.astro';
@@ -53,7 +54,29 @@ import workspaceCss from '../styles/workspace.css?raw';
   .float-badge .tick svg{width:17px;height:17px;stroke:#1f9d6b}
   .float-badge .ft{font-size:.78rem;font-weight:700;color:var(--navy)}
   .float-badge .fs{font-size:.7rem;color:var(--muted)}
-  /* "What we do": first section after the hero, navy tint */
+  /* "The platform": white, right after the hero; cards build on .inc-* (marketing.css) */
+  .platform{background:var(--white)}
+  .plat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .plat-card{position:relative;transition:border-color .2s,box-shadow .2s}
+  .plat-card:hover{border-color:#bcd3e2;box-shadow:var(--shadow-lg)}
+  .plat-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .plat-card .plat-ic{margin-bottom:0;flex:none;background:var(--tint-navy-strong)}
+  .plat-coral .plat-ic{background:var(--tint-coral);color:var(--coral-deep)}
+  .plat-lbl{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .plat-card h3{font-size:1.3rem;letter-spacing:-.015em}
+  .plat-card p{font-size:.94rem;line-height:1.6;margin-bottom:18px}
+  .plat-link{display:flex;align-items:center;gap:6px;font-size:.906rem;color:var(--coral-text)}
+  .plat-link svg{width:15px;height:15px;flex:none;transition:transform .2s}
+  .plat-link:hover{text-decoration:none}
+  .plat-card:hover .plat-link span{text-decoration:underline;text-underline-offset:3px}
+  .plat-card:hover .plat-link svg{transform:translateX(3px)}
+  /* the link covers the whole card; its focus ring follows the card's corners */
+  .plat-link::after{content:"";position:absolute;inset:-1px;border-radius:20px}
+  .plat-link:focus-visible{outline:none}
+  .plat-link:focus-visible::after{outline:2px solid var(--navy);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.plat-card,.plat-link svg{transition:none}.plat-card:hover .plat-link svg{transform:none}}
+  @media (max-width:700px){.plat-grid{grid-template-columns:1fr;gap:12px}}
+  /* "What we do": navy tint */
   #how{background:var(--tint-navy)}
   .fv-onboard{position:relative;padding-left:30px}
   .fv-onboard .step{position:relative;display:flex;align-items:flex-start;gap:14px;padding-bottom:18px}
@@ -113,6 +136,14 @@ import workspaceCss from '../styles/workspace.css?raw';
     /* keep the hero "8 of 9 opened" card inside the screen */
     .float-badge{left:12px}
   }
+  /* Below 390px the Documents card's tab row (Meetings, Policies, Reports) was wider than the
+     column and pushed the page 4px sideways at 360. Narrower padding there; 390+ is unchanged. */
+  @media (max-width:389px){
+    #how .prow{grid-template-columns:minmax(0,1fr)}
+    .fv-docs{padding-left:20px;padding-right:20px}
+    .doc-tabs{gap:6px !important}
+    .doc-tabs > span{padding-left:10px !important;padding-right:10px !important}
+  }
 </style>
 <style is:inline slot="head" set:html={workspaceCss}></style>
 <header class="hero">
@@ -140,6 +171,7 @@ import workspaceCss from '../styles/workspace.css?raw';
     </div>
   </div>
 </header>
+<PlatformSection />
 <section id="how">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">What we do</span><h2>Tools to manage and support local <span class="hl-coral">boards and commissions.</span></h2></div>
@@ -183,10 +215,10 @@ import workspaceCss from '../styles/workspace.css?raw';
     </div>
     <div class="prow flip reveal">
       <div class="ptext"><div class="plabel pl-navy">Documents</div><h3>One Secure Home for Every Board Document</h3><p class="fix">Share every board document in one secure place where the whole board can find it. Bylaws, past minutes, reports, and reference material stay organized and accessible, not scattered across inboxes and personal drives. And because it lives with the board, the knowledge survives both member and staff turnover.</p></div>
-      <div class="fvisual">
+      <div class="fvisual fv-docs">
         <span class="bname" style="font-size:1.02rem;font-weight:700;color:var(--navy)">Board library</span>
         <div style="position:absolute;right:18px;top:18px;transform:rotate(0deg);background:#fff;border:1px solid var(--line-cool);border-radius:12px;box-shadow:var(--shadow-md);padding:7px 13px;display:flex;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#157a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span style="font-size:.74rem;font-weight:700;color:#157a52">Secure</span></div>
-        <div style="display:flex;gap:8px;margin:16px 0 14px">
+        <div class="doc-tabs" style="display:flex;gap:8px;margin:16px 0 14px">
           <span style="display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-weight:600;font-size:.82rem;padding:8px 15px;border-radius:9px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg><span>Meetings</span></span>
           <span style="background:var(--tint-navy);color:var(--navy);font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:9px">Policies</span>
           <span style="background:var(--tint-navy);color:var(--navy);font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:9px">Reports</span>
