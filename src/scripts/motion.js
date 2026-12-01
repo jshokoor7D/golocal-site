@@ -1,14 +1,15 @@
 // Site-wide motion: one IntersectionObserver per page, each animation plays once.
 // CSS: src/styles/motion.css. Both are emitted by BaseLayout on every page.
 //
+// The rule: something moves only when it shows the product doing something (a bar filling, a
+// card arriving, an applicant being appointed, a chart drawing). Page text, headings, cards and
+// mock entrances never move, so they are visible on first paint.
+//
 // Markup:
-//   data-a="up|rise|pop|fade|slide|fill|draw|mask"  an element that moves (see motion.css)
+//   data-a="up|pop|fade|slide|fill|draw|mask"  an element that moves (see motion.css)
 //   data-d="150"           its delay in ms after its trigger fires
 //   data-at                a trigger: when it comes into view, every [data-a] inside it (and
 //                          itself) starts. A [data-a] outside any trigger is its own trigger.
-//   data-stagger="70"      on a container: its direct children get data-a (data-stagger-a,
-//                          default "up") and delays data-stagger-from + i * 70
-//   data-count             a number counted up from 0 (inside hidden-from-screen-reader mocks)
 //   data-move=".sel"       the applicant card that moves from Interview (the column matching
 //                          .sel in the same trigger) to Appointed; data-was="2" on a column
 //                          count shows that value until the card lands
@@ -21,20 +22,10 @@
   var root = document.documentElement;
   if (!root.classList.contains('motion')) return;
 
-  var DUR = { up: 500, rise: 600, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700 };
+  var DUR = { up: 500, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700 };
   var $ = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
   var delayOf = function (el) { return +(el.getAttribute('data-d') || 0); };
 
-  // staggered lists: give each child a kind and a delay
-  $('[data-stagger]').forEach(function (list) {
-    var step = +list.getAttribute('data-stagger');
-    var from = +(list.getAttribute('data-stagger-from') || 0);
-    var kind = list.getAttribute('data-stagger-a') || 'up';
-    [].slice.call(list.children).forEach(function (c, i) {
-      if (!c.hasAttribute('data-a')) c.setAttribute('data-a', kind);
-      if (!c.hasAttribute('data-d')) c.setAttribute('data-d', from + i * step);
-    });
-  });
   $('[data-a]').forEach(function (el) {
     var d = delayOf(el);
     if (d) el.style.setProperty('--d', d + 'ms');
@@ -64,12 +55,11 @@
     // one cleanup per trigger, after its last step
     if (instant) { els.forEach(settle); return; }
     setTimeout(function () { els.forEach(settle); }, end + 60);
-    owned(trigger, '[data-count]').forEach(count);
     owned(trigger, '[data-move]').forEach(move);
   }
 
-  // A number counted up from 0 (800ms, ease-out). The real text keeps its place and width,
-  // drawn transparent, under an overlay that shows the count.
+  // Show `text` over a number while keeping the real one's place and width: the real text is
+  // drawn transparent under an overlay. Returns the function that takes the overlay off.
   function overlay(el, text) {
     var o = document.createElement('span');
     o.setAttribute('aria-hidden', 'true');
@@ -85,21 +75,6 @@
       if (!el.getAttribute('style')) el.removeAttribute('style');
     };
   }
-  function count(el) {
-    var target = +el.textContent.trim();
-    var start = +(el.getAttribute('data-count') || 0); // delay in ms
-    var done = overlay(el, '0');
-    var label = el.lastChild;
-    setTimeout(function () {
-      var t0 = performance.now();
-      (function frame(now) {
-        var p = Math.min(1, (now - t0) / 800);
-        label.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(frame); else done();
-      })(t0);
-    }, start);
-  }
-
   // Applicant columns: the card (Joe Watts, written in Appointed) starts under the last card in
   // Interview, lifts, moves to Appointed and settles. With four columns it starts as Interview's
   // second card; with two columns (Interview and Appointed side by side, one card tall) it slides

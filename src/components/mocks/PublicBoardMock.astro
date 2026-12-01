@@ -8,17 +8,17 @@ const roster = [
   { role: 'Member', name: 'Jun Lee', term: 'to 2026' },
 ];
 ---
-<div class="mk-card mk-browser" data-a="rise" data-d="150">
+<div class="mk-card mk-browser">
   <div class="mk-url">boards.yourcity.gov / planning-commission</div>
   <div class="mk-board">
     <div class="mk-title">Planning Commission</div>
     <div class="mk-sub">Meets the first Tuesday of each month</div>
     <div class="mk-roster">
       <span class="mk-th">Role</span><span class="mk-th">Member</span><span class="mk-th r">Term</span>
-      {roster.map((r, i) => r.name ? (
-        <><span class="role" data-a="fade" data-d={450 + i * 70}>{r.role}</span><span class="nm" data-a="fade" data-d={450 + i * 70}>{r.name}</span><span class="term r" data-a="fade" data-d={450 + i * 70}>{r.term}</span></>
+      {roster.map((r) => r.name ? (
+        <><span class="role">{r.role}</span><span class="nm">{r.name}</span><span class="term r">{r.term}</span></>
       ) : (
-        <><span class="role" data-a="fade" data-d={450 + i * 70}>{r.role}</span><span class="open" data-a="fade" data-d={450 + i * 70}>Open seat</span><span class="r"><span class="mk-apply" data-a="pop" data-d={450 + roster.length * 70 + 150}>Apply</span></span></>
+        <><span class="role">{r.role}</span><span class="open">Open seat</span><span class="r"><span class="mk-apply">Apply</span></span></>
       ))}
     </div>
   </div>

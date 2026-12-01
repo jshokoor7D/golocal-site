@@ -8,19 +8,18 @@
    Elements opt in with data-a (kind of motion); motion.js adds .in when the element's trigger
    comes into view, and removes data-a once the motion has finished, so these rules stop
    applying and the element is left exactly as written.
-     up    fade up 12px, 500ms         rise  fade up 16px, 600ms (hero and feature mocks)
+   Only things that show the product doing something use it (see motion.js).
+     up    fade up 12px, 500ms         mask  the workspace arrow, revealed as drawn
      pop   scale from .96, 400ms       fade  opacity only, 400ms
      slide fade up 14px, 500ms         fill  progress bar width from 0, 600ms
      draw  SVG stroke drawn along its path (pathLength="1"), 700ms
    --d (set by motion.js) is the delay after the trigger. */
 @media (prefers-reduced-motion: no-preference){
   .motion [data-a]{transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms) !important}
-  .motion [data-a="rise"]{transition-duration:.6s !important}
   .motion [data-a="pop"],.motion [data-a="fade"]{transition-duration:.4s !important}
   .motion [data-a]:not(.in){opacity:0 !important}
   .motion [data-a="up"]:not(.in){transform:translateY(12px) !important}
   .motion [data-a="slide"]:not(.in){transform:translateY(14px) !important}
-  .motion [data-a="rise"]:not(.in){transform:translateY(16px) !important}
   .motion [data-a="pop"]:not(.in){transform:scale(.96) !important}
   /* progress bars: the bar is always visible; only its fill grows */
   .motion [data-a="fill"]{transition:width .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms) !important}

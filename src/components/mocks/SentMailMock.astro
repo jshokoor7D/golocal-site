@@ -5,10 +5,10 @@ const sent = [
   { t: 'Your reappointment to the Housing Commission', d: '12/8', to: 'To: Ben Alvarez', tags: [['Delivered', 'stag-ok'], ['Replied', 'stag-review']] },
 ];
 ---
-<div class="mk-card mk-mail" data-at data-a="rise" data-d="150">
+<div class="mk-card mk-mail">
   <div class="mk-head"><span class="mk-title">Sent</span><span class="mk-sub">Kept permanently</span></div>
-  {sent.map((m, i) => (
-    <div class="mk-msg" data-a="up" data-d={450 + i * 80}>
+  {sent.map((m) => (
+    <div class="mk-msg">
       <div class="top"><span class="t">{m.t}</span><span class="d">{m.d}</span></div>
       <div class="to">{m.to}</div>
       <div class="tags">{m.tags.map(([l, c]) => <span class:list={['stag', c]}>{l}</span>)}</div>
