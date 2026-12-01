@@ -41,7 +41,7 @@
    header's measured height plus a 24px gap (96px before it runs).
    When the window is too short for the whole rail, the script shrinks it, in this order
    (data-mode): "compact" (tighter items, no description lines), then "compact-nocard" (also no
-   "See it with your boards" card). Only when the window is under 600px tall, or even that does
+   "See it with your boards" card). Only when the window is under 480px tall, or even that does
    not fit, is it "static": the full rail, scrolling with the page. */
 .rail-sticky{position:sticky;top:var(--rail-top,96px)}
 .rail-sticky[data-mode="static"]{position:static}
