@@ -15,10 +15,10 @@
 //
 // Nothing is hidden unless the <head> gate (BaseLayout) put .motion on <html>, which it does
 // only when JavaScript runs, IntersectionObserver exists and reduced motion is off. If this
-// script never runs, the gate takes .motion off again after 3 seconds.
+// script never runs, or fails before it has finished setting up, the gate takes .motion off
+// again after 3 seconds.
 (function () {
   var root = document.documentElement;
-  window.__motion = 1;
   if (!root.classList.contains('motion')) return;
 
   var DUR = { up: 500, rise: 600, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700 };
@@ -111,7 +111,9 @@
     var cards = from.querySelectorAll('.ap-card');
     var last = cards[cards.length - 1];
     var a = last.getBoundingClientRect(), b = card.getBoundingClientRect();
-    var sideBySide = Math.abs(a.top - b.top) < 4;
+    // room under the last Interview card for this one (four columns: every column is two cards
+    // tall)? If not (two columns: Interview and Appointed share a one-card row), slide across
+    var sideBySide = from.getBoundingClientRect().bottom - (a.bottom + 7) < b.height - 1;
     var dx = a.left - b.left;
     var dy = sideBySide ? 0 : a.bottom + 7 - b.top; // 7px: the gap between cards
     var wait = delayOf(card), dur = 900;
@@ -175,4 +177,6 @@
   });
   bottom.observe(sentinel);
   triggers.forEach(function (t) { io.observe(t); });
+  // set last: if anything above threw, the gate's 3-second fallback takes .motion off
+  window.__motion = 1;
 })();
