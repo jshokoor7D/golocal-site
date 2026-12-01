@@ -116,9 +116,11 @@
 .fit-stage{transform:scale(var(--s));transform-origin:top left}
 
 /* clerk overview (Administration hero): 820 x 640 */
-.co-fit{--w:820px;--h:640px;--s:.658}
-.co-fit .fit-stage{width:820px;height:640px}
-.co{width:820px;height:640px;display:flex;overflow:hidden;font-size:12px;line-height:1.45;color:var(--ink);border-radius:var(--radius)}
+/* Same frame and scale as the Board workspace hero: a 960 x 680 stage (the workspace composition)
+   with the 780 x 620 window at its top left, where the workspace computer view sits. */
+.co-fit{--w:960px;--h:680px;--s:var(--hero-s)}
+.co-fit .fit-stage{width:960px;height:680px}
+.co{width:780px;height:620px;display:flex;overflow:hidden;font-size:12px;line-height:1.45;color:var(--ink);border-radius:var(--radius)}
 .co svg{flex:none}
 .co-side{width:176px;flex:none;background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:1px;color:#fff}
 .co-city{display:flex;align-items:center;gap:8px;margin:0 4px 14px;font-weight:700;font-size:13.5px}
@@ -195,22 +197,24 @@
 .co-fit .co{border:1px solid var(--line-tint);box-shadow:var(--shadow-md)}
 
 /* member portal, computer and phone (Board workspace hero): the homepage workspace mocks, scaled */
-.hero-ws.ws-fit{--s:.5625;margin:0}
+/* One hero mock scale for /board-workspace and /administration, so both heroes show their
+   computer view at the same size: --hero-s on .hero-mock, used as --s by both fits. */
+.hero-mock{--hero-s:.5625}
+.hero-ws.ws-fit{--s:var(--hero-s);margin:0}
 @media (max-width:1119px){
-  .co-fit{--s:.5}
-  .hero-ws.ws-fit{--s:.43}
+  .hero-mock{--hero-s:.43}
 }
 @media (max-width:940px){
-  .co-fit{--s:.683}
-  .hero-ws.ws-fit{--s:.583}
+  .hero-mock{--hero-s:.583}
 }
+/* phones: Board workspace shows its phone view, Administration its window alone; both centered */
 @media (max-width:699px){
-  .co-fit{--s:.55}
   .hero-ws.ws-fit{--s:.75;width:calc(290px * var(--s));height:calc(620px * var(--s));margin:0 auto}
+  .co-fit{--w:780px;--h:620px;--s:.6;margin:0 auto}
 }
 @media (max-width:519px){
-  .co-fit{--s:.4}
+  .co-fit{--s:.42}
 }
 @media (max-width:399px){
-  .co-fit{--s:.36}
+  .co-fit{--s:.38}
 }

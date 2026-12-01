@@ -8,7 +8,7 @@
 // Product menu (above 940px): a button that opens a three-column panel of links, one column per
 // product page (src/data/product-nav.ts). Opens on click, or on hover after a short delay;
 // closes on Escape, a click outside, or focus leaving it. Below 940px the same links sit in the
-// mobile menu as three accordion groups, one open at a time.
+// mobile menu as three accordion groups, one open at a time, followed by the section links.
 import Icon from './Icon.astro';
 import { products } from '../data/product-nav';
 interface Props { isHome: boolean }
@@ -50,7 +50,6 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
         <a class="mm-link" href={sec('how')}>How it works</a>
         <a class="mm-link" href={sec('who')}>Who it serves</a>
         <a class="mm-link" href={sec('faq')}>FAQ</a>
-        <a class="mm-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a>
       </div>
     </div>
   </div>

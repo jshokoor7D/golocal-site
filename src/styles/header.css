@@ -45,7 +45,7 @@ nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blu
    Open/close animates the row height (0fr -> 1fr) and opacity; .mobile-menu-clip
    clips the links while the row is collapsing. visibility keeps closed links out of
    the tab order and away from screen readers. Inside: the three product groups
-   (accordion, one open at a time), the section links, then the "Get in touch" button. */
+   (accordion, one open at a time), then the section links. */
 .mobile-menu{display:none}
 .mobile-menu-clip{overflow:hidden;min-height:0}
 .mobile-menu-list{display:flex;flex-direction:column;padding:6px 28px 20px;border-top:1px solid var(--line-cool);max-height:calc(100vh - 73px);max-height:calc(100dvh - 73px);overflow-y:auto;overscroll-behavior:contain}
@@ -62,7 +62,6 @@ nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blu
 .mm-see{display:inline-block;margin-top:10px;padding:4px 2px;font-weight:700;font-size:.92rem;color:var(--coral-deep)}
 .mm-link{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid var(--line-cool)}
 .mm-link:last-of-type{border-bottom:none}
-.mm-cta{margin-top:12px;text-align:center;background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:1rem}
 @media (max-width:940px){
   .nav-link,.nav-product{display:none}
   .nav-toggle{display:flex}
