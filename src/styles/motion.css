@@ -13,6 +13,7 @@
      pop   scale from .96, 400ms       fade  opacity only, 400ms
      slide fade up 14px, 500ms         fill  progress bar width from 0, 600ms
      draw  SVG stroke drawn along its path (pathLength="1"), 700ms
+     count a number shows data-was, then steps to its real value, 400ms
    --d (set by motion.js) is the delay after the trigger. */
 @media (prefers-reduced-motion: no-preference){
   .motion [data-a]{transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms) !important}
@@ -31,10 +32,17 @@
   /* the workspace callout's dashed arrow is revealed through a mask drawn the same way */
   .motion [data-a="mask"]{mask:url(#wsArrowMask)}
   .motion [data-a="mask"]:not(.in){opacity:1 !important}
+  /* numbers that step up: the earlier value (data-was) is drawn over the real one, which is
+     kept in place but transparent, until motion.js adds .in at the step; then it rises in */
+  .motion [data-a="count"]{display:inline-block;position:relative;transition:none !important}
+  .motion [data-a="count"]:not(.in){opacity:1 !important;-webkit-text-fill-color:transparent}
+  .motion [data-a="count"]:not(.in)::after{content:attr(data-was);position:absolute;right:0;top:0;-webkit-text-fill-color:currentColor}
+  .motion [data-a="count"].in:not(.now){animation:count-step .4s cubic-bezier(.2,.7,.2,1)}
   /* anything already scrolled past when it is first seen appears at once */
   .motion [data-a].now{transition:none !important}
   /* How it works (Board workspace): the newly shown card content fades in */
   .hiw-fade{animation:hiw-fade .15s ease-out}
 }
 @keyframes hiw-fade{from{opacity:0}to{opacity:1}}
+@keyframes count-step{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
 @media print{.motion [data-a]{opacity:1 !important;transform:none !important}}

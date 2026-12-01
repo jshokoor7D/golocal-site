@@ -1,19 +1,20 @@
 ---
 // "Open seats across your boards": used on /appointments (Public board pages) and
 // /administration (Boards, seats and terms). CSS: src/styles/mocks.css.
+// Motion: the Planning Commission applicant count steps up by one (`was`) to its number.
 const rows = [
-  { board: 'Planning Commission', seats: 11, open: '2 open', applicants: '6' },
+  { board: 'Planning Commission', seats: 11, open: '2 open', applicants: '6', was: '5' },
   { board: 'Housing Commission', seats: 7, open: '1 open', applicants: '3' },
   { board: 'Environmental Policy Commission', seats: 9, open: null, applicants: '—' },
   { board: 'Historic Preservation', seats: 7, open: '1 open', applicants: '1' },
 ];
 ---
-<div class="mk-card mk-seats">
+<div class="mk-card mk-seats" data-at>
   <div class="mk-title">Open seats across your boards</div>
   <div class="mk-seats-grid">
     <span class="mk-th">Board</span><span class="mk-th r">Seats</span><span class="mk-th r">Vacancies</span><span class="mk-th r">Applicants</span>
     {rows.map((r) => (
-      <><span class="bd">{r.board}</span><span class="n r">{r.seats}</span><span class="r">{r.open ? <span class="stag stag-late">{r.open}</span> : <span class="n">Full</span>}</span><span class="ap r">{r.applicants}</span></>
+      <><span class="bd">{r.board}</span><span class="n r">{r.seats}</span><span class="r">{r.open ? <span class="stag stag-late">{r.open}</span> : <span class="n">Full</span>}</span><span class="ap r">{r.was ? <span data-a="count" data-was={r.was} data-d="500">{r.applicants}</span> : r.applicants}</span></>
     ))}
   </div>
 </div>

@@ -1,15 +1,17 @@
-// Site-wide motion: one IntersectionObserver per page, each animation plays once.
+// Site-wide motion: each animation plays once, when its graphic's center is 60% down the window.
 // CSS: src/styles/motion.css. Both are emitted by BaseLayout on every page.
 //
 // The rule: something moves only when it shows the product doing something (a bar filling, a
-// card arriving, an applicant being appointed, a chart drawing). Page text, headings, cards and
-// mock entrances never move, so they are visible on first paint.
+// card arriving, an applicant being appointed, a chart drawing, a count stepping up). Page text,
+// headings, cards and mock entrances never move, so they are visible on first paint.
 //
 // Markup:
-//   data-a="up|pop|fade|slide|fill|draw|mask"  an element that moves (see motion.css)
+//   data-a="up|pop|fade|slide|fill|draw|mask|count"  an element that moves (see motion.css);
+//                          a count also carries data-was, the value it steps up from
 //   data-d="150"           its delay in ms after its trigger fires
-//   data-at                a trigger: when it comes into view, every [data-a] inside it (and
-//                          itself) starts. A [data-a] outside any trigger is its own trigger.
+//   data-at                a trigger: when it is in view (see "A trigger starts" below), every
+//                          [data-a] inside it (and itself) starts. A [data-a] outside any
+//                          trigger is its own trigger.
 //   data-move=".sel"       the applicant card that moves from Interview (the column matching
 //                          .sel in the same trigger) to Appointed; data-was="2" on a column
 //                          count shows that value until the card lands
@@ -22,7 +24,7 @@
   var root = document.documentElement;
   if (!root.classList.contains('motion')) return;
 
-  var DUR = { up: 500, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700 };
+  var DUR = { up: 500, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700, count: 400 };
   var $ = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
   var delayOf = function (el) { return +(el.getAttribute('data-d') || 0); };
 
@@ -50,7 +52,9 @@
     els.forEach(function (el) {
       end = Math.max(end, delayOf(el) + (DUR[el.getAttribute('data-a')] || 500));
       if (instant) el.classList.add('now');
-      el.classList.add('in');
+      // a count shows its earlier value until its step, so its .in waits for its delay
+      if (!instant && el.getAttribute('data-a') === 'count') setTimeout(function () { el.classList.add('in'); }, delayOf(el));
+      else el.classList.add('in');
     });
     // one cleanup per trigger, after its last step
     if (instant) { els.forEach(settle); return; }
@@ -123,34 +127,56 @@
   // triggers: every [data-at], and every [data-a] that is not inside one
   var triggers = $('[data-at]').concat($('[data-a]').filter(function (el) { return !el.parentElement.closest('[data-at]'); }));
   var pending = new Set(triggers);
+  // A trigger starts when the vertical center of its graphic reaches 60% of the window height
+  // from the top. If the page cannot scroll far enough for that (a graphic near the bottom of
+  // the page), it starts once the graphic is fully in the window (or, for one taller than the
+  // window, once the page is scrolled to the end).
+  // A graphic already scrolled past (an anchor jump, or the page reloaded further down) shows
+  // finished at once.
+  // The observer keeps the set of graphics in or near the window; scrolling checks only those.
+  var near = new Set();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var t = e.target;
       if (!pending.has(t)) return;
-      if (e.isIntersecting) fire(t, false);
-      // already scrolled past (an anchor jump, or the page reloaded further down): show at once
-      else if (e.boundingClientRect.bottom < 0) fire(t, true);
+      if (e.isIntersecting) near.add(t);
+      else {
+        near.delete(t);
+        if (e.boundingClientRect.bottom <= 0) fire(t, true);
+      }
     });
-  }, { rootMargin: '0px 0px -30% 0px' });
+    check();
+  });
+  function check() {
+    var vh = innerHeight, line = vh * 0.6;
+    var left = document.documentElement.scrollHeight - vh - scrollY; // scroll still possible
+    near.forEach(function (t) {
+      var r = t.getBoundingClientRect(), center = (r.top + r.bottom) / 2;
+      if (center <= line) return fire(t, false);
+      if (center - left <= line) return; // it will get there
+      if (r.top >= -0.5 && r.bottom <= vh + 0.5) fire(t, false);
+      else if (r.height > vh && left < 1) fire(t, false);
+    });
+  }
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; check(); });
+  }
   function fire(t, instant) {
     pending.delete(t);
+    near.delete(t);
     io.unobserve(t);
     play(t, instant);
-    if (!pending.size) { bottom.disconnect(); sentinel.remove(); }
+    if (!pending.size) {
+      io.disconnect();
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', onScroll);
+    }
   }
-  // At the very bottom of the page, the last sections may never reach the trigger line: when
-  // the end of the page comes into view, play whatever is on screen.
-  var sentinel = document.createElement('div');
-  sentinel.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(sentinel);
-  var bottom = new IntersectionObserver(function (entries) {
-    if (!entries[0].isIntersecting) return;
-    pending.forEach(function (t) {
-      var r = t.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) fire(t, false);
-    });
-  });
-  bottom.observe(sentinel);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
   triggers.forEach(function (t) { io.observe(t); });
   // set last: if anything above threw, the gate's 3-second fallback takes .motion off
   window.__motion = 1;

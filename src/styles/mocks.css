@@ -88,6 +88,10 @@
 .mk-doc .who{flex:1;min-width:0}
 .mk-doc .t{font-size:.84rem;font-weight:600;color:var(--ink)}
 .mk-doc .s{font-size:.72rem;color:var(--muted)}
+/* a module's completion: a thin .mk-bar (surveys, below) with its percentage */
+.mk-done{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:240px}
+.mk-done .mk-bar{flex:1;height:6px;margin:0}
+.mk-done span{font-size:.7rem;color:var(--muted);white-space:nowrap}
 
 /* surveys: annual check-in */
 .mk-survey{padding:20px 22px;max-width:560px}
