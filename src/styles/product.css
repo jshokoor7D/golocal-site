@@ -38,11 +38,19 @@
 /* The list and the card stick as one block, just below the header and beneath it in stacking
    order (no z-index: the header's 60 is above it; a z-index here would also change how Chrome
    renders text elsewhere on the page). --rail-top is set by FeatureRail's script from the
-   header's measured height plus a 24px gap (96px before it runs). When the window is too short
-   for the header and the whole rail, the script sets data-fit="no" and the rail scrolls with the
-   page. */
+   header's measured height plus a 24px gap (96px before it runs).
+   When the window is too short for the whole rail, the script shrinks it, in this order
+   (data-mode): "compact" (tighter items, no description lines), then "compact-nocard" (also no
+   "See it with your boards" card). Only when the window is under 600px tall, or even that does
+   not fit, is it "static": the full rail, scrolling with the page. */
 .rail-sticky{position:sticky;top:var(--rail-top,96px)}
-.rail-sticky[data-fit="no"]{position:static}
+.rail-sticky[data-mode="static"]{position:static}
+.rail-sticky[data-mode^="compact"] .rail-nav ul{padding:6px;gap:0}
+.rail-sticky[data-mode^="compact"] .rail-item{padding:5px 8px;gap:10px}
+.rail-sticky[data-mode^="compact"] .rail-ic{width:28px;height:28px;border-radius:8px}
+.rail-sticky[data-mode^="compact"] .rail-ic svg{width:15px;height:15px}
+.rail-sticky[data-mode^="compact"] .rail-s{display:none}
+.rail-sticky[data-mode="compact-nocard"] .rail-card{display:none}
 .rail-nav ul{list-style:none;background:var(--hero-top);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:2px}
 .rail-item{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;border:1px solid transparent;transition:background .2s,border-color .2s,box-shadow .2s}
 .rail-item:hover{background:rgba(255,255,255,.7)}
@@ -144,7 +152,7 @@
 /* short screens, until the script has measured: a rail taller than the screen would be cut off,
    so it scrolls with the page */
 @media (max-height:680px){
-  .rail-sticky:not([data-fit]){position:static}
+  .rail-sticky:not([data-mode]){position:static}
 }
 /* reduced motion: no animated transitions anywhere on the product pages (including the shared
    buttons and FAQ icon); smooth scrolling is already off (shared.css) */
