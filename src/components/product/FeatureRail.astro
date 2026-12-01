@@ -1,6 +1,7 @@
 ---
-// Feature sections with the section rail (Rail B) on the left. Above 940px the rail stays in place
-// under the header while the sections scroll, and leaves with the last section; the item for the
+// Feature sections with the section rail (Rail B) on the left. Above 940px the rail (list and card
+// as one block) stays in place just below the header while the sections scroll, and leaves with
+// the last section; on a window too short for it, it scrolls with the page. The item for the
 // section in view is highlighted (aria-current). At 940px and below the rail is hidden and the
 // sections stack. The FeatureSection components go in the default slot.
 import Icon from '../Icon.astro';
@@ -33,6 +34,22 @@ const { items, cardText } = Astro.props;
   </div>
 </div>
 <script is:inline>
+  (function(){
+    // Sticky placement: the list and card stick as one block 24px below the header, measured
+    // rather than assumed (the header's height can change, e.g. with text size). If the window
+    // is too short for the header plus the whole rail, the rail scrolls with the page instead.
+    var nav=document.querySelector('.site-nav'), st=document.querySelector('.rail-sticky');
+    if(!nav||!st) return;
+    var GAP=24;
+    var place=function(){
+      var top=nav.offsetHeight+GAP;
+      st.style.setProperty('--rail-top', top+'px');
+      st.setAttribute('data-fit', top+st.offsetHeight+GAP<=window.innerHeight?'yes':'no');
+    };
+    place();
+    window.addEventListener('resize', place);
+    if('ResizeObserver' in window){ var ro=new ResizeObserver(place); ro.observe(nav); ro.observe(st); }
+  })();
   (function(){
     // Scroll-spy: highlight the rail item for the section crossing a band near the top of the
     // screen. Clicking an item is a normal in-page link (smooth only without reduced motion).

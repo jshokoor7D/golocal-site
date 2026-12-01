@@ -15,7 +15,7 @@ interface Props { isHome: boolean }
 const { isHome } = Astro.props;
 const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 ---
-<nav>
+<nav class="site-nav">
   <div class="wrap nav-inner">
     <a class="brand" href={isHome ? '#top' : '/'}><img class="brand-logo" src="/logo-dark.png" alt="GoLocal" /></a>
     <div class="nav-right"><div class="nav-product"><button class="nav-link nav-product-btn" type="button" aria-expanded="false" aria-controls="productMenu">Product<Icon name="chevronDown" class="nav-chev" /></button><div class="pmenu" id="productMenu" hidden>
@@ -54,7 +54,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
   </div>
 </nav>
 <script is:inline>
-  const navEl=document.querySelector('nav');
+  const navEl=document.querySelector('.site-nav');
   const onScroll=()=>{ if(navEl) navEl.classList.toggle('scrolled', window.scrollY>24); };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
