@@ -3,6 +3,12 @@
 // CSS. Used by the homepage WorkspaceSection (full size, with its callout) and the
 // /board-workspace hero (scaled). Must sit inside a .ws-stage. Styles: src/styles/workspace.css.
 // Amber appears here only on the "New task" icon (approved exception) and in the GoLocal logo.
+//
+// brand: "golocal" (homepage: the GoLocal logo, which the callout points at) or "city" (the
+// /board-workspace hero: the "Your City" building icon and name, as in the clerk overview).
+import Icon from "../Icon.astro";
+interface Props { brand?: "golocal" | "city" }
+const { brand = "golocal" } = Astro.props;
 
 // Icon paths (24x24 stroke icons), copied from lucide-react 1.9.0, the version the
 // GoLocal app uses, so each mock icon matches the one the app shows for that item.
@@ -72,7 +78,7 @@ const tabs = nav.slice(0, 5);
         <!-- computer view -->
         <div class="ws-desktop">
           <div class="ws-side">
-            <img class="ws-logo" src="/logo-light.png" alt="" />
+            {brand === "city" ? <div class="ws-city"><span><Icon name="cityHall" /></span>Your City</div> : <img class="ws-logo" src="/logo-light.png" alt="" />}
             <div class="ws-me">
               <span class="ws-av av-coral">ET</span>
               <div><div class="nm">Elena Torres</div><div class="sb">Member</div><div class="sb">Onboarding 4 of 6</div></div>
@@ -140,7 +146,7 @@ const tabs = nav.slice(0, 5);
           <div class="ws-screen">
             <div class="ws-pbar">
               <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.menu} /></span>
-              <span class="ws-plogo"><img src="/logo-light.png" alt="" /></span>
+              {brand === "city" ? <span class="ws-plogo ws-city"><span><Icon name="cityHall" /></span>Your City</span> : <span class="ws-plogo"><img src="/logo-light.png" alt="" /></span>}
               <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.bell} /></span>
               <span class="ws-av av-coral">ET</span>
             </div>

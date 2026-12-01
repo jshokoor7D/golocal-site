@@ -2,7 +2,10 @@
 // Administration hero: the clerk's Overview for a medium-sized city (31 boards, 296 members),
 // following the app's clerk Overview layout: navy sidebar, four stat cells, then Boards with
 // Members below it on the left, Upcoming meetings with Insights below it on the right.
-// A fixed 820 x 640 composition scaled to fit (.co-fit in src/styles/mocks.css).
+// A fixed 960 x 680 window (the footprint of the Board workspace hero) scaled to fit, with a
+// floating copy of the Insights card drawn unscaled over its lower-right edge, the way the phone
+// overlaps on Board workspace. On phones the window is cropped to its top (stat cells, then the
+// tops of Boards and Upcoming meetings) and enlarged. CSS: .co-fit in src/styles/mocks.css.
 import Icon from '../Icon.astro';
 import type { IconName } from '../../data/icons';
 const nav: { label: string; icon: IconName }[] = [
@@ -107,5 +110,11 @@ const insights = [
         </div>
       </div>
     </div>
+  </div>
+  <div class="co-float">
+    <div class="co-card-h"><span><i class="co-dot"></i>Insights</span><span class="link">12</span></div>
+    {insights.slice(0, 2).map(([t, s]) => (
+      <div class="co-insight"><span class="ic"><Icon name="clock" /></span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>
+    ))}
   </div>
 </div>

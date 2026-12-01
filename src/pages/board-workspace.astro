@@ -1,7 +1,7 @@
 ---
 // /board-workspace: where members and staff liaisons do the board's work. The hero reuses the
-// homepage workspace mocks (computer and phone views), scaled. Copy is approved; change it only
-// with sign-off.
+// homepage workspace mocks (computer and phone views), scaled, with "Your City" in place of the
+// logo. Copy is approved; change it only with sign-off.
 import ProductLayout from '../components/product/ProductLayout.astro';
 import ProductHero from '../components/product/ProductHero.astro';
 import HowItWorks from '../components/product/HowItWorks.astro';
@@ -29,7 +29,7 @@ const faq = [
     body="Liaisons run the board and members serve from one shared workspace: meetings, documents, messages, tasks and onboarding, on a phone or a computer."
     secondary={{ label: 'See how it works', href: '#how-it-works' }}
   >
-    <div class="ws-fit hero-ws"><div class="ws-stage"><WorkspaceDevices /></div></div>
+    <div class="ws-fit hero-ws"><div class="ws-stage"><WorkspaceDevices brand="city" /></div></div>
   </ProductHero>
 
   <HowItWorks />
