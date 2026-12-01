@@ -1,4 +1,4 @@
-// Site-wide motion: each animation plays once, when its graphic's center is 60% down the window.
+// Site-wide motion: each animation plays once, when its graphic's center is 75% down the window.
 // CSS: src/styles/motion.css. Both are emitted by BaseLayout on every page.
 //
 // The rule: something moves only when it shows the product doing something (a bar filling, a
@@ -6,8 +6,8 @@
 // headings, cards and mock entrances never move, so they are visible on first paint.
 //
 // Markup:
-//   data-a="up|pop|fade|slide|fill|draw|mask|count"  an element that moves (see motion.css);
-//                          a count also carries data-was, the value it steps up from
+//   data-a="up|pop|fade|slide|fill|draw|mask|count|tick|was|play"  an element that moves (see
+//                          motion.css); a count also carries data-was, the value it steps from
 //   data-d="150"           its delay in ms after its trigger fires
 //   data-at                a trigger: when it is in view (see "A trigger starts" below), every
 //                          [data-a] inside it (and itself) starts. A [data-a] outside any
@@ -24,7 +24,8 @@
   var root = document.documentElement;
   if (!root.classList.contains('motion')) return;
 
-  var DUR = { up: 500, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700, count: 400 };
+  var DUR = { up: 500, pop: 400, fade: 400, slide: 500, fill: 600, draw: 700, mask: 700,
+    count: 650, tick: 300, was: 300, play: 1800 };
   var $ = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
   var delayOf = function (el) { return +(el.getAttribute('data-d') || 0); };
 
@@ -127,13 +128,14 @@
   // triggers: every [data-at], and every [data-a] that is not inside one
   var triggers = $('[data-at]').concat($('[data-a]').filter(function (el) { return !el.parentElement.closest('[data-at]'); }));
   var pending = new Set(triggers);
-  // A trigger starts when the vertical center of its graphic reaches 60% of the window height
+  // A trigger starts when the vertical center of its graphic reaches 75% of the window height
   // from the top. If the page cannot scroll far enough for that (a graphic near the bottom of
   // the page), it starts once the graphic is fully in the window (or, for one taller than the
   // window, once the page is scrolled to the end).
   // A graphic already scrolled past (an anchor jump, or the page reloaded further down) shows
   // finished at once.
-  // The observer keeps the set of graphics in or near the window; scrolling checks only those.
+  // The observer keeps the set of graphics in or near the window; every scroll event (at most
+  // one per frame) checks only those, directly, so a delayed frame can't make one miss its turn.
   var near = new Set();
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -148,21 +150,16 @@
     check();
   });
   function check() {
-    var vh = innerHeight, line = vh * 0.6;
+    var vh = innerHeight, line = vh * 0.75;
     var left = document.documentElement.scrollHeight - vh - scrollY; // scroll still possible
     near.forEach(function (t) {
       var r = t.getBoundingClientRect(), center = (r.top + r.bottom) / 2;
+      if (r.bottom <= 0) return fire(t, true); // already above the window
       if (center <= line) return fire(t, false);
       if (center - left <= line) return; // it will get there
       if (r.top >= -0.5 && r.bottom <= vh + 0.5) fire(t, false);
       else if (r.height > vh && left < 1) fire(t, false);
     });
-  }
-  var queued = false;
-  function onScroll() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; check(); });
   }
   function fire(t, instant) {
     pending.delete(t);
@@ -171,12 +168,12 @@
     play(t, instant);
     if (!pending.size) {
       io.disconnect();
-      removeEventListener('scroll', onScroll);
-      removeEventListener('resize', onScroll);
+      removeEventListener('scroll', check);
+      removeEventListener('resize', check);
     }
   }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
   triggers.forEach(function (t) { io.observe(t); });
   // set last: if anything above threw, the gate's 3-second fallback takes .motion off
   window.__motion = 1;

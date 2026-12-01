@@ -13,7 +13,10 @@
      pop   scale from .96, 400ms       fade  opacity only, 400ms
      slide fade up 14px, 500ms         fill  progress bar width from 0, 600ms
      draw  SVG stroke drawn along its path (pathLength="1"), 700ms
-     count a number shows data-was, then steps to its real value, 400ms
+     count a number shows data-was, then steps to its real value with a soft highlight, 650ms
+     tick  a check or radio fill grows in from small, 300ms
+     was   shown only before its step, then fades away (its own CSS hides it when finished), 300ms
+     play  a video's elapsed time grows from 0 at playing speed, 1800ms
    --d (set by motion.js) is the delay after the trigger. */
 @media (prefers-reduced-motion: no-preference){
   .motion [data-a]{transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms) !important}
@@ -33,16 +36,27 @@
   .motion [data-a="mask"]{mask:url(#wsArrowMask)}
   .motion [data-a="mask"]:not(.in){opacity:1 !important}
   /* numbers that step up: the earlier value (data-was) is drawn over the real one, which is
-     kept in place but transparent, until motion.js adds .in at the step; then it rises in */
+     kept in place but transparent, until motion.js adds .in at the step; then it rises in
+     with a navy tint behind it that fades over 600ms */
   .motion [data-a="count"]{display:inline-block;position:relative;transition:none !important}
   .motion [data-a="count"]:not(.in){opacity:1 !important;-webkit-text-fill-color:transparent}
   .motion [data-a="count"]:not(.in)::after{content:attr(data-was);position:absolute;right:0;top:0;-webkit-text-fill-color:currentColor}
-  .motion [data-a="count"].in:not(.now){animation:count-step .4s cubic-bezier(.2,.7,.2,1)}
+  .motion [data-a="count"].in:not(.now){border-radius:4px;animation:count-step .4s cubic-bezier(.2,.7,.2,1),count-hl .6s ease-out}
+  /* checks and radio fills */
+  .motion [data-a="tick"]{transition-duration:.3s !important}
+  .motion [data-a="tick"]:not(.in){transform:scale(.3) !important}
+  /* what a step replaces (the play icon): shown until its step, then fades to its hidden state */
+  .motion [data-a="was"]{transition-duration:.3s !important}
+  .motion [data-a="was"]:not(.in){opacity:1 !important}
+  /* a video's elapsed time, moving at playing speed */
+  .motion [data-a="play"]{transition:width 1.8s linear var(--d,0ms) !important}
+  .motion [data-a="play"]:not(.in){opacity:1 !important;width:0 !important}
   /* anything already scrolled past when it is first seen appears at once */
   .motion [data-a].now{transition:none !important}
   /* How it works (Board workspace): the newly shown card content fades in */
   .hiw-fade{animation:hiw-fade .15s ease-out}
 }
 @keyframes hiw-fade{from{opacity:0}to{opacity:1}}
-@keyframes count-step{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
-@media print{.motion [data-a]{opacity:1 !important;transform:none !important}}
+@keyframes count-step{from{transform:translateY(.4em)}to{transform:none}}
+@keyframes count-hl{from{background-color:var(--tint-navy-strong);box-shadow:0 0 0 3px var(--tint-navy-strong)}to{background-color:transparent;box-shadow:0 0 0 3px transparent}}
+@media print{.motion [data-a]{opacity:1 !important;transform:none !important}.motion [data-a="was"]{opacity:0 !important}}
