@@ -10,6 +10,7 @@
   --line-tint:#dbe6ee;    /* card borders on navy-tint sections */
   --line-coral:#f3c6b9;   /* border of coral section labels (product pages) */
   --tint-navy:#eef4f8;    /* navy-tint section background */
+  --tint-navy-strong:#e3edf4; /* navy icon squares: Product menu and the homepage platform cards */
   --hero-top:#f3f7fa;     /* top of the hero gradient */
   --tint-coral:#fdeee9; --tint-mint:#edf5f2;
   --radius:22px; --radius-sm:14px;

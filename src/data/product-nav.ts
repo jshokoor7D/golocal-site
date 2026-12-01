@@ -10,6 +10,8 @@ export interface Product {
   tagline: string;
   /** Icon squares: navy tint with navy icons, or coral tint with --coral-deep icons. */
   tone: 'navy' | 'coral';
+  /** The page's own icon (homepage platform cards; the menu uses only the item icons). */
+  icon: IconName;
   items: NavItem[];
 }
 
@@ -19,6 +21,7 @@ export const products: Product[] = [
     href: '/board-workspace',
     tagline: 'Where boards do their work',
     tone: 'navy',
+    icon: 'layout',
     items: [
       { label: 'Meetings', id: 'meetings', icon: 'calendar' },
       { label: 'Documents', id: 'documents', icon: 'folder' },
@@ -33,6 +36,7 @@ export const products: Product[] = [
     href: '/administration',
     tagline: 'Run every board in the city',
     tone: 'navy',
+    icon: 'building',
     items: [
       { label: 'Oversight and search', id: 'oversight-and-search', icon: 'chart' },
       { label: 'Boards, seats and terms', id: 'boards-seats-and-terms', icon: 'users' },
@@ -47,6 +51,7 @@ export const products: Product[] = [
     href: '/appointments',
     tagline: 'Fill your seats',
     tone: 'coral',
+    icon: 'clipboard',
     items: [
       { label: 'Public board pages', id: 'public-board-pages', icon: 'globe' },
       { label: 'Online applications', id: 'online-applications', icon: 'clipboard' },
