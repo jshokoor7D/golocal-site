@@ -15,17 +15,56 @@ nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blu
 .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
+/* Product menu (desktop). The panel is positioned against the sticky nav, right-aligned with
+   the page content. Icon squares: navy tint + navy icon, or coral tint + --coral-deep icon. */
+.nav-product{display:flex}
+.nav-product-btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;line-height:inherit;background:none;border:0;cursor:pointer;padding:7px 12px;margin:0 -12px;border-radius:10px}
+.nav-product-btn[aria-expanded="true"]{background:var(--tint-navy);color:var(--navy);font-weight:600}
+.nav-chev{width:15px;height:15px;transition:transform .2s}
+.nav-product-btn[aria-expanded="true"] .nav-chev{transform:rotate(180deg)}
+.pmenu{position:absolute;top:64px;right:max(28px,calc((100% - var(--maxw)) / 2 + 28px));width:min(1000px,calc(100% - 56px));display:flex;background:var(--white);border:1px solid var(--line-cool);border-radius:20px;box-shadow:0 24px 60px rgba(3,72,114,.18);overflow:hidden;z-index:61;text-align:left}
+.pmenu[hidden]{display:none}
+.pm-col{flex:1;min-width:0;padding:22px 18px}
+.pm-col:nth-child(2){background:var(--hero-top);border-left:1px solid var(--line-cool);border-right:1px solid var(--line-cool)}
+.pm-head{display:block;padding:6px 8px 12px;border-radius:10px}
+.pm-kicker{display:flex;align-items:center;gap:6px;font-size:.69rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pm-kicker svg{width:13px;height:13px;stroke-width:2.4;transition:transform .18s}
+.pm-tag{display:block;margin-top:2px;font-size:1.03rem;font-weight:700;color:var(--navy);line-height:1.35}
+.pm-head:hover .pm-kicker svg{transform:translateX(3px)}
+.pm-head:hover .pm-tag{text-decoration:underline;text-underline-offset:3px}
+.pm-col ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.pm-item{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:10px;font-size:.875rem;font-weight:600;color:var(--navy);transition:background .15s}
+.pm-item:hover{background:var(--hero-top)}
+.pm-col:nth-child(2) .pm-item:hover{background:var(--white)}
+.pm-ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#e3edf4;color:var(--navy)}
+.pm-ic svg{width:16px;height:16px}
+.pm-coral .pm-ic{background:var(--tint-coral);color:var(--coral-deep)}
+.pmenu a:focus-visible,.nav-product-btn:focus-visible,.mobile-menu a:focus-visible,.mobile-menu button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
 /* Mobile menu: stays in the page flow (pushes content down, as before).
    Open/close animates the row height (0fr -> 1fr) and opacity; .mobile-menu-clip
    clips the links while the row is collapsing. visibility keeps closed links out of
-   the tab order and away from screen readers. */
+   the tab order and away from screen readers. Inside: the three product groups
+   (accordion, one open at a time), the section links, then the "Get in touch" button. */
 .mobile-menu{display:none}
 .mobile-menu-clip{overflow:hidden;min-height:0}
-.mobile-menu-list{display:flex;flex-direction:column;padding:6px 28px 16px;border-top:1px solid var(--line-cool)}
-.mobile-menu a{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid var(--line-cool)}
-.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu-list{display:flex;flex-direction:column;padding:6px 28px 20px;border-top:1px solid var(--line-cool);max-height:calc(100vh - 73px);max-height:calc(100dvh - 73px);overflow-y:auto;overscroll-behavior:contain}
+.mm-group{border-bottom:1px solid var(--line-cool)}
+.mm-gbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;color:var(--navy)}
+.mm-gname{display:block;font-weight:600;font-size:1.02rem;line-height:1.35}
+.mm-gtag{display:block;font-size:.84rem;color:var(--muted);line-height:1.35}
+.mm-chev{width:18px;height:18px;flex:none;transition:transform .2s}
+.mm-gbtn[aria-expanded="true"] .mm-chev{transform:rotate(180deg)}
+.mm-gpanel{padding:0 0 14px}
+.mm-gpanel[hidden]{display:none}
+.mm-gpanel ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.mm-item{display:flex;align-items:center;gap:12px;padding:6px 2px;font-weight:600;font-size:.98rem;color:var(--navy)}
+.mm-see{display:inline-block;margin-top:10px;padding:4px 2px;font-weight:700;font-size:.92rem;color:var(--coral-deep)}
+.mm-link{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid var(--line-cool)}
+.mm-link:last-of-type{border-bottom:none}
+.mm-cta{margin-top:12px;text-align:center;background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:1rem}
 @media (max-width:940px){
-  .nav-link{display:none}
+  .nav-link,.nav-product{display:none}
   .nav-toggle{display:flex}
   .nav-right{gap:14px}
   .nav-cta{padding:9px 15px;font-size:.9rem}
@@ -35,4 +74,5 @@ nav.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(140%) blu
 }
 @media (prefers-reduced-motion: reduce){
   .mobile-menu,.mobile-menu.open{transition:none}
+  .nav-link,.nav-chev,.mm-chev,.pm-kicker svg,.pm-item{transition:none}
 }

@@ -1,0 +1,13 @@
+---
+// Product page FAQ: section head plus the shared FAQ accordion.
+import Faq from '../Faq.astro';
+import SectionHead from './SectionHead.astro';
+interface Props { eyebrow: string; title: string; highlight: string; items: { q: string; a: string }[] }
+const { eyebrow, title, highlight, items } = Astro.props;
+---
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <SectionHead eyebrow={eyebrow} title={title} highlight={highlight} id="faq-h" />
+    <Faq items={items} />
+  </div>
+</section>

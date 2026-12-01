@@ -1,0 +1,25 @@
+---
+// Appointments hero: a city's public board page in a simple browser frame, with the roster and an
+// open seat to apply for. CSS: src/styles/mocks.css.
+const roster = [
+  { role: 'Chair', name: 'Tom Meyer', term: 'to 2027' },
+  { role: 'Member', name: 'Rita Brooks', term: 'to 2028' },
+  { role: 'Member', name: null, term: null },
+  { role: 'Member', name: 'Jun Lee', term: 'to 2026' },
+];
+---
+<div class="mk-card mk-browser">
+  <div class="mk-url">boards.yourcity.gov / planning-commission</div>
+  <div class="mk-board">
+    <div class="mk-title">Planning Commission</div>
+    <div class="mk-sub">Meets the first Tuesday of each month</div>
+    <div class="mk-roster">
+      <span class="mk-th">Role</span><span class="mk-th">Member</span><span class="mk-th r">Term</span>
+      {roster.map((r) => r.name ? (
+        <><span class="role">{r.role}</span><span class="nm">{r.name}</span><span class="term r">{r.term}</span></>
+      ) : (
+        <><span class="role">{r.role}</span><span class="open">Open seat</span><span class="r"><span class="mk-apply">Apply</span></span></>
+      ))}
+    </div>
+  </div>
+</div>

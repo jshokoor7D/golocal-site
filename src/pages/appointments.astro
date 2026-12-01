@@ -1,0 +1,107 @@
+---
+// /appointments: filling seats, from public board pages to appointment and onboarding.
+// Copy is approved; change it only with sign-off.
+import ProductLayout from '../components/product/ProductLayout.astro';
+import ProductHero from '../components/product/ProductHero.astro';
+import IncludedCards from '../components/product/IncludedCards.astro';
+import WhyItMatters from '../components/product/WhyItMatters.astro';
+import FeatureRail from '../components/product/FeatureRail.astro';
+import FeatureSection from '../components/product/FeatureSection.astro';
+import ProductFaq from '../components/product/ProductFaq.astro';
+import ClosingCta from '../components/product/ClosingCta.astro';
+import PublicBoardMock from '../components/mocks/PublicBoardMock.astro';
+import OpenSeatsTable from '../components/mocks/OpenSeatsTable.astro';
+import ApplicationFormMock from '../components/mocks/ApplicationFormMock.astro';
+import ApplicantColumnsMock from '../components/home/ApplicantColumnsMock.astro';
+import AppointedListMock from '../components/mocks/AppointedListMock.astro';
+import type { IconName } from '../data/icons';
+
+const sections: { id: string; icon: IconName; name: string; card: string; rail: string }[] = [
+  { id: 'public-board-pages', icon: 'globe', name: 'Public board pages', card: 'Boards, members, terms and open seats, published for residents.', rail: 'Every board and open seat' },
+  { id: 'online-applications', icon: 'clipboard', name: 'Online applications', card: 'A form built for your city, on any device, with paper applications in the same list.', rail: 'A form built for your city' },
+  { id: 'applicant-tracking', icon: 'list', name: 'Applicant tracking', card: 'Every applicant by board or seat, through review, interviews and the waitlist.', rail: 'Every applicant in one list' },
+  { id: 'appointment-and-onboarding', icon: 'userCheck', name: 'Appointment and onboarding', card: 'Seat, term and onboarding set as soon as the decision is recorded.', rail: 'Seated and ready to serve' },
+];
+
+const faq = [
+  { q: 'Can we use our own application questions?', a: 'Yes. You build the form for your jurisdiction, with your own questions and the requirements each seat calls for, such as residency or district.' },
+  { q: 'Can residents still apply on paper?', a: 'Yes. You can share the form as a PDF, upload a completed application, or enter one by hand, and it joins the same list as online applications.' },
+  { q: 'Does this replace our current boards page?', a: "It can. Public board pages can replace your current listing, or sit alongside it with a link from your city's website." },
+  { q: 'How is the appointment decision recorded?', a: 'Your council or appointing authority votes as it always does. Once the decision is made, you record it in GoLocal, and the new member is assigned to the seat with their term dates.' },
+];
+---
+<ProductLayout
+  title="GoLocal | Appointments for boards and commissions"
+  description="Public board pages, online applications and applicant tracking in one place. When someone is appointed, their seat, term and onboarding are ready."
+>
+  <ProductHero
+    eyebrow="Appointments"
+    title="Fill every seat,"
+    highlight="from vacancy to appointment."
+    body="Public board pages, online applications and applicant tracking, in one place and connected to your members' workspace. When someone is appointed, their seat, term and onboarding are ready."
+    secondary={{ label: "See what's included", href: '#included' }}
+  >
+    <PublicBoardMock />
+  </ProductHero>
+
+  <IncludedCards
+    title="Everything it takes"
+    highlight="to fill a seat."
+    items={sections.map((s) => ({ id: s.id, icon: s.icon, title: s.name, text: s.card }))}
+  />
+
+  <WhyItMatters
+    title="Boards work better"
+    highlight="with every seat filled."
+    items={[
+      { icon: 'clock', title: 'Fewer empty seats', text: 'See every vacancy and upcoming term end across your boards, so seats are filled before they sit empty.' },
+      { icon: 'inbox', title: 'No more inbox and paper chase', text: 'Online and paper applications land in one list, with every answer, file and note attached to the applicant.' },
+      { icon: 'users', title: 'More residents step forward', text: 'Open seats are public and easy to apply for from any phone, so more people from more neighborhoods apply.' },
+    ]}
+  />
+
+  <FeatureRail
+    items={sections.map((s) => ({ id: s.id, icon: s.icon, title: s.name, sub: s.rail }))}
+    cardText="A short walkthrough of appointments for your city."
+  >
+    <FeatureSection
+      id="public-board-pages"
+      label="Public board pages"
+      title="Every Board and Open Seat, Online"
+      body="Each board gets a public page with its members, terms, meeting schedule and open seats, and residents can apply right from an open seat. Use the pages in place of your current boards listing, or link to them from it."
+    >
+      <OpenSeatsTable />
+    </FeatureSection>
+    <FeatureSection
+      id="online-applications"
+      label="Online applications"
+      title="Your Questions, Your Requirements"
+      body="Build the application form for your city, with your own questions and the requirements each seat calls for, including residency, district and relevant experience. Residents apply in a few short steps on a phone or computer, and can save and finish later."
+      checks={['Paper applications join the same list: share the form as a PDF, upload a completed one, or enter it by hand']}
+      mock="wide"
+    >
+      <ApplicationFormMock />
+    </FeatureSection>
+    <FeatureSection
+      id="applicant-tracking"
+      label="Applicant tracking"
+      title="Every Applicant in One List"
+      body="See applications across the city, by board or by seat, and move each one through review, interviews and the waitlist. Answers, files and history stay with the applicant, liaisons can weigh in by email, and applicants hear from your city at each key step."
+      mock="wide"
+    >
+      <ApplicantColumnsMock />
+    </FeatureSection>
+    <FeatureSection
+      id="appointment-and-onboarding"
+      label="Appointment and onboarding"
+      title="From Appointment to First Meeting"
+      body="Once the decision is recorded, the new member is assigned to the seat with their term dates, the resolution or minutes go into their files, and their onboarding starts in the same place."
+    >
+      <AppointedListMock />
+    </FeatureSection>
+  </FeatureRail>
+
+  <ProductFaq eyebrow="Appointments questions" title="What clerks" highlight="ask first." items={faq} />
+
+  <ClosingCta title="See appointments work" highlight="for your city." body="A short walkthrough from open seat to first meeting, set up around your boards." />
+</ProductLayout>

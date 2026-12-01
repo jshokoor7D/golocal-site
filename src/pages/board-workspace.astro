@@ -1,0 +1,51 @@
+---
+// /board-workspace: where members and staff liaisons do the board's work. The hero reuses the
+// homepage workspace mocks (computer and phone views), scaled. Copy is approved; change it only
+// with sign-off.
+import ProductLayout from '../components/product/ProductLayout.astro';
+import ProductHero from '../components/product/ProductHero.astro';
+import HowItWorks from '../components/product/HowItWorks.astro';
+import WhyItMatters from '../components/product/WhyItMatters.astro';
+import ProductFaq from '../components/product/ProductFaq.astro';
+import ClosingCta from '../components/product/ClosingCta.astro';
+import WorkspaceDevices from '../components/home/WorkspaceDevices.astro';
+import workspaceCss from '../styles/workspace.css?raw';
+
+const faq = [
+  { q: 'Does it work on phones?', a: 'Yes. Members can do everything from a phone: open materials, confirm attendance, reply to messages and work through onboarding.' },
+  { q: 'Can members message each other?', a: 'Yes, one to one. There are no group conversations, so a quorum cannot deliberate in a single thread, and announcements from the liaison reach everyone while replies stay private.' },
+  { q: 'How much training do members need?', a: 'Very little. Each member gets a short tour on first sign-in, and their onboarding path walks them through the rest.' },
+];
+---
+<ProductLayout
+  title="GoLocal | Board workspace for members and staff liaisons"
+  description="One workspace where local government boards do their work: meetings, documents, messages, tasks and onboarding, on a phone or a computer."
+  css={[workspaceCss]}
+>
+  <ProductHero
+    eyebrow="Board workspace"
+    title="Where your boards"
+    highlight="do their work."
+    body="Liaisons run the board and members serve from one shared workspace: meetings, documents, messages, tasks and onboarding, on a phone or a computer."
+    secondary={{ label: 'See how it works', href: '#how-it-works' }}
+  >
+    <div class="ws-fit hero-ws"><div class="ws-stage"><WorkspaceDevices /></div></div>
+  </ProductHero>
+
+  <HowItWorks />
+
+  <WhyItMatters
+    title="Boards that work"
+    highlight="between meetings, too."
+    onWhite
+    items={[
+      { icon: 'layout', title: 'Members arrive prepared', text: 'Agendas, materials and tasks are waiting in one place, so meetings start with everyone on the same page.' },
+      { icon: 'shield', title: 'Board business off personal email', text: 'Announcements, replies and documents stay in the workspace, where open meetings and records rules can be met.' },
+      { icon: 'file', title: 'Knowledge stays with the board', text: "Documents and history remain when members and liaisons move on, so the next person doesn't start from scratch." },
+    ]}
+  />
+
+  <ProductFaq eyebrow="Workspace questions" title="What liaisons" highlight="ask first." items={faq} />
+
+  <ClosingCta title="See the workspace" highlight="for your city." body="A short walkthrough from both sides, set up around your boards." />
+</ProductLayout>

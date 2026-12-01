@@ -1,0 +1,111 @@
+---
+// Administration hero: the clerk's Overview for a medium-sized city (31 boards, 296 members),
+// following the app's clerk Overview layout: navy sidebar, four stat cells, then Boards with
+// Members below it on the left, Upcoming meetings with Insights below it on the right.
+// A fixed 820 x 640 composition scaled to fit (.co-fit in src/styles/mocks.css).
+import Icon from '../Icon.astro';
+import type { IconName } from '../../data/icons';
+const nav: { label: string; icon: IconName }[] = [
+  { label: 'Overview', icon: 'grid' },
+  { label: 'Boards & members', icon: 'users' },
+  { label: 'Analytics', icon: 'chart' },
+  { label: 'Surveys & feedback', icon: 'pen' },
+  { label: 'Onboarding', icon: 'checkSquare' },
+  { label: 'Content library', icon: 'book' },
+  { label: 'Office mail', icon: 'mail' },
+  { label: 'Records', icon: 'fileCheck' },
+  { label: 'Jurisdiction settings', icon: 'rules' },
+];
+const stats: { k: string; icon: IconName; v: string; s: string; warn?: boolean }[] = [
+  { k: 'Boards', icon: 'building', v: '31', s: '318 seats in all' },
+  { k: 'Members', icon: 'users', v: '296', s: 'across 31 boards' },
+  { k: 'Vacancies', icon: 'seatOpen', v: '22', s: 'of 318 seats', warn: true },
+  { k: 'Terms ending', icon: 'clock', v: '41', s: 'next 90 days', warn: true },
+];
+// s: [text, bad?] parts after "Next m/d"
+const boards: { nm: string; next: string; notes: [string, boolean][]; seats: string; att: string }[] = [
+  { nm: 'Planning Commission', next: '6/16', notes: [['2 vacant', true], ['3 terms ending', false]], seats: '9/11', att: '82%' },
+  { nm: 'Housing Commission', next: '6/18', notes: [['1 term expired', true]], seats: '6/7', att: '91%' },
+  { nm: 'Parks and Recreation Board', next: '6/23', notes: [['1 vacant', true], ['2 insights', false]], seats: '8/9', att: '74%' },
+  { nm: 'Environmental Policy Commission', next: '6/24', notes: [['2 terms ending', false]], seats: '9/9', att: '88%' },
+  { nm: 'Historic Preservation Board', next: '7/1', notes: [['1 vacant', true]], seats: '6/7', att: '69%' },
+  { nm: 'Transportation Commission', next: '7/8', notes: [['1 term ending', false]], seats: '11/11', att: '93%' },
+];
+const filters = [['All', '296'], ['Onboarding', '14'], ['Awaiting login', '3'], ['Expired', '9'], ['Ending soon', '41']];
+const members = [
+  { ini: 'MD', nm: 'Maria Delgado', s: 'Planning Commission · Chair', av: 'av-a' },
+  { ini: 'JO', nm: 'James Okafor', s: 'Housing Commission · Member', av: 'av-b' },
+  { ini: 'PR', nm: 'Priya Raman', s: 'Planning Commission · Member', av: 'av-c' },
+  { ini: 'TB', nm: 'Tom Becker', s: 'Parks and Recreation Board · Member', av: 'av-d' },
+  { ini: 'ET', nm: 'Elena Torres', s: 'Housing Commission · Member', av: 'av-e' },
+];
+const meetings = [
+  { d: '16', t: 'Regular meeting', b: 'Planning Commission', tag: 'Agenda posted', cls: 'stag-ok' },
+  { d: '17', t: 'Work session', b: 'Parks and Recreation Board', tag: 'Agenda pending', cls: 'stag-review' },
+  { d: '18', t: 'Regular meeting', b: 'Housing Commission', tag: 'Agenda posted', cls: 'stag-ok' },
+];
+const insights = [
+  ['A term on the Housing Commission has expired', 'The seat is open for applications.'],
+  ['Parks and Recreation Board missed quorum twice', 'Both in the last three months.'],
+  ['3 Planning Commission terms end in 90 days', 'Reappointments or new applicants needed.'],
+];
+---
+<div class="fit co-fit">
+  <div class="fit-stage">
+    <div class="co">
+      <div class="co-side">
+        <div class="co-city"><span><Icon name="cityHall" /></span>Your City</div>
+        <div class="co-me"><span class="co-av av-d">JR</span><div><div class="nm">Jamie Reyes</div><div class="sb">City clerk</div></div></div>
+        <div class="co-label">My portal</div>
+        {nav.map((n, i) => <div class:list={['co-nav', { active: i === 0 }]}><Icon name={n.icon} />{n.label}</div>)}
+      </div>
+      <div class="co-main">
+        <div class="co-top">
+          <div><div class="co-hello">Good afternoon, Jamie</div><div class="co-sub">Your City · City clerk · Monday, June 15</div></div>
+          <div class="co-tools"><span><Icon name="search" /></span><span><Icon name="bell" /></span></div>
+        </div>
+        <div class="co-body">
+          <div class="co-stats">
+            {stats.map((s) => (
+              <div class:list={['co-stat', { warn: s.warn }]}><div class="k"><Icon name={s.icon} />{s.k}<i>›</i></div><div class="v"><b>{s.v}</b><span>{s.s}</span></div></div>
+            ))}
+          </div>
+          <div class="co-cols">
+            <div class="co-col wide">
+              <div class="co-card">
+                <div class="co-card-h"><span><i class="co-dot navy"></i>Boards</span><span class="link">View all 31</span></div>
+                {boards.map((b) => (
+                  <div class="co-board">
+                    <div style="min-width:0"><div class="nm">{b.nm}</div><div class="s">Next {b.next}{b.notes.map(([t, bad]) => <> · <span class:list={{ bad }}>{t}</span></>)}</div></div>
+                    <div class="r"><b>{b.seats}</b> seats<br /><b>{b.att}</b> attendance</div>
+                  </div>
+                ))}
+              </div>
+              <div class="co-card">
+                <div class="co-card-h"><span><i class="co-dot"></i>Members</span><span class="link">View members</span></div>
+                <div class="co-filters">{filters.map(([l, n], i) => <span class:list={{ on: i === 0 }}>{l} <i>{n}</i></span>)}</div>
+                {members.map((m) => (
+                  <div class="co-member"><span class:list={['av', m.av]}>{m.ini}</span><div class="who"><div class="nm">{m.nm}</div><div class="s">{m.s}</div></div><span class="go">›</span></div>
+                ))}
+              </div>
+            </div>
+            <div class="co-col">
+              <div class="co-card">
+                <div class="co-card-h"><span><i class="co-dot"></i>Upcoming meetings</span><span class="link">View all</span></div>
+                {meetings.map((m) => (
+                  <div class="co-meet"><span class="co-date"><span>Jun</span><b>{m.d}</b></span><div style="min-width:0"><div class="t">{m.t}</div><div class="s">{m.b}</div><span class:list={['stag', m.cls]}>{m.tag}</span></div></div>
+                ))}
+              </div>
+              <div class="co-card">
+                <div class="co-card-h"><span><i class="co-dot"></i>Insights</span><span class="link">12</span></div>
+                {insights.map(([t, s]) => (
+                  <div class="co-insight"><span class="ic"><Icon name="clock" /></span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
