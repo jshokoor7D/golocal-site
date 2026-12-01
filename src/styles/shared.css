@@ -8,6 +8,7 @@
   --white:#fff; --ink:#16242e; --muted:#5d6c78;
   --line-cool:#e3eaf0;    /* lines on white */
   --line-tint:#dbe6ee;    /* card borders on navy-tint sections */
+  --line-coral:#f3c6b9;   /* border of coral section labels (product pages) */
   --tint-navy:#eef4f8;    /* navy-tint section background */
   --hero-top:#f3f7fa;     /* top of the hero gradient */
   --tint-coral:#fdeee9; --tint-mint:#edf5f2;

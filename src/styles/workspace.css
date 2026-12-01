@@ -112,6 +112,13 @@
 .ws-pbtn svg{width:14px;height:14px}
 .ws-plogo{flex:1;display:flex;align-items:center}
 .ws-plogo img{height:18px;width:auto}
+/* /board-workspace hero: "Your City" in place of the GoLocal logo (same as the clerk overview) */
+.ws-city{display:flex;align-items:center;gap:8px;margin:0 4px 14px;font-weight:700;font-size:13.5px;color:#fff;line-height:1.2}
+.ws-city > span{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.ws-city > span svg{width:16px;height:16px}
+.ws-plogo.ws-city{margin:0;gap:7px;font-size:12.5px}
+.ws-plogo.ws-city > span{width:22px;height:22px}
+.ws-plogo.ws-city > span svg{width:13px;height:13px}
 .ws-pbar .ws-av{width:28px;height:28px}
 .ws-pbody{padding:12px 12px 0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:10px}
 .ws-pbody .ws-card{border-radius:14px;padding:10px 12px}

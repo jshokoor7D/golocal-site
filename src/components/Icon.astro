@@ -1,0 +1,8 @@
+---
+// One stroke icon from src/data/icons.ts. Decorative (aria-hidden); size and color come from CSS
+// (width/height on the svg, stroke via currentColor).
+import { icons, type IconName } from '../data/icons';
+interface Props { name: IconName; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[name]} />

@@ -1,0 +1,164 @@
+---
+// /administration: the clerk's office, across every board. Copy is approved; change it only with
+// sign-off. The branding answer is the homepage's, word for word.
+import ProductLayout from '../components/product/ProductLayout.astro';
+import ProductHero from '../components/product/ProductHero.astro';
+import IncludedCards from '../components/product/IncludedCards.astro';
+import WhyItMatters from '../components/product/WhyItMatters.astro';
+import FeatureRail from '../components/product/FeatureRail.astro';
+import FeatureSection from '../components/product/FeatureSection.astro';
+import ProductFaq from '../components/product/ProductFaq.astro';
+import ClosingCta from '../components/product/ClosingCta.astro';
+import ClerkOverviewMock from '../components/mocks/ClerkOverviewMock.astro';
+import OversightMock from '../components/home/OversightMock.astro';
+import OpenSeatsTable from '../components/mocks/OpenSeatsTable.astro';
+import RecordsMock from '../components/home/RecordsMock.astro';
+import SentMailMock from '../components/mocks/SentMailMock.astro';
+import ContentLibraryMock from '../components/mocks/ContentLibraryMock.astro';
+import SurveyMock from '../components/mocks/SurveyMock.astro';
+import { brandingFaq } from '../data/home-faq';
+import type { IconName } from '../data/icons';
+
+const sections: { id: string; icon: IconName; name: string; card: string; rail: string }[] = [
+  { id: 'oversight-and-search', icon: 'chart', name: 'Oversight and search', card: 'Attendance, quorum, vacancies and terms across the city, with search that reaches everything.', rail: 'Every board at a glance' },
+  { id: 'boards-seats-and-terms', icon: 'users', name: 'Boards, seats and terms', card: 'Set up boards, seats and members once, and keep terms current.', rail: 'Seats, members and terms' },
+  { id: 'records', icon: 'fileCheck', name: 'Records', card: "Disclosures, oaths and other forms each seat requires, filed in each member's records.", rail: 'Required filings, tracked' },
+  { id: 'office-mail', icon: 'mail', name: 'Office mail', card: "Letters and notices in your city's name, kept in a permanent sent record.", rail: "Email from the clerk's office" },
+  { id: 'training-and-library', icon: 'book', name: 'Training and library', card: 'City-wide onboarding and a shared library of guides and training.', rail: 'Built once, used everywhere' },
+  { id: 'surveys', icon: 'pen', name: 'Surveys', card: 'Ask every board, a few boards or particular people, and see the answers in one place.', rail: 'Feedback from every board' },
+];
+const card = (id: string) => sections.find((s) => s.id === id)!.card;
+
+const faq = [
+  brandingFaq,
+  { q: 'Can we set our own rules?', a: 'Yes. Attendance, quorum, remote participation and term rules are set for your jurisdiction, and each board follows them.' },
+  { q: 'Who can see what?', a: "Clerks see every board. Liaisons see their own board. Members see their board and their own records, and never other members' records." },
+  { q: 'How do we get our boards and members in?', a: 'We do it with you. Send us your current rosters, boards and reference documents, and we set them up before your staff and members sign in.' },
+];
+---
+<ProductLayout
+  title="GoLocal | Administration for the clerk's office"
+  description="See every board, seat and term across your city, track required filings, send official email on the record, and run city-wide training and surveys."
+>
+  <ProductHero
+    eyebrow="Administration"
+    title="Run every board in the city"
+    highlight="from one place."
+    body="See every board, seat and term at once, keep required filings and official email on the record, and set the rules your boards follow."
+    secondary={{ label: "See what's included", href: '#included' }}
+  >
+    <ClerkOverviewMock />
+  </ProductHero>
+
+  <IncludedCards
+    title="Everything the clerk's office needs,"
+    highlight="across every board."
+    items={sections.map((s) => ({ id: s.id, icon: s.icon, title: s.name, text: s.card }))}
+  />
+
+  <WhyItMatters
+    title="Less chasing,"
+    highlight="more confidence."
+    items={[
+      { icon: 'clock', title: 'No more surprises', text: 'Ending terms, open seats and missing filings show up ahead of time, not after a meeting fails to reach quorum.' },
+      { icon: 'fileCheck', title: 'Ready for any records request', text: 'Official email, filings and decisions are kept in one place you can search, instead of scattered inboxes.' },
+      { icon: 'rules', title: 'The same rules on every board', text: 'Attendance, quorum and filing rules are set once and applied the same way across the city.' },
+    ]}
+  />
+
+  <FeatureRail
+    items={sections.map((s) => ({ id: s.id, icon: s.icon, title: s.name, sub: s.rail }))}
+    cardText="A short walkthrough of the clerk's side, set up around your city."
+  >
+    <FeatureSection
+      id="oversight-and-search"
+      label="Oversight and search"
+      title="See Every Board at Once"
+      body={card('oversight-and-search')}
+      checks={[
+        'Compare attendance and quorum across boards, or focus on one member',
+        'Get insights when a term ends, a seat opens or attendance drops',
+        'Find any member, board, seat or meeting from one search',
+        'Export reports as a CSV or a chart',
+      ]}
+      mock="wide"
+    >
+      <OversightMock />
+    </FeatureSection>
+    <FeatureSection
+      id="boards-seats-and-terms"
+      label="Boards, seats and terms"
+      title="Every Seat and Term in One Place"
+      body={card('boards-seats-and-terms')}
+      checks={[
+        'Add boards with their seats, requirements and meeting schedule',
+        'Set attendance, quorum, remote participation and term rules for your city',
+        "Track each member's term and see terms ending in the next 90 days",
+        'See vacancies and expired terms across every board',
+        'Assign a liaison to each board',
+      ]}
+    >
+      <OpenSeatsTable />
+    </FeatureSection>
+    <FeatureSection
+      id="records"
+      label="Records"
+      title="Required Filings, Tracked to the Deadline"
+      body={card('records')}
+      checks={[
+        'Send a form to one member, a board or everyone who needs it',
+        'Members get reminders before the due date',
+        'Review each return, accept it, or ask for changes',
+        "Accepted copies are locked in the member's records",
+      ]}
+      mock="has-top-note has-bottom-note"
+    >
+      <RecordsMock />
+    </FeatureSection>
+    <FeatureSection
+      id="office-mail"
+      label="Office mail"
+      title="Official Email From the Clerk's Office, on the Record"
+      body={card('office-mail')}
+      checks={[
+        'Write to one member, a whole board, the liaisons or the city council',
+        'Start from templates that fill in names, boards and dates',
+        "Send with your office's signature and branding",
+        'Find any message later when a records request arrives',
+      ]}
+    >
+      <SentMailMock />
+    </FeatureSection>
+    <FeatureSection
+      id="training-and-library"
+      label="Training and library"
+      title="Build Training Once, Use It on Every Board"
+      body={card('training-and-library')}
+      checks={[
+        'Create city-wide modules, such as open meetings law and the code of conduct',
+        'Keep guides, briefs and videos in one content library',
+        'See onboarding completion across every board',
+      ]}
+    >
+      <ContentLibraryMock />
+    </FeatureSection>
+    <FeatureSection
+      id="surveys"
+      label="Surveys"
+      title="Hear From Members Across the City"
+      body={card('surveys')}
+      checks={[
+        'Send to every board, selected boards or particular members',
+        'Include former members, so you can ask why someone left',
+        'Start from templates for onboarding, exit and annual check-ins',
+        'See every response in one place, anonymous when candor matters',
+      ]}
+    >
+      <SurveyMock />
+    </FeatureSection>
+  </FeatureRail>
+
+  <ProductFaq eyebrow="Administration questions" title="What clerks" highlight="ask first." items={faq} />
+
+  <ClosingCta title="See it with your boards" highlight="and your rules." body="A short walkthrough of the clerk's side, set up around your city." />
+</ProductLayout>

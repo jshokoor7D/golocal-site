@@ -1,0 +1,7 @@
+---
+// Centered section head: eyebrow and a heading whose last part is the coral highlight.
+// Extra content (e.g. the Member | Liaison switch) goes in the slot, under the heading.
+interface Props { eyebrow: string; title: string; highlight: string; id?: string }
+const { eyebrow, title, highlight, id } = Astro.props;
+---
+<div class="sec-head"><span class="eyebrow">{eyebrow}</span><h2 id={id}>{title} <span class="hl-coral">{highlight}</span></h2><slot /></div>

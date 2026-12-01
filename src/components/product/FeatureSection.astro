@@ -1,0 +1,27 @@
+---
+// One feature section next to the rail: coral label, heading, body, optional checklist, then the
+// mock (default slot). `id` is the section's anchor (used by the rail, the What's included cards
+// and the Product menu).
+import Icon from '../Icon.astro';
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  checks?: string[];
+  /** Extra classes on the mock wrapper: wide, has-top-note, has-bottom-note. */
+  mock?: string;
+}
+const { id, label, title, body, checks = [], mock = '' } = Astro.props;
+---
+<section class="feat" id={id} aria-labelledby={`${id}-h`}>
+  <span class="plabel pl-feat">{label}</span>
+  <h2 id={`${id}-h`}>{title}</h2>
+  <p>{body}</p>
+  {checks.length > 0 && (
+    <ul class="checks">
+      {checks.map((c) => <li><Icon name="check" /><span>{c}</span></li>)}
+    </ul>
+  )}
+  <div class:list={['feat-mock', mock]}><slot /></div>
+</section>

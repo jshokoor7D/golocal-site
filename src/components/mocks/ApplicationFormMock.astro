@@ -1,0 +1,24 @@
+---
+// Appointments, Online applications: step 2 of a city's application form. CSS: mocks.css.
+import Icon from '../Icon.astro';
+const steps = ['Seat', 'About you', 'Experience', 'Questions', 'Review'];
+const fields = [
+  { l: 'First name', v: 'Lena' },
+  { l: 'Last name', v: 'Park' },
+  { l: 'Home address', v: '[Street address]' },
+  { l: 'Ward', v: 'Ward 3' },
+];
+---
+<div class="mk-card mk-form">
+  <div class="mk-form-top">
+    <div class="mk-title">Apply: Planning Commission, Ward 3 seat</div>
+    <div class="mk-steps">
+      {steps.map((s, i) => <span class:list={['mk-step', { done: i === 0, now: i === 1 }]}><b>{i + 1}</b>{s}</span>)}
+    </div>
+  </div>
+  <div class="mk-fields">
+    {fields.map((f) => <div class="mk-field"><div class="l">{f.l}</div><div class="v">{f.v}</div></div>)}
+    <div class="mk-ok"><Icon name="check" />Meets the residency requirement for this seat</div>
+  </div>
+  <div class="mk-form-foot"><span>Save and finish later</span><span class="mk-btn">Continue</span></div>
+</div>

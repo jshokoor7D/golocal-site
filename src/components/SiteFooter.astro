@@ -1,7 +1,8 @@
 ---
-// Site footer, the same on every page. Uses only existing pages and existing text.
+// Site footer, the same on every page. Product links go to the three product pages.
 // "Get in touch" opens the demo modal (DemoModal is on every page).
 // CSS: src/styles/footer.css (emitted by BaseLayout).
+import { products } from '../data/product-nav';
 interface Props { isHome: boolean }
 const { isHome } = Astro.props;
 const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
@@ -17,9 +18,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
         <div class="foot-col">
           <p class="foot-head">Product</p>
           <ul>
-            <li><a href={sec('how')}>How it works</a></li>
-            <li><a href={sec('who')}>Who it serves</a></li>
-            <li><a href={sec('faq')}>FAQ</a></li>
+            {products.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
           </ul>
         </div>
         <div class="foot-col">

@@ -1,0 +1,11 @@
+---
+// FAQ accordion (native <details>), used on the homepage and the product pages.
+// CSS: .faq rules in src/styles/marketing.css (the section needs class="faq").
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((it) => (
+    <details><summary>{it.q} <span class="pm"></span></summary><div class="ans">{it.a}</div></details>
+  ))}
+</div>

@@ -1,0 +1,28 @@
+---
+// "Why it matters": three outcomes with icons. Navy-tint background by default; `onWhite` for
+// the Board workspace page, where How it works above it is the navy-tint section.
+import Icon from '../Icon.astro';
+import SectionHead from './SectionHead.astro';
+import type { IconName } from '../../data/icons';
+interface Props {
+  title: string;
+  highlight: string;
+  items: { icon: IconName; title: string; text: string }[];
+  onWhite?: boolean;
+}
+const { title, highlight, items, onWhite = false } = Astro.props;
+---
+<section class:list={['why', { 'on-white': onWhite }]} aria-labelledby="why-h">
+  <div class="wrap">
+    <SectionHead eyebrow="Why it matters" title={title} highlight={highlight} id="why-h" />
+    <div class="why-grid">
+      {items.map((it) => (
+        <div>
+          <span class="why-ic"><Icon name={it.icon} /></span>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

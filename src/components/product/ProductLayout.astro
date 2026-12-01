@@ -1,0 +1,19 @@
+---
+// Shell for the three product pages: BaseLayout plus the shared marketing, product and mock CSS,
+// and a <main class="product-page"> around the page sections. Extra CSS (e.g. workspace.css on
+// /board-workspace) can be passed in `css`.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import marketingCss from '../../styles/marketing.css?raw';
+import productCss from '../../styles/product.css?raw';
+import mocksCss from '../../styles/mocks.css?raw';
+interface Props { title: string; description: string; css?: string[] }
+const { title, description, css = [] } = Astro.props;
+const styles = [marketingCss, ...css, productCss, mocksCss];
+---
+<BaseLayout title={title} description={description}>
+  {styles.map((c) => <style is:inline slot="head" set:html={c}></style>)}
+  <main class="product-page">
+    <slot />
+  </main>
+  <slot name="end" slot="end" />
+</BaseLayout>

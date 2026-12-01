@@ -1,9 +1,16 @@
 ---
-// Site header, the same on every page: logo, section links, "Get in touch" (opens the
-// demo modal), and the mobile menu. CSS: src/styles/header.css (emitted by BaseLayout).
+// Site header, the same on every page: logo, the Product menu, section links, "Get in touch"
+// (opens the demo modal), and the mobile menu. CSS: src/styles/header.css (emitted by BaseLayout).
 //
 // On the homepage, section links are plain fragments (#how) so they scroll in place even
 // when the URL has a query string (e.g. ?utm_source=...). Everywhere else they are /#how.
+//
+// Product menu (above 940px): a button that opens a three-column panel of links, one column per
+// product page (src/data/product-nav.ts). Opens on click, or on hover after a short delay;
+// closes on Escape, a click outside, or focus leaving it. Below 940px the same links sit in the
+// mobile menu as three accordion groups, one open at a time, followed by the section links.
+import Icon from './Icon.astro';
+import { products } from '../data/product-nav';
 interface Props { isHome: boolean }
 const { isHome } = Astro.props;
 const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
@@ -11,14 +18,38 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 <nav>
   <div class="wrap nav-inner">
     <a class="brand" href={isHome ? '#top' : '/'}><img class="brand-logo" src="/logo-dark.png" alt="GoLocal" /></a>
-    <div class="nav-right"><a class="nav-link" href={sec('how')}>How it works</a><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
+    <div class="nav-right"><div class="nav-product"><button class="nav-link nav-product-btn" type="button" aria-expanded="false" aria-controls="productMenu">Product<Icon name="chevronDown" class="nav-chev" /></button><div class="pmenu" id="productMenu" hidden>
+      {products.map((p) => (
+        <div class:list={['pm-col', `pm-${p.tone}`]}>
+          <a class="pm-head" href={p.href}><span class="pm-kicker">{p.name}<Icon name="arrowRight" /></span><span class="pm-tag">{p.tagline}</span></a>
+          <ul>
+            {p.items.map((it) => (
+              <li><a class="pm-item" href={`${p.href}#${it.id}`}><span class="pm-ic"><Icon name={it.icon} /></span>{it.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div></div><a class="nav-link" href={sec('how')}>How it works</a><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-clip">
       <div class="mobile-menu-list">
-        <a href={sec('how')}>How it works</a>
-        <a href={sec('who')}>Who it serves</a>
-        <a href={sec('faq')}>FAQ</a>
+        {products.map((p, i) => (
+          <div class:list={['mm-group', `pm-${p.tone}`]}>
+            <button class="mm-gbtn" type="button" aria-expanded="false" aria-controls={`mmGroup${i}`}><span><span class="mm-gname">{p.name}</span><span class="mm-gtag">{p.tagline}</span></span><Icon name="chevronDown" class="mm-chev" /></button>
+            <div class="mm-gpanel" id={`mmGroup${i}`} hidden>
+              <ul>
+                {p.items.map((it) => (
+                  <li><a class="mm-item" href={`${p.href}#${it.id}`}><span class="pm-ic"><Icon name={it.icon} /></span>{it.label}</a></li>
+                ))}
+              </ul>
+              <a class="mm-see" href={p.href}>See {p.name} <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        ))}
+        <a class="mm-link" href={sec('how')}>How it works</a>
+        <a class="mm-link" href={sec('who')}>Who it serves</a>
+        <a class="mm-link" href={sec('faq')}>FAQ</a>
       </div>
     </div>
   </div>
@@ -31,13 +62,54 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
   const navToggle=document.querySelector('.nav-toggle');
   const mobileMenu=document.getElementById('mobileMenu');
   if(navToggle&&mobileMenu){
+    const groupBtns=[...mobileMenu.querySelectorAll('.mm-gbtn')];
+    const setGroup=(btn,open)=>{ btn.setAttribute('aria-expanded',open?'true':'false'); document.getElementById(btn.getAttribute('aria-controls')).hidden=!open; };
+    const closeMobile=()=>{ mobileMenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); };
     navToggle.addEventListener('click',()=>{
       const open=mobileMenu.classList.toggle('open');
       navToggle.setAttribute('aria-expanded',open?'true':'false');
+      if(open) groupBtns.forEach((b)=>setGroup(b,false)); // every group starts closed
     });
-    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-      mobileMenu.classList.remove('open');
-      navToggle.setAttribute('aria-expanded','false');
+    // one group open at a time
+    groupBtns.forEach((btn)=>btn.addEventListener('click',()=>{
+      const open=btn.getAttribute('aria-expanded')!=='true';
+      groupBtns.forEach((b)=>setGroup(b,b===btn&&open));
     }));
+    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobile));
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='Escape'&&mobileMenu.classList.contains('open')){ closeMobile(); navToggle.focus(); }
+    });
+  }
+  // Product menu (desktop)
+  const pWrap=document.querySelector('.nav-product');
+  const pBtn=pWrap&&pWrap.querySelector('.nav-product-btn');
+  const pMenu=document.getElementById('productMenu');
+  if(pWrap&&pBtn&&pMenu){
+    let openTimer=0, closeTimer=0, hoverOpenedAt=0, byHover=false;
+    const isOpen=()=>!pMenu.hidden;
+    const setOpen=(open,hover)=>{ clearTimeout(openTimer); clearTimeout(closeTimer); byHover=!!(open&&hover); pMenu.hidden=!open; pBtn.setAttribute('aria-expanded',open?'true':'false'); };
+    pBtn.addEventListener('click',()=>{
+      // a click right after hover opened it keeps it open (and pins it) instead of closing it
+      if(isOpen()&&byHover&&Date.now()-hoverOpenedAt<600){ setOpen(true); return; }
+      setOpen(!isOpen());
+    });
+    const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+    pWrap.addEventListener('mouseenter',()=>{
+      if(!canHover.matches) return;
+      clearTimeout(closeTimer);
+      if(!isOpen()) openTimer=setTimeout(()=>{ setOpen(true,true); hoverOpenedAt=Date.now(); },120);
+    });
+    pWrap.addEventListener('mouseleave',()=>{
+      if(!canHover.matches) return;
+      clearTimeout(openTimer);
+      // a menu opened by click stays open until a click outside, Escape or focus leaving it
+      if(isOpen()&&byHover) closeTimer=setTimeout(()=>setOpen(false),250);
+    });
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='Escape'&&isOpen()){ setOpen(false); pBtn.focus(); }
+    });
+    document.addEventListener('click',(e)=>{ if(isOpen()&&!pWrap.contains(e.target)) setOpen(false); });
+    pWrap.addEventListener('focusout',(e)=>{ if(isOpen()&&e.relatedTarget&&!pWrap.contains(e.relatedTarget)) setOpen(false); });
+    pMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
   }
 </script>

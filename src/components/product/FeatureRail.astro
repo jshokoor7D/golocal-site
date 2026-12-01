@@ -1,0 +1,49 @@
+---
+// Feature sections with the section rail (Rail B) on the left. Above 940px the rail stays in place
+// under the header while the sections scroll, and leaves with the last section; the item for the
+// section in view is highlighted (aria-current). At 940px and below the rail is hidden and the
+// sections stack. The FeatureSection components go in the default slot.
+import Icon from '../Icon.astro';
+import type { IconName } from '../../data/icons';
+interface Props {
+  items: { id: string; icon: IconName; title: string; sub: string }[];
+  cardText: string;
+}
+const { items, cardText } = Astro.props;
+---
+<div class="features">
+  <div class="wrap features-grid">
+    <aside class="rail">
+      <div class="rail-sticky">
+        <nav class="rail-nav" aria-label="On this page">
+          <ul>
+            {items.map((it, i) => (
+              <li><a class="rail-item" href={`#${it.id}`} aria-current={i === 0 ? 'true' : undefined}><span class="rail-ic"><Icon name={it.icon} /></span><span><span class="rail-t">{it.title}</span><span class="rail-s">{it.sub}</span></span></a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="rail-card">
+          <p class="rail-card-t">See it with your boards</p>
+          <p>{cardText}</p>
+          <a class="rail-btn" href="#demo" data-demo="Request a demo">Request a demo</a>
+        </div>
+      </div>
+    </aside>
+    <div class="features-main"><slot /></div>
+  </div>
+</div>
+<script is:inline>
+  (function(){
+    // Scroll-spy: highlight the rail item for the section crossing a band near the top of the
+    // screen. Clicking an item is a normal in-page link (smooth only without reduced motion).
+    var links=[].slice.call(document.querySelectorAll('.rail-item'));
+    if(!links.length||!('IntersectionObserver' in window)) return;
+    var byId={};
+    links.forEach(function(a){ byId[a.getAttribute('href').slice(1)]=a; });
+    var setCurrent=function(id){ links.forEach(function(a){ if(a===byId[id]) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); };
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setCurrent(e.target.id); });
+    },{rootMargin:'-30% 0px -65% 0px'});
+    Object.keys(byId).forEach(function(id){ var s=document.getElementById(id); if(s) io.observe(s); });
+  })();
+</script>

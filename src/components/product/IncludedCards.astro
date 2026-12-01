@@ -1,0 +1,27 @@
+---
+// "What's included": one card per feature section, each with "See details ↓" to that section.
+import Icon from '../Icon.astro';
+import SectionHead from './SectionHead.astro';
+import type { IconName } from '../../data/icons';
+interface Props {
+  title: string;
+  highlight: string;
+  items: { id: string; icon: IconName; title: string; text: string }[];
+}
+const { title, highlight, items } = Astro.props;
+---
+<section class="included" id="included" aria-labelledby="included-h">
+  <div class="wrap">
+    <SectionHead eyebrow="What's included" title={title} highlight={highlight} id="included-h" />
+    <div class:list={['inc-grid', { 'cols-3': items.length % 3 === 0 }]}>
+      {items.map((it) => (
+        <div class="inc-card">
+          <span class="inc-ic"><Icon name={it.icon} /></span>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+          <a class="inc-link" href={`#${it.id}`}>See details<span class="sr-only">: {it.title}</span> <span aria-hidden="true">↓</span></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

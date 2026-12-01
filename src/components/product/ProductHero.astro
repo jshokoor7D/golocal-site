@@ -1,0 +1,24 @@
+---
+// Product page hero: eyebrow, heading with the coral highlight, body, "Request a demo" (opens the
+// demo modal) and a second button that scrolls to the next section; the page's one full-size mock
+// goes in the default slot (decorative, hidden from screen readers).
+interface Props {
+  eyebrow: string;
+  title: string;
+  highlight: string;
+  body: string;
+  secondary: { label: string; href: string };
+}
+const { eyebrow, title, highlight, body, secondary } = Astro.props;
+---
+<header class="hero product-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h1>{title} <span class="hl-coral">{highlight}</span></h1>
+      <p class="sub">{body}</p>
+      <div class="hero-actions"><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a><a class="btn-ghost" href={secondary.href}>{secondary.label}</a></div>
+    </div>
+    <div class="hero-mock" aria-hidden="true"><slot /></div>
+  </div>
+</header>
