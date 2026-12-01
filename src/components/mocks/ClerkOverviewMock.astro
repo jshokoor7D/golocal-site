@@ -53,7 +53,7 @@ const insights = [
   ['3 Planning Commission terms end in 90 days', 'Reappointments or new applicants needed.'],
 ];
 ---
-<div class="fit co-fit">
+<div class="fit co-fit" data-a="rise" data-d="150">
   <div class="fit-stage">
     <div class="co">
       <div class="co-side">
@@ -70,7 +70,7 @@ const insights = [
         <div class="co-body">
           <div class="co-stats">
             {stats.map((s) => (
-              <div class:list={['co-stat', { warn: s.warn }]}><div class="k"><Icon name={s.icon} />{s.k}<i>›</i></div><div class="v"><b>{s.v}</b><span>{s.s}</span></div></div>
+              <div class:list={['co-stat', { warn: s.warn }]}><div class="k"><Icon name={s.icon} />{s.k}<i>›</i></div><div class="v"><b data-count="350">{s.v}</b><span>{s.s}</span></div></div>
             ))}
           </div>
           <div class="co-cols">
@@ -111,7 +111,7 @@ const insights = [
       </div>
     </div>
   </div>
-  <div class="co-float">
+  <div class="co-float" data-a="pop" data-d="400">
     <div class="co-card-h"><span><i class="co-dot"></i>Insights</span><span class="link">12</span></div>
     {insights.slice(0, 2).map(([t, s]) => (
       <div class="co-insight"><span class="ic"><Icon name="clock" /></span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>

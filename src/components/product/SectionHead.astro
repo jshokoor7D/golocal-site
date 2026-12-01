@@ -4,4 +4,4 @@
 interface Props { eyebrow: string; title: string; highlight: string; id?: string }
 const { eyebrow, title, highlight, id } = Astro.props;
 ---
-<div class="sec-head"><span class="eyebrow">{eyebrow}</span><h2 id={id}>{title} <span class="hl-coral">{highlight}</span></h2><slot /></div>
+<div class="sec-head" data-at data-stagger="80"><span class="eyebrow">{eyebrow}</span><h2 id={id}>{title} <span class="hl-coral">{highlight}</span></h2><slot /></div>

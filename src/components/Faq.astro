@@ -4,7 +4,7 @@
 interface Props { items: { q: string; a: string }[] }
 const { items } = Astro.props;
 ---
-<div class="faq-list">
+<div class="faq-list" data-at data-stagger="60">
   {items.map((it) => (
     <details><summary>{it.q} <span class="pm"></span></summary><div class="ans">{it.a}</div></details>
   ))}

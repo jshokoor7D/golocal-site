@@ -2,7 +2,7 @@
 // Homepage "Appointments" row mock (applicant columns). Also used on /appointments (Applicant
 // tracking). CSS: src/styles/marketing.css.
 ---
-<div class="fvisual fv-appts">
+<div class="fvisual fv-appts" data-at data-a="rise" data-d="150">
         <div class="mock-head"><div><div class="bname">Planning Commission</div><div class="mock-sub">6 applications</div></div><span class="stag stag-late">2 open seats</span></div>
         <div class="ap-cols">
           <div class="ap-col"><div class="ap-col-h"><span>New</span><span>2</span></div>
@@ -13,11 +13,11 @@
             <div class="ap-card"><span class="ap-av" style="background:#3a6a8c">DR</span><div><div class="n">Dana Ruiz</div><div class="w">Ward 3</div></div></div>
             <div class="ap-card"><span class="ap-av" style="background:#a0522d">AS</span><div><div class="n">Ana Soto</div><div class="w">Ward 1</div></div></div>
           </div>
-          <div class="ap-col"><div class="ap-col-h"><span>Interview</span><span>1</span></div>
+          <div class="ap-col ap-interview"><div class="ap-col-h"><span>Interview</span><span data-was="2">1</span></div>
             <div class="ap-card"><span class="ap-av" style="background:#2f7d6b">KO</span><div><div class="n">Kwame Osei</div><div class="w">Ward 1</div></div></div>
           </div>
-          <div class="ap-col"><div class="ap-col-h"><span>Appointed</span><span>1</span></div>
-            <div class="ap-card"><span class="ap-av" style="background:#034872">JW</span><div><div class="n">Joe Watts</div><div class="w">Ward 2</div></div></div>
+          <div class="ap-col"><div class="ap-col-h"><span>Appointed</span><span data-was="0">1</span></div>
+            <div class="ap-card" data-move=".ap-interview" data-d="850"><span class="ap-av" style="background:#034872">JW</span><div><div class="n">Joe Watts</div><div class="w">Ward 2</div></div></div>
           </div>
         </div>
       </div>

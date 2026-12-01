@@ -4,5 +4,5 @@ interface Props { title: string; highlight: string; body: string }
 const { title, highlight, body } = Astro.props;
 ---
 <section class="final">
-  <div class="wrap"><h2>{title} <span class="hl-coral">{highlight}</span></h2><p>{body}</p><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a></div>
+  <div class="wrap" data-a="up"><h2>{title} <span class="hl-coral">{highlight}</span></h2><p>{body}</p><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a></div>
 </section>

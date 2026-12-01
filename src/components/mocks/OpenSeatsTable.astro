@@ -8,12 +8,12 @@ const rows = [
   { board: 'Historic Preservation', seats: 7, open: '1 open', applicants: '1' },
 ];
 ---
-<div class="mk-card mk-seats">
+<div class="mk-card mk-seats" data-at data-a="rise" data-d="150">
   <div class="mk-title">Open seats across your boards</div>
   <div class="mk-seats-grid">
     <span class="mk-th">Board</span><span class="mk-th r">Seats</span><span class="mk-th r">Vacancies</span><span class="mk-th r">Applicants</span>
-    {rows.map((r) => (
-      <><span class="bd">{r.board}</span><span class="n r">{r.seats}</span><span class="r">{r.open ? <span class="stag stag-late">{r.open}</span> : <span class="n">Full</span>}</span><span class="ap r">{r.applicants}</span></>
+    {rows.map((r, i) => (
+      <><span class="bd" data-a="fade" data-d={450 + i * 70}>{r.board}</span><span class="n r" data-a="fade" data-d={450 + i * 70}>{r.seats}</span><span class="r">{r.open ? <span class="stag stag-late" data-a="pop" data-d={450 + rows.length * 70 + 100 + i * 60}>{r.open}</span> : <span class="n" data-a="fade" data-d={450 + i * 70}>Full</span>}</span><span class="ap r" data-a="fade" data-d={450 + i * 70}>{r.applicants}</span></>
     ))}
   </div>
 </div>

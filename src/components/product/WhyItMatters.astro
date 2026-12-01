@@ -15,7 +15,7 @@ const { title, highlight, items, onWhite = false } = Astro.props;
 <section class:list={['why', { 'on-white': onWhite }]} aria-labelledby="why-h">
   <div class="wrap">
     <SectionHead eyebrow="Why it matters" title={title} highlight={highlight} id="why-h" />
-    <div class="why-grid">
+    <div class="why-grid" data-at data-stagger="70">
       {items.map((it) => (
         <div>
           <span class="why-ic"><Icon name={it.icon} /></span>

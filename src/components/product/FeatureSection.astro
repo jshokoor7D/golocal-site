@@ -14,12 +14,12 @@ interface Props {
 }
 const { id, label, title, body, checks = [], mock = '' } = Astro.props;
 ---
-<section class="feat" id={id} aria-labelledby={`${id}-h`}>
-  <span class="plabel pl-feat">{label}</span>
-  <h2 id={`${id}-h`}>{title}</h2>
-  <p>{body}</p>
+<section class="feat" id={id} aria-labelledby={`${id}-h`} data-at>
+  <span class="plabel pl-feat" data-a="up">{label}</span>
+  <h2 id={`${id}-h`} data-a="up" data-d="60">{title}</h2>
+  <p data-a="up" data-d="120">{body}</p>
   {checks.length > 0 && (
-    <ul class="checks">
+    <ul class="checks" data-a="up" data-d="180">
       {checks.map((c) => <li><Icon name="check" /><span>{c}</span></li>)}
     </ul>
   )}

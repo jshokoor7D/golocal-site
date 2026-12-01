@@ -19,6 +19,6 @@ const { eyebrow, title, highlight, body, secondary } = Astro.props;
       <p class="sub">{body}</p>
       <div class="hero-actions"><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a><a class="btn-ghost" href={secondary.href}>{secondary.label}</a></div>
     </div>
-    <div class="hero-mock" aria-hidden="true"><slot /></div>
+    <div class="hero-mock" aria-hidden="true" data-at><slot /></div>
   </div>
 </header>

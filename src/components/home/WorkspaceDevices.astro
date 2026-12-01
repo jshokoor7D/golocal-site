@@ -7,8 +7,13 @@
 // brand: "golocal" (homepage: the GoLocal logo, which the callout points at) or "city" (the
 // /board-workspace hero: the "Your City" building icon and name, as in the clerk overview).
 import Icon from "../Icon.astro";
-interface Props { brand?: "golocal" | "city" }
-const { brand = "golocal" } = Astro.props;
+interface Props {
+  brand?: "golocal" | "city";
+  /** Entrance delay in ms (src/scripts/motion.js): the computer view rises at `delay` and the
+   *  phone scales in 250ms later. The trigger ([data-at]) is the caller's wrapper. */
+  delay?: number;
+}
+const { brand = "golocal", delay = 0 } = Astro.props;
 
 // Icon paths (24x24 stroke icons), copied from lucide-react 1.9.0, the version the
 // GoLocal app uses, so each mock icon matches the one the app shows for that item.
@@ -76,7 +81,7 @@ const messages = [
 const tabs = nav.slice(0, 5);
 ---
         <!-- computer view -->
-        <div class="ws-desktop">
+        <div class="ws-desktop" data-a="rise" data-d={delay}>
           <div class="ws-side">
             {brand === "city" ? <div class="ws-city"><span><Icon name="cityHall" /></span>Your City</div> : <img class="ws-logo" src="/logo-light.png" alt="" />}
             <div class="ws-me">
@@ -142,7 +147,7 @@ const tabs = nav.slice(0, 5);
         </div>
 
         <!-- phone view -->
-        <div class="ws-phone">
+        <div class="ws-phone" data-a="pop" data-d={delay + 250}>
           <div class="ws-screen">
             <div class="ws-pbar">
               <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.menu} /></span>

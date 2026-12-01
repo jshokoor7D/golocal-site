@@ -8,9 +8,9 @@ const docs = [
   { t: 'How authority flows in local government', s: 'Brief · PDF', icon: 'file', tag: 'Shared' },
 ] as const;
 ---
-<div class="mk-card mk-library">
+<div class="mk-card mk-library" data-at data-a="rise" data-d="150">
   <div class="mk-title">Content library</div>
-  {docs.map((d) => (
-    <div class="mk-doc"><span class="ic"><Icon name={d.icon} /></span><div class="who"><div class="t">{d.t}</div><div class="s">{d.s}</div></div><span class="stag stag-review">{d.tag}</span></div>
+  {docs.map((d, i) => (
+    <div class="mk-doc" data-a="up" data-d={450 + i * 70}><span class="ic"><Icon name={d.icon} /></span><div class="who"><div class="t">{d.t}</div><div class="s">{d.s}</div></div><span class="stag stag-review">{d.tag}</span></div>
   ))}
 </div>

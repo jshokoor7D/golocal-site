@@ -18,7 +18,7 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
     <SectionHead eyebrow="How it works" title="One workspace," highlight="seen from both sides." id="hiw-h">
       <div><div class="hiw-switch" role="group" aria-label="Show the workspace for"><button type="button" data-role="member" aria-pressed="true">Member</button><button type="button" data-role="liaison" aria-pressed="false">Liaison</button></div></div>
     </SectionHead>
-    <div class="hiw-body">
+    <div class="hiw-body" data-a="up" data-d="160">
       <div class="hiw-tabs" role="tablist" aria-label="Workspace areas" aria-orientation="vertical">
         {tabs.map((t, i) => (
           <button class="hiw-tab" type="button" role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}><span class="hiw-tic"><Icon name={t.icon} /></span>{t.label}<span class="chev" aria-hidden="true">›</span></button>
@@ -64,7 +64,11 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         else { c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby', tabs[i].id); }
       });
     }
-    function select(i){ sel=i; open=true; render(); }
+    // the card content that has just been shown fades in (150ms; motion.css, not under reduced motion)
+    function fadeIn(){
+      var c=cards[sel]; c.classList.remove('hiw-fade'); void c.offsetWidth; c.classList.add('hiw-fade');
+    }
+    function select(i){ var changed=i!==sel; sel=i; open=true; render(); if(changed) fadeIn(); }
 
     tabs.forEach(function(t,i){
       t.addEventListener('click',function(){ select(i); });
@@ -86,6 +90,7 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         var role=b.getAttribute('data-role');
         root.setAttribute('data-role', role);
         roleBtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+        fadeIn();
       });
     });
     if(phone.addEventListener) phone.addEventListener('change',render); else phone.addListener(render);

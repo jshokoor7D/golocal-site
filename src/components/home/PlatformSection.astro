@@ -19,7 +19,7 @@ const descriptions: Record<string, string> = {
     <SectionHead eyebrow="The platform" title="One platform," highlight="three parts." id="platform-h">
       <p>Members and liaisons do the board's work in the workspace. The clerk's office runs every board from Administration and fills seats with Appointments.</p>
     </SectionHead>
-    <div class="plat-grid">
+    <div class="plat-grid" data-at data-stagger="70">
       {products.map((p) => (
         <div class:list={['inc-card', 'plat-card', `plat-${p.tone}`]}>
           <div class="plat-top"><span class="inc-ic plat-ic"><Icon name={p.icon} /></span><span class="plat-lbl">{p.name}</span></div>

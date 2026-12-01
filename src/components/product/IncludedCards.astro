@@ -13,7 +13,7 @@ const { title, highlight, items } = Astro.props;
 <section class="included" id="included" aria-labelledby="included-h">
   <div class="wrap">
     <SectionHead eyebrow="What's included" title={title} highlight={highlight} id="included-h" />
-    <div class:list={['inc-grid', { 'cols-3': items.length % 3 === 0 }]}>
+    <div class:list={['inc-grid', { 'cols-3': items.length % 3 === 0 }]} data-at data-stagger="70">
       {items.map((it) => (
         <div class="inc-card">
           <span class="inc-ic"><Icon name={it.icon} /></span>

@@ -2,8 +2,8 @@
 // Site header, the same on every page: logo, the Product menu, section links, "Get in touch"
 // (opens the demo modal), and the mobile menu. CSS: src/styles/header.css (emitted by BaseLayout).
 //
-// On the homepage, section links are plain fragments (#how) so they scroll in place even
-// when the URL has a query string (e.g. ?utm_source=...). Everywhere else they are /#how.
+// On the homepage, section links are plain fragments (#who) so they scroll in place even
+// when the URL has a query string (e.g. ?utm_source=...). Everywhere else they are /#who.
 //
 // Product menu (above 940px): a button that opens a three-column panel of links, one column per
 // product page (src/data/product-nav.ts). Opens on click, or on hover after a short delay;
@@ -29,7 +29,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
           </ul>
         </div>
       ))}
-    </div></div><a class="nav-link" href={sec('how')}>How it works</a><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
+    </div></div><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-clip">
@@ -47,7 +47,6 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
             </div>
           </div>
         ))}
-        <a class="mm-link" href={sec('how')}>How it works</a>
         <a class="mm-link" href={sec('who')}>Who it serves</a>
         <a class="mm-link" href={sec('faq')}>FAQ</a>
       </div>
