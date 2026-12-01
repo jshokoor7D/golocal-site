@@ -1,16 +1,30 @@
 ---
 // Administration, Training and library: the content library. CSS: mocks.css.
+// Motion: the video's play button switches to pause with a "Playing" label, and its playhead
+// moves a short way along the timeline, once.
 import Icon from '../Icon.astro';
 const docs = [
   { t: 'Your first 90 days on a board', s: 'Guide · PDF', icon: 'file', tag: 'In 3 paths' },
   { t: 'Inside a local board meeting', s: 'Brief · PDF', icon: 'file', tag: 'In 2 paths' },
-  { t: "Robert's Rules in ten minutes", s: 'Video', icon: 'calendar', tag: 'In 4 paths' },
+  { t: "Robert's Rules of Order: the basics", s: 'Video · 10 min', video: true, tag: 'In 4 paths' },
   { t: 'How authority flows in local government', s: 'Brief · PDF', icon: 'file', tag: 'Shared' },
 ] as const;
 ---
-<div class="mk-card mk-library">
+<div class="mk-card mk-library" data-at>
   <div class="mk-title">Content library</div>
   {docs.map((d) => (
-    <div class="mk-doc"><span class="ic"><Icon name={d.icon} /></span><div class="who"><div class="t">{d.t}</div><div class="s">{d.s}</div></div><span class="stag stag-review">{d.tag}</span></div>
+    <div class="mk-doc">
+      {'video' in d ? (
+        <span class="mk-thumb" aria-hidden="true">
+          <svg class="pl" data-a="was" data-d="350" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="pa" data-a="tick" data-d="350" viewBox="0 0 24 24"><rect x="6.5" y="5.5" width="3.8" height="13" rx="1"/><rect x="13.7" y="5.5" width="3.8" height="13" rx="1"/></svg>
+          <span class="tl"><i data-a="play" data-d="500"></i></span>
+        </span>
+      ) : (
+        <span class="ic"><Icon name={d.icon} /></span>
+      )}
+      <div class="who"><div class="t">{d.t}</div><div class="s">{d.s}{'video' in d && <span class="mk-playing" data-a="fade" data-d="400"> · <b>Playing</b></span>}</div></div>
+      <span class="stag stag-review">{d.tag}</span>
+    </div>
   ))}
 </div>

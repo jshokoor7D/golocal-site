@@ -1,5 +1,6 @@
 ---
 // Administration, Surveys: the "Annual member check-in" card. CSS: mocks.css.
+// Motion: the response count steps up by one (26 to 27).
 const boards = [
   ['Planning Commission', '9 of 11'],
   ['Housing Commission', '6 of 7'],
@@ -10,8 +11,8 @@ const boards = [
 <div class="mk-card mk-survey" data-at>
   <div class="mk-head"><span class="mk-title">Annual member check-in</span><span class="stag stag-review">Anonymous</span></div>
   <div class="mk-sub">4 boards · current members · closes 1/31/2027</div>
-  <div class="mk-progress"><b>27 of 34 responded</b><span>79%</span></div>
-  <div class="mk-bar"><i data-a="fill" data-d="250"></i></div>
+  <div class="mk-progress"><b><span data-a="count" data-was="26" data-d="400">27</span> of 34 responded</b><span>79%</span></div>
+  <div class="mk-bar"><i></i></div>
   {boards.map(([b, n], i) => <div class="mk-row"><span>{b}</span><b>{n}</b></div>)}
   <div class="mk-link">View responses <span aria-hidden="true">→</span></div>
 </div>

@@ -1,17 +1,21 @@
 ---
 // Administration, Office mail: the Sent list. CSS: mocks.css.
+// Motion: the newest letter slides in, then its "Filed in records" chip appears.
 const sent = [
-  { t: 'Conflict of interest disclosure, 2027', d: '12/15', to: 'To: Planning Commission (11)', tags: [['Delivered', 'stag-ok']] },
+  { t: 'Conflict of interest disclosure, 2027', d: '12/15', to: 'To: Planning Commission (11)', tags: [['Delivered', 'stag-ok']], filed: true },
   { t: 'Your reappointment to the Housing Commission', d: '12/8', to: 'To: Ben Alvarez', tags: [['Delivered', 'stag-ok'], ['Replied', 'stag-review']] },
 ];
 ---
-<div class="mk-card mk-mail">
+<div class="mk-card mk-mail" data-at>
   <div class="mk-head"><span class="mk-title">Sent</span><span class="mk-sub">Kept permanently</span></div>
-  {sent.map((m) => (
-    <div class="mk-msg">
+  {sent.map((m, i) => (
+    <div class="mk-msg" data-a={i === 0 ? 'slide' : undefined} data-d={i === 0 ? '200' : undefined}>
       <div class="top"><span class="t">{m.t}</span><span class="d">{m.d}</span></div>
       <div class="to">{m.to}</div>
-      <div class="tags">{m.tags.map(([l, c]) => <span class:list={['stag', c]}>{l}</span>)}</div>
+      <div class="tags">
+        {m.tags.map(([l, c]) => <span class:list={['stag', c]}>{l}</span>)}
+        {m.filed && <span class="stag stag-violet" data-a="pop" data-d="750">Filed in records</span>}
+      </div>
     </div>
   ))}
 </div>
