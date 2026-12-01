@@ -8,13 +8,13 @@ const people = [
   { ini: 'LP', name: 'Lena Park', ward: 'Ward 3', bg: '#5b3fa0', tag: 'New', cls: 'stag-review' },
 ];
 ---
-<div class="mk-appointed">
+<div class="mk-appointed" data-at>
   <div class="mk-card">
     <div class="mk-head"><span class="mk-title">Planning Commission</span><span class="stag stag-late">1 open seat</span></div>
     <div class="mk-sub">6 applications</div>
-    {people.map((p) => (
+    {people.map((p, i) => (
       <div class="mk-person"><span class="mk-av" style={`background:${p.bg}`}>{p.ini}</span><div class="who"><div class="nm">{p.name}</div><div class="w">{p.ward}</div></div><span class:list={['stag', p.cls]}>{p.tag}</span></div>
     ))}
   </div>
-  <div class="mk-note"><span class="tk"><Icon name="check" /></span><div><div class="t">Dana Ruiz appointed</div><div class="s">Term to June 2029. Onboarding started.</div></div></div>
+  <div class="mk-note" data-a="slide" data-d="500"><span class="tk"><Icon name="check" /></span><div><div class="t">Dana Ruiz appointed</div><div class="s">Term to June 2029. Onboarding started.</div></div></div>
 </div>

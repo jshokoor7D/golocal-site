@@ -64,7 +64,11 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         else { c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby', tabs[i].id); }
       });
     }
-    function select(i){ sel=i; open=true; render(); }
+    // the card content that has just been shown fades in (150ms; motion.css, not under reduced motion)
+    function fadeIn(){
+      var c=cards[sel]; c.classList.remove('hiw-fade'); void c.offsetWidth; c.classList.add('hiw-fade');
+    }
+    function select(i){ var changed=i!==sel; sel=i; open=true; render(); if(changed) fadeIn(); }
 
     tabs.forEach(function(t,i){
       t.addEventListener('click',function(){ select(i); });
@@ -86,6 +90,7 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         var role=b.getAttribute('data-role');
         root.setAttribute('data-role', role);
         roleBtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+        fadeIn();
       });
     });
     if(phone.addEventListener) phone.addEventListener('change',render); else phone.addListener(render);

@@ -7,11 +7,11 @@ const boards = [
   ['Historic Preservation', '5 of 7'],
 ];
 ---
-<div class="mk-card mk-survey">
+<div class="mk-card mk-survey" data-at>
   <div class="mk-head"><span class="mk-title">Annual member check-in</span><span class="stag stag-review">Anonymous</span></div>
   <div class="mk-sub">4 boards · current members · closes 1/31/2027</div>
   <div class="mk-progress"><b>27 of 34 responded</b><span>79%</span></div>
-  <div class="mk-bar"><i></i></div>
-  {boards.map(([b, n]) => <div class="mk-row"><span>{b}</span><b>{n}</b></div>)}
+  <div class="mk-bar"><i data-a="fill" data-d="250"></i></div>
+  {boards.map(([b, n], i) => <div class="mk-row"><span>{b}</span><b>{n}</b></div>)}
   <div class="mk-link">View responses <span aria-hidden="true">→</span></div>
 </div>

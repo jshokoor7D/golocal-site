@@ -11,6 +11,8 @@ import sharedCss from '../styles/shared.css?raw';
 import headerCss from '../styles/header.css?raw';
 import footerCss from '../styles/footer.css?raw';
 import demoModalCss from '../styles/demo-modal.css?raw';
+import motionCss from '../styles/motion.css?raw';
+import motionJs from '../scripts/motion.js?raw';
 
 interface Props {
   title: string;
@@ -43,7 +45,11 @@ const imageOrigin =
     ? `https://${process.env.VERCEL_URL}`
     : Astro.site;
 const imageUrl = new URL(image, imageOrigin).href;
-const css = [sharedCss, headerCss, footerCss, demoModalCss];
+const css = [sharedCss, headerCss, footerCss, demoModalCss, motionCss];
+// Motion gate (src/scripts/motion.js): starting states apply only under html.motion, set here
+// before first paint when JavaScript runs, IntersectionObserver exists and reduced motion is off.
+// If motion.js has not run 3 seconds later, the class comes off and everything shows.
+const motionGate = "(function(){try{var d=document.documentElement;if('IntersectionObserver' in window&&matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motion)d.classList.remove('motion')},3000)}}catch(e){}})();";
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -51,6 +57,7 @@ const css = [sharedCss, headerCss, footerCss, demoModalCss];
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
+<script is:inline set:html={motionGate}></script>
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/icon0.svg" />
 <link rel="icon" type="image/png" href="/icon.png" />
@@ -83,5 +90,6 @@ const css = [sharedCss, headerCss, footerCss, demoModalCss];
 <SiteFooter isHome={isHome} />
 <slot name="end" />
 <DemoModal />
+<script is:inline set:html={motionJs}></script>
 </body>
 </html>
