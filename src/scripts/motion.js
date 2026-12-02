@@ -12,6 +12,12 @@
 //   data-at                a trigger: when it is in view (see "A trigger starts" below), every
 //                          [data-a] inside it (and itself) starts. A [data-a] outside any
 //                          trigger is its own trigger.
+//   data-at="select"       a trigger that waits until its page shows it (How it works: a tab's
+//                          graphic, the first time its tab is shown). The page passes it to
+//                          window.__motion.watch(el), or, before this script has run, adds it to
+//                          window.__motionQ; from then on it starts like any other trigger. If the
+//                          page's own script is not running (no .js on its .hiw), it is an
+//                          ordinary trigger.
 //   data-move=".sel"       the applicant card that moves from Interview (the column matching
 //                          .sel in the same trigger) to Appointed; data-was="2" on a column
 //                          count shows that value until the card lands
@@ -125,8 +131,12 @@
     anim.onfinish = done;
   }
 
-  // triggers: every [data-at], and every [data-a] that is not inside one
-  var triggers = $('[data-at]').concat($('[data-a]').filter(function (el) { return !el.parentElement.closest('[data-at]'); }));
+  // triggers: every [data-at], and every [data-a] that is not inside one; a data-at="select" trigger
+  // waits (in `waiting`) until the page asks for it
+  var waits = function (t) { return t.getAttribute('data-at') === 'select' && !!t.closest('.hiw.js'); };
+  var all = $('[data-at]').concat($('[data-a]').filter(function (el) { return !el.parentElement.closest('[data-at]'); }));
+  var triggers = all.filter(function (t) { return !waits(t); });
+  var waiting = new Set(all.filter(waits));
   var pending = new Set(triggers);
   // A trigger starts when the vertical center of its graphic reaches 75% of the window height
   // from the top. If the page cannot scroll far enough for that (a graphic near the bottom of
@@ -166,15 +176,23 @@
     near.delete(t);
     io.unobserve(t);
     play(t, instant);
-    if (!pending.size) {
+    if (!pending.size && !waiting.size) {
       io.disconnect();
       removeEventListener('scroll', check);
       removeEventListener('resize', check);
     }
   }
+  // a waiting trigger, now shown by its page: from here it starts by the rule above
+  function watch(t) {
+    if (!waiting.has(t)) return;
+    waiting.delete(t);
+    pending.add(t);
+    io.observe(t);
+  }
   addEventListener('scroll', check, { passive: true });
   addEventListener('resize', check);
   triggers.forEach(function (t) { io.observe(t); });
+  (window.__motionQ || []).forEach(watch);
   // set last: if anything above threw, the gate's 3-second fallback takes .motion off
-  window.__motion = 1;
+  window.__motion = { watch: watch };
 })();

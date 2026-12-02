@@ -1,17 +1,17 @@
 ---
-// Administration, Training and library: the content library. CSS: mocks.css.
-// Motion: the video's play button switches to pause with a "Playing" label, and its playhead
-// moves a short way along the timeline, once.
+// Administration, Training and library: the content library, tied to onboarding. CSS: mocks.css.
+// Motion: the onboarding chips appear in sequence; the video's play button switches to pause with
+// a "Playing" label, and its playhead moves a short way along the timeline, once.
 import Icon from '../Icon.astro';
 const docs = [
-  { t: 'Your first 90 days on a board', s: 'Guide · PDF', icon: 'file', tag: 'In 3 paths' },
-  { t: 'Inside a local board meeting', s: 'Brief · PDF', icon: 'file', tag: 'In 2 paths' },
-  { t: "Robert's Rules of Order: the basics", s: 'Video · 10 min', video: true, tag: 'In 4 paths' },
-  { t: 'How authority flows in local government', s: 'Brief · PDF', icon: 'file', tag: 'Shared' },
+  { t: 'Your first 90 days on a board', s: 'Guide · PDF', icon: 'file', tag: 'Onboarding · every board', d: 150 },
+  { t: 'Inside a local board meeting', s: 'Brief · PDF', icon: 'file', tag: 'Onboarding · 2 boards', d: 300 },
+  { t: "Robert's Rules of Order: the basics", s: 'Video · 10 min', video: true, tag: 'Onboarding · 4 boards', d: 450 },
+  { t: 'How authority flows in local government', s: 'Brief · PDF', icon: 'file', tag: 'Library' },
 ] as const;
 ---
 <div class="mk-card mk-library" data-at>
-  <div class="mk-title">Content library</div>
+  <div class="mk-head"><span class="mk-title">Content library</span><span class="mk-sub">Used in onboarding · 31 boards</span></div>
   {docs.map((d) => (
     <div class="mk-doc">
       {'video' in d ? (
@@ -24,7 +24,8 @@ const docs = [
         <span class="ic"><Icon name={d.icon} /></span>
       )}
       <div class="who"><div class="t">{d.t}</div><div class="s">{d.s}{'video' in d && <span class="mk-playing" data-a="fade" data-d="400"> · <b>Playing</b></span>}</div></div>
-      <span class="stag stag-review">{d.tag}</span>
+      {'d' in d ? <span class="stag stag-ok" data-a="pop" data-d={d.d}>{d.tag}</span> : <span class="stag stag-review">{d.tag}</span>}
     </div>
   ))}
+  <p class="mk-foot">New members on the Planning Commission get the first three items as onboarding steps.</p>
 </div>

@@ -6,7 +6,18 @@
 .mk-th{font-size:.69rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .mk-av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.69rem;font-weight:700;color:#fff}
 .stag.stag-violet{color:#5b3fa0;background:var(--tint-navy)}
+.stag.stag-grey{color:var(--ink);background:#eef2f6}
 .mk-card .stag{font-size:.72rem}
+/* app-style tabs and pills (seat timeline, office mail) */
+.mk-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.mk-tab{padding:6px 12px;border-radius:999px;border:1px solid var(--line-tint);font-size:.75rem;font-weight:700;line-height:1.2;color:var(--ink);white-space:nowrap}
+.mk-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mk-pill{flex:none;border:1px solid var(--line-tint);border-radius:999px;padding:5px 12px;font-size:.75rem;font-weight:700;color:var(--navy);white-space:nowrap}
+/* a status that changes in place: the earlier one (.mk-was, data-a="was") sits under the new one
+   and is hidden once motion.js has stepped it, and without motion */
+.mk-swap{display:inline-grid;justify-items:end;align-items:center}
+.mk-swap > *{grid-area:1/1}
+.mk-was{opacity:0}
 
 /* public board page in a browser frame (Appointments hero) */
 .mk-browser{overflow:hidden}
@@ -24,7 +35,7 @@
 .mk-roster > :nth-last-child(-n+3){border-bottom:0}
 .mk-apply{display:inline-block;background:var(--navy);color:#fff;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:700}
 
-/* open seats across boards (Appointments and Administration) */
+/* open seats across boards (Appointments) */
 .mk-seats{padding:22px}
 .mk-seats .mk-title{margin-bottom:10px}
 .mk-seats-grid{display:grid;grid-template-columns:minmax(0,1fr) 56px 84px 90px;column-gap:8px;align-items:center}
@@ -35,6 +46,59 @@
 .mk-seats-grid .n{color:var(--muted)}
 .mk-seats-grid .ap{color:var(--navy);font-weight:600}
 .mk-seats-grid > :nth-last-child(-n+4){border-bottom:0}
+
+/* one board's seats as a timeline (Administration, Boards, seats and terms) */
+.mk-stl{padding:20px 22px;--stl-cur:#7cc495;--stl-exp:#ee8f7f;--stl-old:#c9d6e0}
+.stl-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.stl-ic{width:36px;height:36px;border-radius:10px;background:var(--tint-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.stl-ic svg{width:18px;height:18px}
+.stl-hd{flex:1;min-width:0}
+.stl-hd .mk-sub{font-size:.72rem}
+.mk-stl .mk-tabs{margin-bottom:14px}
+.stl-axis,.stl-row{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:14px;align-items:center}
+.stl-axis{margin-bottom:4px}
+.stl-years{display:flex}
+.stl-years span{flex:1;font-size:.66rem;font-weight:600;color:var(--muted)}
+.stl-rows{position:relative}
+.stl-row{padding:9px 0;border-top:1px solid #eef2f6}
+.stl-seat{min-width:0}
+.stl-seat .nm{font-size:.78rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stl-seat .sb{font-size:.69rem;color:var(--muted)}
+.stl-seat .sb.late{color:var(--coral-deep)}
+.stl-trk{position:relative;overflow:hidden;height:24px;background:#f6f9fb;border-radius:6px}
+.stl-bar{position:absolute;top:3px;height:18px;border-radius:5px;overflow:hidden;white-space:nowrap}
+.stl-bar span{display:block;padding-left:7px;font-size:.66rem;font-weight:700;line-height:18px;color:#0f3b2a;font-style:normal}
+.stl-cur{background:var(--stl-cur)}
+.stl-exp{background:var(--stl-exp)}
+.stl-old{background:var(--stl-old)}
+.stl-vac{background:repeating-linear-gradient(135deg,#fde3dc 0 6px,#fff 6px 11px);border:1px solid var(--line-coral)}
+/* Today: one line through the bars (the label column is 200px + 14px gap); per bar on phones */
+.stl-today{position:absolute;top:0;bottom:0;left:calc(214px + (100% - 214px) * .49);width:2px;background:var(--navy)}
+.stl-td{display:none;position:absolute;top:0;bottom:0;left:49%;width:2px;background:var(--navy)}
+.stl-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-top:12px}
+.stl-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.69rem;color:var(--muted)}
+.stl-legend span{display:inline-flex;align-items:center;gap:5px}
+.stl-legend i{width:14px;height:8px;border-radius:3px}
+.stl-legend .stl-vac{background:repeating-linear-gradient(135deg,#fde3dc 0 3px,#fff 3px 5px);border:0}
+.stl-legend .stl-tdk{width:2px;height:10px;border-radius:0;background:var(--navy)}
+.stl-more{font-size:.75rem;font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* one member's records (Administration, Records); the notes are .rec-note (marketing.css) */
+.mk-member{position:relative;padding:20px 22px;max-width:560px}
+.mr-who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.mr-av{width:40px;height:40px;border-radius:50%;background:#d9f3f7;color:#1b6f7d;font-size:.6rem;font-weight:700;display:grid;place-items:center;flex:none}
+.mr-nm{font-weight:700;color:var(--navy);font-size:1rem}
+.mr-th{margin:6px 0 2px}
+.mr-doc{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #eef2f6}
+.mr-ic{width:34px;height:34px;border-radius:10px;background:var(--tint-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.mr-ic svg{width:17px;height:17px}
+.mr-t{flex:1;min-width:0}
+.mr-t .t{font-size:.84rem;font-weight:700;color:var(--ink)}
+.mr-t .s{font-size:.72rem;color:var(--muted)}
+.mr-lock{display:inline-flex;color:var(--muted);margin-right:-4px}
+.mr-lock svg{width:14px;height:14px}
+.mk-member .rec-filed{right:auto;left:330px;top:-26px}
+.mk-member .rec-remind{left:250px;bottom:-28px}
 
 /* application form step */
 .mk-form{overflow:hidden}
@@ -69,10 +133,10 @@
 .mk-note .s{font-size:.75rem;color:var(--muted)}
 
 /* office mail: sent */
-.mk-mail{padding:18px 20px;max-width:520px}
+.mk-mail{padding:20px 22px;max-width:600px}
 .mk-mail .mk-head,.mk-survey .mk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
-.mk-msg{padding:10px 0;border-bottom:1px solid #eef2f6}
-.mk-msg:last-child{border-bottom:0}
+.mk-mail .mk-head{flex-wrap:wrap;gap:8px 10px;margin-bottom:14px}
+.mk-msg{padding:12px 0;border-top:1px solid #eef2f6}
 .mk-msg .top{display:flex;justify-content:space-between;gap:10px}
 .mk-msg .t{font-size:.81rem;font-weight:700;color:var(--navy)}
 .mk-msg .d{font-size:.69rem;color:var(--muted);flex:none}
@@ -81,8 +145,10 @@
 
 /* training: content library */
 .mk-library{padding:20px 22px;max-width:560px}
+.mk-library .mk-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 10px;margin-bottom:6px}
+.mk-library .mk-doc:last-of-type{border-bottom:0}
+.mk-foot{margin-top:6px;font-size:.75rem;color:var(--muted);line-height:1.5}
 .mk-doc{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef2f6}
-.mk-doc:last-child{border-bottom:0}
 .mk-doc .ic{width:30px;height:30px;border-radius:8px;background:var(--tint-navy);color:var(--navy);display:grid;place-items:center;flex:none}
 .mk-doc .ic svg{width:15px;height:15px}
 .mk-doc .who{flex:1;min-width:0}
@@ -117,6 +183,18 @@
   .mk-seats-grid > *{font-size:.78rem}
   .mk-seats-grid .mk-th{font-size:.6rem;letter-spacing:.03em}
   .mk-note{left:12px;max-width:calc(100% - 24px)}
+  .mk-stl,.mk-member,.mk-mail,.mk-library{padding:18px 16px}
+  /* content library: each chip under its title, so the titles keep their width */
+  .mk-library .mk-doc{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+  .mk-library .mk-doc > .stag{grid-column:2;justify-self:start;margin-top:5px}
+  /* seat timeline: each seat's name above its bar, the years across the full width */
+  .stl-axis,.stl-row{grid-template-columns:minmax(0,1fr)}
+  .stl-axis .mk-th{display:none}
+  .stl-row{row-gap:6px}
+  .stl-today{display:none}
+  .stl-td{display:block}
+  .mk-member .rec-filed{left:auto;right:12px;top:-30px}
+  .mk-member .rec-remind{left:16px}
   .mk-roster{grid-template-columns:62px minmax(0,1fr) 62px}
 }
 

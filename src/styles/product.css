@@ -85,9 +85,16 @@
    With JavaScript: a tab list and one card above 820px; an accordion at 820px and below. --- */
 .hiw{background:var(--tint-navy)}
 .hiw .sec-head{margin-bottom:36px}
-.hiw-switch{display:none;background:var(--white);border:1px solid var(--line-tint);border-radius:999px;padding:4px;gap:2px;margin-top:8px}
-.hiw-switch button{font-family:inherit;font-size:.875rem;font-weight:700;color:var(--navy);background:none;border:0;padding:8px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
-.hiw-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+/* "See it as" and the Member | Liaison switch: the selection is a pill (.hiw-thumb) that the
+   script places under the pressed button, so it can slide */
+.hiw-see{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:8px}
+.hiw-see-l{font-size:.875rem;font-weight:600;color:var(--muted)}
+.hiw-switch{position:relative;display:inline-flex;background:var(--white);border:1px solid var(--line-tint);border-radius:999px;padding:4px;gap:2px;box-shadow:var(--shadow-sm)}
+.hiw-thumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--navy)}
+.hiw-switch.ready .hiw-thumb{transition:transform .25s cubic-bezier(.4,0,.2,1),width .25s cubic-bezier(.4,0,.2,1)}
+.hiw-switch button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:.94rem;font-weight:700;color:var(--navy);background:none;border:0;padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .2s}
+.hiw-switch button svg{width:17px;height:17px;flex:none}
+.hiw-switch button[aria-pressed="true"]{color:#fff}
 .hiw-body{display:grid;grid-template-columns:1fr;gap:20px;max-width:780px;margin:0 auto}
 .hiw-tabs{display:none;flex-direction:column;gap:4px}
 .hiw-tab,.hiw-acc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid transparent;background:none;font-family:inherit;font-size:.97rem;font-weight:600;color:var(--navy);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
@@ -101,21 +108,28 @@
 .hiw-acc{display:none}
 .hiw-acc .chev{margin-left:auto;width:18px;height:18px;transition:transform .2s}
 .hiw-acc[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.hiw-card{background:var(--white);border:1px solid var(--line-tint);border-radius:20px;padding:28px 30px;box-shadow:0 14px 40px rgba(3,72,114,.08)}
+.hiw-card{background:var(--white);border:1px solid var(--line-tint);border-radius:20px;padding:28px 30px;box-shadow:0 14px 40px rgba(3,72,114,.08);container-type:inline-size}
 .hiw-card h3{font-size:clamp(1.3rem,2.2vw,1.625rem);line-height:1.2;color:var(--navy);margin-bottom:8px}
-.hiw-card > p{font-size:1.06rem;color:var(--muted);margin-bottom:12px}
+.hiw-text > p{font-size:1.06rem;color:var(--muted);margin-bottom:12px}
+/* the tab's graphic: below the checklist, or to its right when the card has room for both */
+.hiw-g{margin-top:18px;max-width:360px}
+@container (min-width:640px){
+  .hiw-in{display:flex;align-items:center;gap:28px}
+  .hiw-text{flex:1;min-width:0}
+  .hiw-g{flex:0 0 300px;margin-top:0;max-width:none}
+}
 .hiw-role + .hiw-role{margin-top:14px}
 .hiw-role-h{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .hiw-role ul{list-style:none}
 .hiw-role li{display:flex;gap:10px;padding:7px 0;font-size:.94rem;color:var(--ink);line-height:1.5}
 .hiw-role svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--navy)}
 /* with JavaScript */
-.hiw.js .hiw-switch{display:inline-flex}
+.hiw.js .hiw-see{display:flex}
 .hiw.js .hiw-role-h{display:none}
 .hiw.js .hiw-role + .hiw-role{margin-top:0}
 .hiw.js[data-role="member"] .hiw-liaison,.hiw.js[data-role="liaison"] .hiw-member{display:none}
 @media (min-width:821px){
-  .hiw.js .hiw-body{grid-template-columns:280px minmax(0,1fr);gap:40px;max-width:none;align-items:start}
+  .hiw.js .hiw-body{grid-template-columns:250px minmax(0,1fr);gap:32px;max-width:none;align-items:start}
   .hiw.js .hiw-tabs{display:flex}
   .hiw.js .hiw-item:not(.is-active){display:none}
 }
@@ -130,7 +144,77 @@
   .hiw.js .hiw-card{border:0;border-radius:0;box-shadow:none;padding:4px 16px 18px}
   .hiw.js .hiw-card .plabel{display:none}
   .hiw-card{padding:22px 20px}
+  /* the graphic under the checklist spans the open item, to its bottom edge */
+  @container (max-width:639.98px){
+    .hiw.js .hiw-g{max-width:none;margin:18px -16px -18px;border-radius:0;border-width:1px 0 0}
+  }
 }
+@media (min-width:821px) and (max-width:1099px){
+  .hiw.js .hiw-body{grid-template-columns:220px minmax(0,1fr);gap:28px}
+}
+
+/* --- How it works graphics (HowItWorksGraphic.astro): an app card on a light panel --- */
+.hiw-g{background:#f6f9fb;border:1px solid var(--line-cool);border-radius:16px;padding:14px;color:var(--ink);font-size:.75rem;line-height:1.45}
+.hiw-g svg{flex:none}
+.hiw-g .stag{font-size:.69rem}
+.hg-card{background:var(--white);border:1px solid var(--line-cool);border-radius:12px;padding:12px}
+.hg-h{display:block;font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.hg-h0{margin-bottom:0}
+.hg-t{font-size:.81rem;font-weight:700;color:var(--ink)}
+.hg-s{font-size:.66rem;color:var(--muted)}
+.hg-n{font-weight:600}
+.hg-b{font-weight:700}
+.hg-muted{color:var(--muted)}
+.hg-body{font-size:.72rem;line-height:1.45;margin-top:3px}
+.hg-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #eef2f6}
+.hg-row.hg-nb{border-top:0}
+.hg-end{margin-left:auto;padding-left:6px;white-space:nowrap}
+.hg-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.hg-top .hg-h{margin-bottom:0}
+.hg-top .hg-s{font-size:.69rem}
+.hg-fi{display:inline-flex;color:var(--navy)}
+.hg-fi svg{width:13px;height:13px}
+.hg-sq{width:26px;height:26px;border-radius:7px;background:var(--tint-navy);color:var(--navy);display:grid;place-items:center;flex:none}
+.hg-sq svg{width:13px;height:13px}
+/* meetings */
+.hg-meet{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.hg-meet .hg-s{font-size:.69rem}
+.hg-date{width:38px;border:1px solid var(--line-cool);border-radius:8px;text-align:center;padding:3px 0;line-height:1.1;background:var(--tint-coral);flex:none}
+.hg-date span{display:block;font-size:.56rem;font-weight:700;color:var(--coral-deep)}
+.hg-date b{font-size:.94rem;color:var(--ink)}
+.hg-foot{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hg-foot .hg-s{font-size:.69rem}
+.hg-ok{font-size:.72rem;font-weight:700;color:#1f6b54}
+/* messages */
+.hg-msg{display:flex;gap:8px}
+.hg-msg .hg-t{font-size:.75rem}
+.hg-reply{margin:8px 0 0 30px}
+.hg-reply .hg-card{padding:10px}
+.hg-priv{display:flex;gap:6px;align-items:center;font-size:.66rem;color:var(--muted);margin-bottom:3px}
+.hg-priv svg{width:11px;height:11px}
+.hg-reply .hg-body{margin-top:0}
+/* avatars */
+.hg-av{width:22px;height:22px;border-radius:50%;font-size:.59rem;font-weight:700;display:grid;place-items:center;flex:none}
+.hg-msg .hg-av{width:26px;height:26px}
+.hg-av-navy{background:var(--tint-navy-strong);color:var(--navy)}
+.hg-av-green{background:#e6f4ef;color:#1f6b54}
+.hg-av-teal{background:#d9f3f7;color:#1b6f7d}
+/* tasks and onboarding: a check circle, filled when done */
+.hg-ck{position:relative;width:16px;height:16px;border-radius:50%;flex:none;border:1.5px solid var(--line-tint)}
+.hg-ck i{position:absolute;inset:-1.5px;border-radius:50%;background:#1f6b54;color:#fff;display:grid;place-items:center}
+.hg-ck svg{width:10px;height:10px}
+.hg-left{justify-items:start}
+.hg-done{text-decoration:line-through;color:var(--muted)}
+.hg-due{font-size:.69rem;color:var(--muted)}
+.hg-due.soon{color:var(--coral-deep)}
+/* board info: Elena's row, highlighted */
+.hg-sched{margin-bottom:4px}
+.hg-me{position:relative;margin:2px -8px;padding:7px 8px;border-top:0}
+.hg-me > :not(.hg-hl){position:relative}
+.hg-me + .hg-row{border-top:1px solid #eef2f6}
+.hg-hl{position:absolute;inset:0;border-radius:9px;background:var(--tint-navy)}
+.hg-you{color:var(--navy);background:var(--white)}
+.hg-link{font-size:.69rem;font-weight:700;color:var(--navy);margin-top:6px}
 
 @media (max-width:1119px){
   .product-hero .hero-grid{grid-template-columns:1fr 1fr;gap:40px}

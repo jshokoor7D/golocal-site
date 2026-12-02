@@ -1,0 +1,54 @@
+---
+// Administration, Boards, seats and terms: one board's Seats tab as a timeline (2023 to 2030), in
+// the app's seat colors: current green, expired red, earlier holder gray. Vacant is coral stripes
+// (the app uses yellow, but amber stays out of the site outside the hero). CSS: mocks.css.
+// Motion: the bars grow from left to right with a short stagger, then the Today line appears,
+// then the vacant stripes fade in.
+// At 600px and below, each seat's name sits above its bar, and the Today line is drawn per bar.
+import Icon from '../Icon.astro';
+
+type Bar = { kind: 'cur' | 'exp' | 'old' | 'vac'; left: number; width: number; label?: string };
+const seats: { seat: string; who: string; late?: boolean; bars: Bar[] }[] = [
+  { seat: 'Citizen member, seat 1', who: 'Maria Delgado · Chair', bars: [{ kind: 'old', left: -25, width: 30 }, { kind: 'cur', left: 5, width: 50, label: 'Maria Delgado' }] },
+  { seat: 'Citizen member, seat 2', who: 'Priya Raman · Vice Chair', bars: [{ kind: 'cur', left: 18.75, width: 50, label: 'Priya Raman' }] },
+  { seat: 'Citizen member, seat 3', who: 'Nadia Hassan · ends in 60 days', late: true, bars: [{ kind: 'old', left: -50, width: 51 }, { kind: 'cur', left: 1, width: 50, label: 'Nadia Hassan' }] },
+  { seat: 'Citizen member, seat 4', who: 'Vacant · 2 applicants', late: true, bars: [{ kind: 'old', left: -12.5, width: 57.5 }, { kind: 'vac', left: 45, width: 55 }] },
+  { seat: 'Member from the field of public health', who: 'Owen Price · expired, serving', late: true, bars: [{ kind: 'exp', left: 0.62, width: 46.25, label: 'Owen Price' }] },
+  { seat: 'City Council designee', who: 'Rita Brooks · Member', bars: [{ kind: 'old', left: -18.75, width: 50 }, { kind: 'cur', left: 31.25, width: 50, label: 'Rita Brooks' }] },
+];
+const years = [2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
+const tabs = [['Members 13', false], ['Seats 15', true], ['Meetings', false], ['Documents', false], ['Board info', false]] as const;
+// timing (ms): each row's bars start 80ms after the row above; the Today line and the stripes follow
+const rowD = (i: number) => 150 + i * 80;
+const TODAY_D = 1150, VACANT_D = 1400;
+---
+<div class="mk-card mk-stl" data-at>
+  <div class="stl-head">
+    <span class="stl-ic"><Icon name="building" /></span>
+    <div class="stl-hd"><div class="mk-title">Environmental Policy Commission</div><div class="mk-sub">Your City · 15 seats · 4-year terms</div></div>
+    <span class="mk-pill">Insights 3</span>
+  </div>
+  <div class="mk-tabs">{tabs.map(([t, on]) => <span class:list={['mk-tab', { on }]}>{t}</span>)}</div>
+  <div class="stl-axis"><span class="mk-th">Seat</span><div class="stl-years">{years.map((y) => <span>{y}</span>)}</div></div>
+  <div class="stl-rows">
+    {seats.map((s, i) => (
+      <div class="stl-row">
+        <div class="stl-seat"><div class="nm">{s.seat}</div><div class:list={['sb', { late: s.late }]}>{s.who}</div></div>
+        <div class="stl-trk">
+          {s.bars.map((b, j) => b.kind === 'vac'
+            ? <i class="stl-bar stl-vac" style={`left:${b.left}%;width:${b.width}%`} data-a="fade" data-d={VACANT_D}></i>
+            : <i class:list={['stl-bar', `stl-${b.kind}`]} style={`left:${b.left}%;width:${b.width}%`} data-a="fill" data-d={rowD(i) + (j && s.bars[0].kind === 'old' ? 80 : 0)}>{b.label && <span>{b.label}</span>}</i>
+          )}
+          <i class="stl-td" data-a="fade" data-d={TODAY_D}></i>
+        </div>
+      </div>
+    ))}
+    <i class="stl-today" data-a="fade" data-d={TODAY_D}></i>
+  </div>
+  <div class="stl-foot">
+    <div class="stl-legend">
+      <span><i class="stl-cur"></i>Current</span><span><i class="stl-exp"></i>Expired</span><span><i class="stl-old"></i>Earlier holder</span><span><i class="stl-vac"></i>Vacant</span><span><i class="stl-tdk"></i>Today</span>
+    </div>
+    <span class="stl-more">9 more seats ↓</span>
+  </div>
+</div>
