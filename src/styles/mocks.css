@@ -306,12 +306,13 @@
    its top (no sidebar: the stat cells in a 2 x 2 grid, then the tops of Boards and Upcoming
    meetings), enlarged,
    with the floating Insights card over its bottom edge. Both fill the screen width with a 16px
-   gutter: the scale is (100vw - 32px) / native width, computed with tan(atan2()) because CSS cannot
-   divide one length by another. Browsers without it get a fixed scale, centered. */
+   gutter. The scale, (screen width - 32px) / native width, is set below for common phone widths,
+   then measured exactly by the script in ProductHero.astro, which sets --s on the element. No CSS
+   math: an older iPhone Safari drew the earlier tan(atan2()) version at the wrong size. */
 @media (max-width:699px){
   .product-hero .hero-mock{max-width:none}
-  .hero-ws.ws-fit{--s:.75;width:calc(290px * var(--s));height:calc(620px * var(--s));margin:0 auto}
-  .co-fit{--w:440px;--h:340px;--s:.72;margin:0 auto 170px}
+  .hero-ws.ws-fit{--s:.9931;width:calc(290px * var(--s));height:calc(620px * var(--s));margin:0 0 0 calc(16px - (100vw - 100%) / 2)}
+  .co-fit{--w:440px;--h:340px;--s:.6545;margin:0 0 170px calc(16px - (100vw - 100%) / 2)}
   .co-fit .fit-stage{width:440px;height:340px}
   .co{width:440px;height:340px}
   .co-side{display:none}
@@ -322,9 +323,14 @@
   .co::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(246,248,250,0),#f6f8fa)}
   .co-float{right:12px;bottom:auto;top:calc(100% - 44px);width:min(260px,74%)}
 }
-@supports (width: calc(1px * tan(atan2(1px, 1px)))){
-  @media (max-width:699px){
-    .hero-ws.ws-fit{--s:tan(atan2(calc(100vw - 32px), 290px));margin:0 0 0 calc(16px - (100vw - 100%) / 2)}
-    .co-fit{--s:tan(atan2(calc(100vw - 32px), 440px));margin:0 0 170px calc(16px - (100vw - 100%) / 2)}
-  }
-}
+/* the scale at common phone widths, (width - 32px) / native width, so a mock is close to full
+   width before the script measures it, and without it */
+@media (min-width:360px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.1310} .co-fit{--s:.7455} }
+@media (min-width:375px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.1828} .co-fit{--s:.7795} }
+@media (min-width:390px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.2345} .co-fit{--s:.8136} }
+@media (min-width:414px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.3172} .co-fit{--s:.8682} }
+@media (min-width:430px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.3724} .co-fit{--s:.9045} }
+@media (min-width:480px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.5448} .co-fit{--s:1.0182} }
+@media (min-width:540px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.7517} .co-fit{--s:1.1545} }
+@media (min-width:600px) and (max-width:699px){ .hero-ws.ws-fit{--s:1.9586} .co-fit{--s:1.2909} }
+@media (min-width:660px) and (max-width:699px){ .hero-ws.ws-fit{--s:2.1655} .co-fit{--s:1.4273} }
