@@ -85,16 +85,27 @@
    With JavaScript: a tab list and one card above 820px; an accordion at 820px and below. --- */
 .hiw{background:var(--tint-navy)}
 .hiw .sec-head{margin-bottom:36px}
-/* "See it as" and the Member | Liaison switch: the selection is a pill (.hiw-thumb) that the
-   script places under the pressed button, so it can slide */
+/* "See it as" and the Member | Liaison switch: the selection is a navy pill (.hiw-thumb) over the
+   pressed button, which the script places and slides. The pill holds white copies of the two
+   labels (.hiw-thumb-in), moved against the pill, so whatever it covers reads white and the rest
+   navy at every point of a slide. */
 .hiw-see{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-top:8px}
 .hiw-see-l{font-size:.875rem;font-weight:600;color:var(--muted)}
 .hiw-switch{position:relative;display:inline-flex;background:var(--white);border:1px solid var(--line-tint);border-radius:999px;padding:4px;gap:2px;box-shadow:var(--shadow-sm)}
-.hiw-thumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:999px;background:var(--navy)}
+.hiw-thumb{position:absolute;z-index:2;left:0;top:4px;bottom:4px;width:0;overflow:hidden;border-radius:999px;background:var(--navy);pointer-events:none}
+.hiw-thumb-in{position:absolute;left:0;top:0;display:flex;gap:2px;color:#fff}
 .hiw-switch.ready .hiw-thumb{transition:transform .25s cubic-bezier(.4,0,.2,1),width .25s cubic-bezier(.4,0,.2,1)}
-.hiw-switch button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:.94rem;font-weight:700;color:var(--navy);background:none;border:0;padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .2s}
-.hiw-switch button svg{width:17px;height:17px;flex:none}
-.hiw-switch button[aria-pressed="true"]{color:#fff}
+.hiw-switch.ready .hiw-thumb-in{transition:transform .25s cubic-bezier(.4,0,.2,1)}
+.hiw-switch button,.hiw-tl{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:.94rem;font-weight:700;color:var(--navy);background:none;border:0;padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .2s}
+.hiw-switch button{position:relative}
+.hiw-switch button,.hiw-tl{line-height:1.25}
+.hiw-tl{color:#fff;cursor:default}
+.hiw-switch button svg,.hiw-tl svg{width:17px;height:17px;flex:none}
+/* high contrast: no pill backgrounds; the pressed button is outlined instead */
+@media (forced-colors: active){
+  .hiw-thumb{display:none}
+  .hiw-switch button[aria-pressed="true"]{outline:2px solid ButtonText;outline-offset:-2px}
+}
 .hiw-body{display:grid;grid-template-columns:1fr;gap:20px;max-width:780px;margin:0 auto}
 .hiw-tabs{display:none;flex-direction:column;gap:4px}
 .hiw-tab,.hiw-acc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid transparent;background:none;font-family:inherit;font-size:.97rem;font-weight:600;color:var(--navy);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}

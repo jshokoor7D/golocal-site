@@ -26,7 +26,7 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
 <section class="hiw" id="how-it-works" data-role="member" aria-labelledby="hiw-h">
   <div class="wrap">
     <SectionHead eyebrow="How it works" title="One workspace," highlight="seen from both sides." id="hiw-h">
-      <div class="hiw-see"><span class="hiw-see-l" aria-hidden="true">See it as</span><div class="hiw-switch" role="group" aria-label="Show the workspace for"><span class="hiw-thumb" aria-hidden="true"></span><button type="button" data-role="member" aria-pressed="true"><Icon name="user" />Member</button><button type="button" data-role="liaison" aria-pressed="false"><Icon name="clipboard" />Liaison</button></div></div>
+      <div class="hiw-see"><span class="hiw-see-l" aria-hidden="true">See it as</span><div class="hiw-switch" role="group" aria-label="Show the workspace for"><span class="hiw-thumb" aria-hidden="true"><span class="hiw-thumb-in"><span class="hiw-tl"><Icon name="user" />Member</span><span class="hiw-tl"><Icon name="clipboard" />Liaison</span></span></span><button type="button" data-role="member" aria-pressed="true"><Icon name="user" />Member</button><button type="button" data-role="liaison" aria-pressed="false"><Icon name="clipboard" />Liaison</button></div></div>
     </SectionHead>
     <div class="hiw-body">
       <div class="hiw-tabs" role="tablist" aria-label="Workspace areas" aria-orientation="vertical">
@@ -65,23 +65,26 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
     var items=[].slice.call(root.querySelectorAll('.hiw-item'));
     var cards=[].slice.call(root.querySelectorAll('.hiw-card'));
     var roleBtns=[].slice.call(root.querySelectorAll('.hiw-switch button'));
-    var sw=root.querySelector('.hiw-switch'), thumb=root.querySelector('.hiw-thumb');
+    var sw=root.querySelector('.hiw-switch'), thumb=root.querySelector('.hiw-thumb'), thumbIn=root.querySelector('.hiw-thumb-in');
     var phone=window.matchMedia('(max-width: 820px)');
     var still=window.matchMedia('(prefers-reduced-motion: reduce)');
     var sel=0, open=true; // selected area; on phones the open item can also be closed
     var used=false;       // the switch has been used (no hint after that)
     root.classList.add('js');
 
-    // each tab's graphic plays its moment the first time it is shown (motion.js)
-    function watch(g){
+    // each tab's graphic plays its moment the first time it is shown (motion.js); byUser: the
+    // user has just shown it (a tab or item chosen), so it may start as soon as it is in view
+    function watch(i, byUser){
+      var g=cards[i].querySelector('.hiw-g');
       if(!g||g.__shown) return; g.__shown=1;
-      if(window.__motion&&window.__motion.watch) window.__motion.watch(g);
-      else (window.__motionQ=window.__motionQ||[]).push(g);
+      if(window.__motion&&window.__motion.watch) window.__motion.watch(g, byUser);
+      else (window.__motionQ=window.__motionQ||[]).push([g, byUser]);
     }
-    // the switch's selection: a pill under the pressed button
+    // the switch's selection: a pill over the pressed button; its white labels move against it
+    var at=function(b){ return { x:'translateX('+b.offsetLeft+'px)', back:'translateX('+(4-b.offsetLeft)+'px)', w:b.offsetWidth+'px' }; };
     function place(){
-      var b=root.querySelector('.hiw-switch [aria-pressed="true"]');
-      thumb.style.width=b.offsetWidth+'px'; thumb.style.transform='translateX('+b.offsetLeft+'px)';
+      var a=at(root.querySelector('.hiw-switch [aria-pressed="true"]'));
+      thumb.style.width=a.w; thumb.style.transform=a.x; thumbIn.style.transform=a.back;
     }
 
     function render(){
@@ -93,14 +96,14 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         if(phone.matches){ c.setAttribute('role','region'); c.setAttribute('aria-labelledby', accs[i].id); }
         else { c.setAttribute('role','tabpanel'); c.setAttribute('aria-labelledby', tabs[i].id); }
       });
-      if(open || !phone.matches) watch(cards[sel].querySelector('.hiw-g'));
+      if(open || !phone.matches) watch(sel, false);
     }
     // what has just been shown fades in (150ms; motion.css, not under reduced motion): the card on a
     // tab change, the text column on a role change
     function fadeIn(el){
       el.classList.remove('hiw-fade'); void el.offsetWidth; el.classList.add('hiw-fade');
     }
-    function select(i){ var changed=i!==sel; sel=i; open=true; render(); if(changed) fadeIn(cards[sel]); }
+    function select(i, byUser){ var changed=i!==sel; sel=i; open=true; if(byUser) watch(i, true); render(); if(changed) fadeIn(cards[sel]); }
     // phones: opening an item closes the one above it, so the tapped header can move up out of
     // view; if it has, bring it back to just under the site header
     function keepInView(i){
@@ -113,7 +116,7 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
     }
 
     tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){ select(i); });
+      t.addEventListener('click',function(){ select(i, true); });
       t.addEventListener('keydown',function(e){
         var n=tabs.length, j=null;
         if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%n;
@@ -121,11 +124,11 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
         else if(e.key==='Home') j=0;
         else if(e.key==='End') j=n-1;
         if(j===null) return;
-        e.preventDefault(); select(j); tabs[j].focus();
+        e.preventDefault(); select(j, true); tabs[j].focus();
       });
     });
     accs.forEach(function(a,i){
-      a.addEventListener('click',function(){ if(i===sel && open){ open=false; render(); } else { select(i); keepInView(i); } });
+      a.addEventListener('click',function(){ if(i===sel && open){ open=false; render(); } else { select(i, true); keepInView(i); } });
     });
     roleBtns.forEach(function(b){
       b.addEventListener('click',function(){
@@ -149,22 +152,24 @@ import { workspaceTabs as tabs } from '../../data/workspace-tabs';
     function stopHint(){ hint.forEach(function(a){ a.cancel(); }); hint=[]; }
     function playHint(){
       if(used || still.matches || !thumb.animate) return;
-      var m=roleBtns[0], l=roleBtns[1];
-      var at=function(b){ return { transform:'translateX('+b.offsetLeft+'px)', width:b.offsetWidth+'px' }; };
-      var a=at(m), b=at(l);
-      var o={ duration:1200, easing:'cubic-bezier(.4,0,.2,1)' };
-      // the pill slides to Liaison, rests, and slides back; each label is white while it is on the pill
-      var on='#fff', off=getComputedStyle(l).color;
+      var a=at(roleBtns[0]), b=at(roleBtns[1]);
+      var o={ duration:1200, easing:'linear' }, ease='cubic-bezier(.4,0,.2,1)';
+      // the pill slides to Liaison, rests, and slides back (its white labels with it)
       hint=[
         thumb.animate([
-          { transform:a.transform, width:a.width, offset:0 },
-          { transform:b.transform, width:b.width, offset:.3 },
-          { transform:b.transform, width:b.width, offset:.6 },
-          { transform:a.transform, width:a.width, offset:.9 },
-          { transform:a.transform, width:a.width, offset:1 }
+          { transform:a.x, width:a.w, offset:0, easing:ease },
+          { transform:b.x, width:b.w, offset:.3 },
+          { transform:b.x, width:b.w, offset:.6, easing:ease },
+          { transform:a.x, width:a.w, offset:.9 },
+          { transform:a.x, width:a.w, offset:1 }
         ], o),
-        m.animate([{ color:on, offset:0 },{ color:off, offset:.2 },{ color:off, offset:.75 },{ color:on, offset:.85 },{ color:on, offset:1 }], o),
-        l.animate([{ color:off, offset:0 },{ color:on, offset:.2 },{ color:on, offset:.75 },{ color:off, offset:.85 },{ color:off, offset:1 }], o)
+        thumbIn.animate([
+          { transform:a.back, offset:0, easing:ease },
+          { transform:b.back, offset:.3 },
+          { transform:b.back, offset:.6, easing:ease },
+          { transform:a.back, offset:.9 },
+          { transform:a.back, offset:1 }
+        ], o)
       ];
       hint[0].onfinish=function(){ hint=[]; };
     }

@@ -14,10 +14,12 @@
 //                          trigger is its own trigger.
 //   data-at="select"       a trigger that waits until its page shows it (How it works: a tab's
 //                          graphic, the first time its tab is shown). The page passes it to
-//                          window.__motion.watch(el), or, before this script has run, adds it to
-//                          window.__motionQ; from then on it starts like any other trigger. If the
-//                          page's own script is not running (no .js on its .hiw), it is an
-//                          ordinary trigger.
+//                          window.__motion.watch(el, byUser), or, before this script has run, adds
+//                          [el, byUser] to window.__motionQ; from then on it starts like any other
+//                          trigger. One the user has just shown (byUser: a tab clicked) also
+//                          starts as soon as it is fully in the window, so it plays where they
+//                          are looking. If the page's own script is not running (no .js on its
+//                          .hiw), it is an ordinary trigger.
 //   data-move=".sel"       the applicant card that moves from Interview (the column matching
 //                          .sel in the same trigger) to Appointed; data-was="2" on a column
 //                          count shows that value until the card lands
@@ -166,6 +168,7 @@
       var r = t.getBoundingClientRect(), center = (r.top + r.bottom) / 2;
       if (r.bottom <= 0) return fire(t, true); // already above the window
       if (center <= line) return fire(t, false);
+      if (shown.has(t) && r.top >= -0.5 && r.bottom <= vh + 0.5) return fire(t, false); // just shown, in full
       if (center - left <= line) return; // it will get there
       if (r.top >= -0.5 && r.bottom <= vh + 0.5) fire(t, false);
       else if (r.height > vh && left < 1) fire(t, false);
@@ -183,16 +186,18 @@
     }
   }
   // a waiting trigger, now shown by its page: from here it starts by the rule above
-  function watch(t) {
+  var shown = new Set();
+  function watch(t, byUser) {
     if (!waiting.has(t)) return;
     waiting.delete(t);
+    if (byUser) shown.add(t);
     pending.add(t);
     io.observe(t);
   }
   addEventListener('scroll', check, { passive: true });
   addEventListener('resize', check);
   triggers.forEach(function (t) { io.observe(t); });
-  (window.__motionQ || []).forEach(watch);
+  (window.__motionQ || []).forEach(function (q) { watch(q[0], q[1]); });
   // set last: if anything above threw, the gate's 3-second fallback takes .motion off
   window.__motion = { watch: watch };
 })();
