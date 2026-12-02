@@ -1,0 +1,122 @@
+---
+// Board workspace How it works: one graphic per tab, the same for Member and Liaison (only the
+// checklist changes). Decorative, hidden from screen readers. CSS: product.css (.hiw-g, .hg-*).
+// Motion: one small moment per tab, the first time the tab is shown (data-at="select": started by
+// HowItWorks.astro through motion.js). Each starts after the card's 150ms crossfade.
+//   Meetings     the second material changes from New to Reviewed
+//   Documents    "3 new" appears
+//   Messages     the private reply arrives
+//   Tasks        "Confirm attendance" ticks off
+//   Onboarding   the fourth step ticks, and "4 of 5" steps up from 3
+//   Board info   Elena's row highlights
+import Icon from '../Icon.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+const D = 300; // the moment's delay (ms), after the crossfade
+
+const materials = [['Agenda, June 18', 'Reviewed'], ['Staff report, rezoning', 'Reviewed'], ['Draft minutes, May 21', 'New']];
+const folders = [['Agendas and materials', '24 files', '3 new'], ['Minutes', '31 files'], ['Bylaws and rules', '4 files'], ['Reports', '12 files']];
+const tasks = [['Read the rezoning staff report', 'Jun 17', true], ['Review the May 21 minutes', 'Jun 18', false], ['Comments on the housing chapter', 'Jun 22', false]] as const;
+const steps = ['Welcome from the clerk', 'Open meetings law', "Your board's bylaws", "Robert's Rules: the basics"];
+---
+<div class="hiw-g" aria-hidden="true" data-at="select">
+  {id === 'meetings' && (
+    <div class="hg-card">
+      <div class="hg-meet">
+        <span class="hg-date"><span>JUN</span><b>18</b></span>
+        <div><div class="hg-t">Regular meeting</div><div class="hg-s">7:00 PM · City Hall, Room 300</div></div>
+      </div>
+      {materials.map(([t, tag], i) => (
+        <div class="hg-row">
+          <span class="hg-fi"><Icon name="fileCheck" /></span><span>{t}</span>
+          <span class="hg-end">
+            {i === 1
+              ? <span class="mk-swap"><span class="stag stag-review mk-was" data-a="was" data-d={D}>New</span><span class="stag stag-ok" data-a="pop" data-d={D}>Reviewed</span></span>
+              : <span class:list={['stag', tag === 'New' ? 'stag-review' : 'stag-ok']}>{tag}</span>}
+          </span>
+        </div>
+      ))}
+      <div class="hg-foot"><span class="hg-ok">Attending · confirmed</span><span class="hg-s">7 of 9 attending</span></div>
+    </div>
+  )}
+  {id === 'documents' && (
+    <div class="hg-card">
+      <div class="hg-h">Board documents</div>
+      {folders.map(([t, n, tag], i) => (
+        <div class:list={['hg-row', { 'hg-nb': i === 0 }]}>
+          <span class="hg-sq"><Icon name="folder" /></span>
+          <div><div class="hg-n">{t}</div><div class="hg-s">{n}</div></div>
+          {tag && <span class="hg-end"><span class="stag stag-review" data-a="pop" data-d={D}>{tag}</span></span>}
+        </div>
+      ))}
+    </div>
+  )}
+  {id === 'messages' && (
+    <>
+      <div class="hg-card">
+        <div class="hg-msg">
+          <span class="hg-av hg-av-navy">LA</span>
+          <div><div class="hg-t">Lorraine Abernathy <span class="stag stag-review">Board</span></div><div class="hg-body">The staff report on the rezoning request is posted.</div><div class="hg-s">Read by 8 of 9</div></div>
+        </div>
+      </div>
+      <div class="hg-reply" data-a="slide" data-d={D}>
+        <div class="hg-card"><div class="hg-priv"><Icon name="lock" />Private reply to Lorraine</div><div class="hg-body">Thanks, I'll read it before Thursday.</div></div>
+      </div>
+    </>
+  )}
+  {id === 'tasks' && (
+    <div class="hg-card">
+      <div class="hg-h">Current tasks</div>
+      <div class="hg-row hg-nb">
+        <span class="hg-ck"><i data-a="tick" data-d={D}><Icon name="check" /></i></span>
+        <div><span class="mk-swap hg-left"><span class="hg-n mk-was" data-a="was" data-d={D}>Confirm attendance</span><span class="hg-n hg-done" data-a="fade" data-d={D}>Confirm attendance</span></span><div class="hg-s">Assigned by Lorraine</div></div>
+        <span class="hg-end hg-due">Jun 12</span>
+      </div>
+      {tasks.map(([t, due, soon]) => (
+        <div class="hg-row">
+          <span class="hg-ck"></span>
+          <div><div class="hg-n">{t}</div><div class="hg-s">Assigned by Lorraine</div></div>
+          <span class:list={['hg-end', 'hg-due', { soon }]}>{due}</span>
+        </div>
+      ))}
+    </div>
+  )}
+  {id === 'onboarding' && (
+    <div class="hg-card">
+      <div class="hg-top"><span class="hg-h">Your onboarding</span><span class="hg-s"><span data-a="count" data-was="3" data-d={D + 150}>4</span> of 5</span></div>
+      {steps.map((t, i) => (
+        <div class:list={['hg-row', { 'hg-nb': i === 0 }]}>
+          <span class="hg-ck"><i data-a={i === 3 ? 'tick' : undefined} data-d={i === 3 ? D : undefined}><Icon name="check" /></i></span>
+          <span class="hg-muted">{t}</span>
+        </div>
+      ))}
+      <div class="hg-row">
+        <span class="hg-ck"></span><span class="hg-n">Quiz: running a meeting</span>
+        <span class="hg-end"><span class="stag stag-review">Next</span></span>
+      </div>
+    </div>
+  )}
+  {id === 'board-info' && (
+    <div class="hg-card">
+      <div class="hg-h hg-h0">Housing Commission</div>
+      <div class="hg-s hg-sched">Meets the third Thursday · 7:00 PM</div>
+      <div class="hg-row">
+        <span class="hg-av hg-av-green">RB</span>
+        <div><div class="hg-n">Ruth Bailey</div><div class="hg-s">Chair</div></div>
+        <span class="hg-end hg-s">to 2027</span>
+      </div>
+      <div class="hg-row hg-me">
+        <span class="hg-hl" data-a="fade" data-d={D}></span>
+        <span class="hg-av hg-av-teal">ET</span>
+        <div><div class="hg-n hg-b">Elena Torres <span class="stag hg-you">You</span></div><div class="hg-s">Member · 92% attendance</div></div>
+        <span class="hg-end hg-s">to 2029</span>
+      </div>
+      <div class="hg-row">
+        <span class="hg-av hg-av-teal">OH</span>
+        <div><div class="hg-n">Omar Haddad</div><div class="hg-s">Member</div></div>
+        <span class="hg-end hg-s">to 2028</span>
+      </div>
+      <div class="hg-link">Purpose and bylaws →</div>
+    </div>
+  )}
+</div>

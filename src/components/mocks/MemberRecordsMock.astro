@@ -1,0 +1,37 @@
+---
+// Administration, Records: one member's records for her seat, each document in a different state,
+// with the "Filed in Elena's records" and "Reminder sent" notes. (The homepage Records row keeps
+// the board-wide tracker: src/components/home/RecordsMock.astro.) CSS: mocks.css; the two notes
+// reuse .rec-note, .rec-filed and .rec-remind from marketing.css.
+// Motion: the signed appointment letter starts as "To review" and changes to "Accepted", its lock
+// appears, then the "Filed" note arrives, then the "Reminder sent" note.
+import Icon from '../Icon.astro';
+const docs = [
+  { t: 'Signed appointment letter', s: 'Returned 7/3/2026' },
+  { t: 'Conflict of interest disclosure', s: 'Returned 12/1/2026', tag: ['To review', 'stag-review'] },
+  { t: 'Ward 3 residency affirmation', s: 'Due 1/15/2027', tag: ['Waiting', 'stag-late'] },
+];
+---
+<div class="mk-card mk-member" data-at>
+  <div class="mr-who">
+    <span class="mr-av">ET</span>
+    <div><div class="mr-nm">Elena Torres</div><div class="mk-sub">Housing Commission · Ward 3 seat · Term to 6/30/2029</div></div>
+  </div>
+  <div class="mk-th mr-th">Records</div>
+  {docs.map((d, i) => (
+    <div class="mr-doc">
+      <span class="mr-ic"><Icon name="fileCheck" /></span>
+      <div class="mr-t"><div class="t">{d.t}</div><div class="s">{d.s}</div></div>
+      {i === 0 ? (
+        <>
+          <span class="mr-lock" data-a="pop" data-d="700"><Icon name="lock" /></span>
+          <span class="mk-swap"><span class="stag stag-review mk-was" data-a="was" data-d="400">To review</span><span class="stag stag-ok" data-a="pop" data-d="400">Accepted</span></span>
+        </>
+      ) : (
+        <span class:list={['stag', d.tag![1]]}>{d.tag![0]}</span>
+      )}
+    </div>
+  ))}
+  <div class="rec-note rec-filed" data-a="pop" data-d="1000"><span class="tk"><Icon name="check" /></span><div><div class="ft">Filed in Elena's records</div><div class="fs">Accepted copy, locked</div></div></div>
+  <div class="rec-note rec-remind" data-a="slide" data-d="1350"><Icon name="bell" />Reminder sent · 3 days before due</div>
+</div>

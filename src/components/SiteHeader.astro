@@ -74,7 +74,10 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       const open=btn.getAttribute('aria-expanded')!=='true';
       groupBtns.forEach((b)=>setGroup(b,b===btn&&open));
     }));
-    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobile));
+    // a link closes the menu at once (no collapse): the menu sits in the page flow, so while it
+    // collapsed the page moved up under the scroll to the link's section, which then overshot
+    const closeNow=()=>{ mobileMenu.classList.add('is-instant'); closeMobile(); void mobileMenu.offsetHeight; requestAnimationFrame(()=>mobileMenu.classList.remove('is-instant')); };
+    mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNow));
     document.addEventListener('keydown',(e)=>{
       if(e.key==='Escape'&&mobileMenu.classList.contains('open')){ closeMobile(); navToggle.focus(); }
     });

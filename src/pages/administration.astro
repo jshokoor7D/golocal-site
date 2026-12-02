@@ -11,8 +11,8 @@ import ProductFaq from '../components/product/ProductFaq.astro';
 import ClosingCta from '../components/product/ClosingCta.astro';
 import ClerkOverviewMock from '../components/mocks/ClerkOverviewMock.astro';
 import OversightMock from '../components/home/OversightMock.astro';
-import OpenSeatsTable from '../components/mocks/OpenSeatsTable.astro';
-import RecordsMock from '../components/home/RecordsMock.astro';
+import SeatTimelineMock from '../components/mocks/SeatTimelineMock.astro';
+import MemberRecordsMock from '../components/mocks/MemberRecordsMock.astro';
 import SentMailMock from '../components/mocks/SentMailMock.astro';
 import ContentLibraryMock from '../components/mocks/ContentLibraryMock.astro';
 import SurveyMock from '../components/mocks/SurveyMock.astro';
@@ -97,8 +97,9 @@ const faq = [
         'See vacancies and expired terms across every board',
         'Assign a liaison to each board',
       ]}
+      mock="wide"
     >
-      <OpenSeatsTable />
+      <SeatTimelineMock />
     </FeatureSection>
     <FeatureSection
       id="records"
@@ -113,7 +114,7 @@ const faq = [
       ]}
       mock="has-top-note has-bottom-note"
     >
-      <RecordsMock />
+      <MemberRecordsMock />
     </FeatureSection>
     <FeatureSection
       id="office-mail"

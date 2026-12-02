@@ -1,20 +1,26 @@
 ---
-// Administration, Office mail: the Sent list. CSS: mocks.css.
-// Motion: the newest letter slides in, then its "Filed in records" chip appears.
+// Administration, Office mail: the Sent tab, newest first. CSS: mocks.css.
+// Motion: the notice to all liaisons slides in at the top, then its "Read by" count steps from 14
+// to 19 with the fading navy highlight.
+const tabs = [['Sent', true], ['Drafts 2', false], ['Groups 6', false], ['Templates 12', false]] as const;
 const sent = [
-  { t: 'Conflict of interest disclosure, 2027', d: '12/15', to: 'To: Planning Commission (11)', tags: [['Delivered', 'stag-ok']], filed: true },
+  { t: 'New agenda posting deadline, effective January 1', d: '12/18', to: 'To: All liaisons (24)', tags: [['Delivered', 'stag-ok']], read: { n: '19', was: '14' } },
+  { t: 'Conflict of interest disclosure, 2027', d: '12/15', to: 'To: Planning Commission (11)', tags: [['Delivered', 'stag-ok'], ['Filed in records', 'stag-violet']] },
   { t: 'Your reappointment to the Housing Commission', d: '12/8', to: 'To: Ben Alvarez', tags: [['Delivered', 'stag-ok'], ['Replied', 'stag-review']] },
 ];
 ---
 <div class="mk-card mk-mail" data-at>
-  <div class="mk-head"><span class="mk-title">Sent</span><span class="mk-sub">Kept permanently</span></div>
+  <div class="mk-head">
+    <div class="mk-tabs">{tabs.map(([t, on]) => <span class:list={['mk-tab', { on }]}>{t}</span>)}</div>
+    <span class="mk-sub">Kept permanently</span>
+  </div>
   {sent.map((m, i) => (
     <div class="mk-msg" data-a={i === 0 ? 'slide' : undefined} data-d={i === 0 ? '200' : undefined}>
       <div class="top"><span class="t">{m.t}</span><span class="d">{m.d}</span></div>
       <div class="to">{m.to}</div>
       <div class="tags">
         {m.tags.map(([l, c]) => <span class:list={['stag', c]}>{l}</span>)}
-        {m.filed && <span class="stag stag-violet" data-a="pop" data-d="750">Filed in records</span>}
+        {m.read && <span class="stag stag-grey">Read by <span data-a="count" data-was={m.read.was} data-d="800">{m.read.n}</span></span>}
       </div>
     </div>
   ))}
