@@ -71,6 +71,9 @@
   .mobile-menu{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;background:rgba(255,255,255,.97);transition:grid-template-rows .22s ease-out,opacity .22s ease-out,visibility 0s linear .22s}
   .mobile-menu.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .22s ease-out,opacity .22s ease-out,visibility 0s}
 }
+/* a link tapped in the menu closes it at once, so the page is measured without it before the
+   browser scrolls to the link's section (SiteHeader.astro) */
+.mobile-menu.is-instant{transition:none !important}
 @media (prefers-reduced-motion: reduce){
   .mobile-menu,.mobile-menu.open{transition:none}
   .nav-link,.nav-chev,.mm-chev,.pm-kicker svg,.pm-item{transition:none}

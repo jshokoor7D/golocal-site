@@ -101,6 +101,8 @@ section{padding:92px 0}
 .inc-link:hover{text-decoration:underline;text-underline-offset:3px}
 /* faq */
 .faq{background:var(--tint-navy)}
+/* the menu's section links land with the eyebrow clear of the sticky header (73px on phones) */
+#who,#faq{scroll-margin-top:24px}
 .faq-list{max-width:780px;margin:0 auto}
 .faq details{background:var(--white);border:1px solid var(--line-tint);border-radius:var(--radius-sm);margin-bottom:14px;overflow:hidden}
 .faq summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:600;font-size:1.06rem;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:16px}
