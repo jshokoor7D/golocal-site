@@ -22,3 +22,25 @@ const { eyebrow, title, highlight, body, secondary } = Astro.props;
     <div class="hero-mock" aria-hidden="true"><slot /></div>
   </div>
 </header>
+<!-- Phones (699px and below): a scaled hero mock ([data-fit-w], its native width at that size) fills
+     the screen width with a 16px gutter. mocks.css sets the scale for common phone widths; this
+     measures it exactly, before first paint, and sets it as --s on the element. If the number is
+     not sane, the CSS scale stays. (It replaces a CSS tan(atan2()) scale, which an older iPhone
+     Safari drew at the wrong size.) -->
+<script is:inline>
+  (function(){
+    var els=[].slice.call(document.querySelectorAll('.hero-mock [data-fit-w]'));
+    if(!els.length||!window.matchMedia) return;
+    var phone=matchMedia('(max-width:699px)');
+    function fit(){
+      var vw=document.documentElement.clientWidth;
+      els.forEach(function(el){
+        var s=(vw-32)/(+el.getAttribute('data-fit-w'));
+        if(phone.matches&&s>0.3&&s<3) el.style.setProperty('--s',s.toFixed(4));
+        else { el.style.removeProperty('--s'); if(!el.getAttribute('style')) el.removeAttribute('style'); }
+      });
+    }
+    fit();
+    addEventListener('resize',fit);
+  })();
+</script>
