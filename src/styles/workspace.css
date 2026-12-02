@@ -2,7 +2,7 @@
    A fixed 960x680 composition (computer view + overlapping phone view + callout).
    >=1040px: full size. 700-1039px: the whole stage scales down. <700px: phone view only,
    with the callout as a line of text above it.
-   Amber: only the "New task" icon (.tone-amber) and the GoLocal logo image. */
+   Amber: only the "New task" icon (.tone-amber), Elena's onboarding ring (.ws-ring) and the GoLocal logo image. */
 .workspace{background:var(--white)}
 .workspace .sec-head{margin-bottom:0}
 .ws-callout-line{display:none}
@@ -62,7 +62,16 @@
 .ws-desktop{position:absolute;left:0;top:0;width:780px;height:620px;display:flex;overflow:hidden;background:var(--white);border:1px solid var(--line-tint);border-radius:var(--radius);box-shadow:var(--shadow-md)}
 .ws-side{width:180px;flex:none;background:var(--navy);padding:14px 10px;display:flex;flex-direction:column;gap:2px;color:#fff}
 .ws-logo{height:20px;width:auto;align-self:flex-start;margin:2px 4px 16px}
-.ws-me{display:flex;align-items:center;gap:8px;margin:0 4px 14px}
+.ws-me{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
+/* Elena's onboarding ring (WorkspaceDevices.astro): drawn outside the avatar without moving it.
+   Amber #FDA62B is an approved exception, like the "New task" icon. */
+.ws-ringed{position:relative;display:grid;flex:none}
+.ws-ring{position:absolute;overflow:visible;fill:none;pointer-events:none}
+.ws-ring .trk{stroke:rgba(255,255,255,.2)}
+.ws-ringed-phone .ws-ring .trk{stroke:rgba(255,255,255,.3)}
+.ws-ring .arc{stroke:#FDA62B;stroke-linecap:round}
+/* before it draws, no round-cap dot at 12 o'clock */
+.motion .ws-ring [data-a="draw"]:not(.in){visibility:hidden}
 .ws-me .nm{font-size:12px;font-weight:700;line-height:1.3}
 .ws-me .sb{font-size:10.5px;color:rgba(255,255,255,.75);line-height:1.35}
 .ws-navlabel{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.75);margin:0 6px 6px}

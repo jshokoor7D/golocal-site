@@ -2,13 +2,35 @@
 // The member portal shown two ways: the computer view and the phone view, built in HTML and
 // CSS. Used by the homepage WorkspaceSection (full size, with its callout) and the
 // /board-workspace hero (scaled). Must sit inside a .ws-stage. Styles: src/styles/workspace.css.
-// Amber appears here only on the "New task" icon (approved exception) and in the GoLocal logo.
+// Amber appears here only on the "New task" icon and Elena's onboarding ring (approved
+// exceptions) and in the GoLocal logo.
 //
 // brand: "golocal" (homepage: the GoLocal logo, which the callout points at) or "city" (the
 // /board-workspace hero: the "Your City" building icon and name, as in the clerk overview).
+// ringDraws: the onboarding rings fill from 0 to 4 of 6 when the section comes into view
+// (homepage); without it they are static (the /board-workspace hero).
 import Icon from "../Icon.astro";
-interface Props { brand?: "golocal" | "city" }
-const { brand = "golocal" } = Astro.props;
+interface Props { brand?: "golocal" | "city"; ringDraws?: boolean }
+const { brand = "golocal", ringDraws = false } = Astro.props;
+
+// Elena's onboarding ring, as the app draws it (components/ui/AvatarProgressRing.tsx): a muted
+// track and a brand-amber (#FDA62B) arc from 12 o'clock, clockwise, completed / total of the way
+// round, round caps. Amber here is an approved exception, like the "New task" icon. The app's
+// stroke and gap are scaled by the mock avatar's size over the app's: computer view 26px for the
+// sidebar's 32px (stroke 2.5, gap 1.5, track white 20%, nav/IdentityBlock.tsx); phone view 28px
+// for the top bar's 40px (stroke 2.5, gap 2, track white 30%, mobile/MobileTopBar.tsx). The ring
+// sits outside the avatar without moving it, as in the app. The arc is a path, so with no
+// motion (reduced motion, no JS, the hero) it shows 4 of 6, and the draw motion grows it from 0.
+const ONBOARDING = { completed: 4, total: 6 };
+function ring(size: number, appSize: number, appStroke: number, appGap: number) {
+  const k = size / appSize, stroke = +(appStroke * k).toFixed(2), gap = +(appGap * k).toFixed(2);
+  const box = size + 2 * (gap + stroke), c = box / 2, r = c - stroke / 2;
+  const a = (2 * Math.PI * ONBOARDING.completed) / ONBOARDING.total;
+  const f = (n: number) => +n.toFixed(3);
+  return { box: f(box), c: f(c), r: f(r), stroke, out: f(gap + stroke),
+    d: `M${f(c)} ${f(c - r)} A${f(r)} ${f(r)} 0 ${a > Math.PI ? 1 : 0} 1 ${f(c + r * Math.sin(a))} ${f(c - r * Math.cos(a))}` };
+}
+const rings = { desk: ring(26, 32, 2.5, 1.5), phone: ring(28, 40, 2.5, 2) };
 
 // Icon paths (24x24 stroke icons), copied from lucide-react 1.9.0, the version the
 // GoLocal app uses, so each mock icon matches the one the app shows for that item.
@@ -80,7 +102,7 @@ const tabs = nav.slice(0, 5);
           <div class="ws-side">
             {brand === "city" ? <div class="ws-city"><span><Icon name="cityHall" /></span>Your City</div> : <img class="ws-logo" src="/logo-light.png" alt="" />}
             <div class="ws-me">
-              <span class="ws-av av-coral">ET</span>
+              <span class="ws-ringed"><svg class="ws-ring" viewBox={`0 0 ${rings.desk.box} ${rings.desk.box}`} style={`inset:-${rings.desk.out}px`} aria-hidden="true"><circle class="trk" cx={rings.desk.c} cy={rings.desk.c} r={rings.desk.r} stroke-width={rings.desk.stroke} /><path class="arc" data-a={ringDraws ? 'draw' : undefined} pathLength="1" d={rings.desk.d} stroke-width={rings.desk.stroke} /></svg><span class="ws-av av-coral">ET</span></span>
               <div><div class="nm">Elena Torres</div><div class="sb">Member</div><div class="sb">Onboarding 4 of 6</div></div>
             </div>
             <div class="ws-navlabel">My portal</div>
@@ -148,7 +170,7 @@ const tabs = nav.slice(0, 5);
               <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.menu} /></span>
               {brand === "city" ? <span class="ws-plogo ws-city"><span><Icon name="cityHall" /></span>Your City</span> : <span class="ws-plogo"><img src="/logo-light.png" alt="" /></span>}
               <span class="ws-pbtn"><svg viewBox="0 0 24 24" set:html={icon.bell} /></span>
-              <span class="ws-av av-coral">ET</span>
+              <span class="ws-ringed ws-ringed-phone"><svg class="ws-ring" viewBox={`0 0 ${rings.phone.box} ${rings.phone.box}`} style={`inset:-${rings.phone.out}px`} aria-hidden="true"><circle class="trk" cx={rings.phone.c} cy={rings.phone.c} r={rings.phone.r} stroke-width={rings.phone.stroke} /><path class="arc" data-a={ringDraws ? 'draw' : undefined} pathLength="1" d={rings.phone.d} stroke-width={rings.phone.stroke} /></svg><span class="ws-av av-coral">ET</span></span>
             </div>
             <div class="ws-pbody">
               <div class="ws-pdate">Monday, June 15</div>

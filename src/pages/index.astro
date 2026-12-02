@@ -50,8 +50,8 @@ import workspaceCss from '../styles/workspace.css?raw';
   .meet .mt{font-size:.86rem;font-weight:600;color:var(--navy)}
   .meet .ms{font-size:.76rem;color:var(--muted)}
   .float-badge{position:absolute;bottom:-18px;left:-22px;background:#fff;border:1px solid var(--line-cool);border-radius:14px;box-shadow:var(--shadow-md);padding:12px 15px;display:flex;align-items:center;gap:10px;transform:none}
-  .float-badge .tick{width:30px;height:30px;border-radius:9px;background:var(--tint-mint);display:flex;align-items:center;justify-content:center}
-  .float-badge .tick svg{width:17px;height:17px;stroke:#1f9d6b}
+  .float-badge .fb-ic{width:30px;height:30px;border-radius:9px;background:var(--tint-navy-strong);display:flex;align-items:center;justify-content:center}
+  .float-badge .fb-ic svg{width:17px;height:17px;stroke:var(--navy)}
   .float-badge .ft{font-size:.78rem;font-weight:700;color:var(--navy)}
   .float-badge .fs{font-size:.7rem;color:var(--muted)}
   /* "The platform": white, right after the hero; cards build on .inc-* (marketing.css) */
@@ -62,6 +62,7 @@ import workspaceCss from '../styles/workspace.css?raw';
   .plat-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
   .plat-card .plat-ic{margin-bottom:0;flex:none;background:var(--tint-navy-strong)}
   .plat-coral .plat-ic{background:var(--tint-coral);color:var(--coral-deep)}
+  .plat-teal .plat-ic{background:var(--tint-teal);color:var(--teal)}
   .plat-lbl{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .plat-card h3{font-size:1.3rem;letter-spacing:-.015em}
   .plat-card p{font-size:.94rem;line-height:1.6;margin-bottom:18px}
@@ -133,7 +134,7 @@ import workspaceCss from '../styles/workspace.css?raw';
     .onb-quiz{position:absolute !important;z-index:6;top:auto !important;left:auto !important;right:4px !important;bottom:-72px !important;width:158px !important;transform:scale(.85) !important;transform-origin:bottom right !important;margin:0 !important}
     .onb-quiz .q-extra{display:none}
     .onb-quiz > div:nth-last-child(3){margin-bottom:0 !important}
-    /* keep the hero "8 of 9 opened" card inside the screen */
+    /* keep the hero "New member added" card inside the screen */
     .float-badge{left:12px}
   }
   /* Below 390px the Documents card's tab row (Meetings, Policies, Reports) was wider than the
@@ -158,7 +159,7 @@ import workspaceCss from '../styles/workspace.css?raw';
         <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="title">Housing Commission workspace</span></div>
         <div class="mock-body">
           <div class="mock-head"><span class="bname">Housing Commission</span><span class="seal">County</span></div>
-          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#b43f27">RB</span><span style="background:#FDA62B;color:var(--navy-deep)">JL</span><span style="background:#1f6b54">AO</span><span style="background:#6a5bb5">+3</span></div>
+          <div class="avatars"><span style="background:#034872">TM</span><span style="background:#b43f27">RB</span><span style="background:#FDA62B;color:var(--navy-deep)">JL</span><span style="background:#1f6b54">AO</span><span style="background:#1b6f7d">ET</span><span style="background:#6a5bb5">+3</span></div>
           <div class="card-mini"><div class="label">Onboarding</div><div class="progress-row"><span class="v">New member setup</span><span class="c">4 of 6</span></div><div class="bar"><i data-a="fill" data-d="400"></i></div></div>
           <div class="card-mini"><div class="label">Next meeting</div>
             <div class="meet"><div class="date"><div class="m">Jun</div><div class="day">18</div></div><div><div class="mt">Regular Session</div><div class="ms">2 documents attached</div></div></div>
@@ -167,7 +168,7 @@ import workspaceCss from '../styles/workspace.css?raw';
           </div>
         </div>
       </div>
-      <div class="float-badge" data-a="pop" data-d="300"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><div class="ft">8 of 9 opened</div><div class="fs">Announcement read</div></div></div>
+      <div class="float-badge" data-a="pop" data-d="300"><span class="fb-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><div class="ft">New member added</div><div class="fs">Elena Torres · Onboarding started</div></div></div>
     </div>
   </div>
 </header>
