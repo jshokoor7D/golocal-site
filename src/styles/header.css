@@ -71,6 +71,17 @@
   .mobile-menu{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;background:rgba(255,255,255,.97);transition:grid-template-rows .22s ease-out,opacity .22s ease-out,visibility 0s linear .22s}
   .mobile-menu.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .22s ease-out,opacity .22s ease-out,visibility 0s}
 }
+/* small phones: "Get in touch" stays on one line, clear of the logo and the menu button */
+@media (max-width:379.98px){
+  .nav-right{gap:10px}
+  .nav-cta{padding:9px 13px;font-size:.88rem;white-space:nowrap}
+  .brand-logo{height:22px}
+}
+@media (max-width:339.98px){
+  .nav-right{gap:8px}
+  .nav-cta{padding:9px 11px}
+  .brand-logo{height:18px}
+}
 /* a link tapped in the menu closes it at once, so the page is measured without it before the
    browser scrolls to the link's section (SiteHeader.astro) */
 .mobile-menu.is-instant{transition:none !important}
