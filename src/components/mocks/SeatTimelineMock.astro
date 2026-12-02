@@ -9,12 +9,12 @@ import Icon from '../Icon.astro';
 
 type Bar = { kind: 'cur' | 'exp' | 'old' | 'vac'; left: number; width: number; label?: string };
 const seats: { seat: string; who: string; late?: boolean; bars: Bar[] }[] = [
-  { seat: 'Citizen member, seat 1', who: 'Maria Delgado · Chair', bars: [{ kind: 'old', left: -25, width: 30 }, { kind: 'cur', left: 5, width: 50, label: 'Maria Delgado' }] },
-  { seat: 'Citizen member, seat 2', who: 'Priya Raman · Vice Chair', bars: [{ kind: 'cur', left: 18.75, width: 50, label: 'Priya Raman' }] },
+  { seat: 'Citizen member, seat 1', who: 'Grace Lin · Chair', bars: [{ kind: 'old', left: -25, width: 30 }, { kind: 'cur', left: 5, width: 50, label: 'Grace Lin' }] },
+  { seat: 'Citizen member, seat 2', who: 'Daniel Ortiz · Vice Chair', bars: [{ kind: 'cur', left: 18.75, width: 50, label: 'Daniel Ortiz' }] },
   { seat: 'Citizen member, seat 3', who: 'Nadia Hassan · ends in 60 days', late: true, bars: [{ kind: 'old', left: -50, width: 51 }, { kind: 'cur', left: 1, width: 50, label: 'Nadia Hassan' }] },
   { seat: 'Citizen member, seat 4', who: 'Vacant · 2 applicants', late: true, bars: [{ kind: 'old', left: -12.5, width: 57.5 }, { kind: 'vac', left: 45, width: 55 }] },
   { seat: 'Member from the field of public health', who: 'Owen Price · expired, serving', late: true, bars: [{ kind: 'exp', left: 0.62, width: 46.25, label: 'Owen Price' }] },
-  { seat: 'City Council designee', who: 'Rita Brooks · Member', bars: [{ kind: 'old', left: -18.75, width: 50 }, { kind: 'cur', left: 31.25, width: 50, label: 'Rita Brooks' }] },
+  { seat: 'City Council designee', who: 'Hannah Cole · Member', bars: [{ kind: 'old', left: -18.75, width: 50 }, { kind: 'cur', left: 31.25, width: 50, label: 'Hannah Cole' }] },
 ];
 const years = [2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
 const tabs = [['Members 13', false], ['Seats 15', true], ['Meetings', false], ['Documents', false], ['Board info', false]] as const;
