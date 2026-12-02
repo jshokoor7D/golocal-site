@@ -8,8 +8,8 @@ export interface Product {
   name: string;
   href: string;
   tagline: string;
-  /** Icon squares: navy tint with navy icons, or coral tint with --coral-deep icons. */
-  tone: 'navy' | 'coral';
+  /** Icon squares: navy tint with navy icons, coral tint with --coral-deep icons, or teal tint with --teal icons. */
+  tone: 'navy' | 'coral' | 'teal';
   /** The page's own icon (homepage platform cards; the menu uses only the item icons). */
   icon: IconName;
   items: NavItem[];
@@ -20,7 +20,7 @@ export const products: Product[] = [
     name: 'Board workspace',
     href: '/board-workspace',
     tagline: 'Where boards do their work',
-    tone: 'navy',
+    tone: 'teal',
     icon: 'layout',
     items: [
       { label: 'Meetings', id: 'meetings', icon: 'calendar' },
