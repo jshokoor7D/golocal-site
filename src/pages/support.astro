@@ -11,10 +11,12 @@ import { faqGroup, faqHref } from '../data/faq';
 import type { IconName } from '../data/icons';
 
 const SUPPORT_EMAIL = 'support@golocal.org';
-const roles: { icon: IconName; name: string; text: string }[] = [
-  { icon: 'building', name: 'Clerks and administrators', text: 'Boards, members, records, office mail and settings' },
-  { icon: 'users', name: 'Staff liaisons', text: 'Meetings, documents, announcements and tasks' },
-  { icon: 'layout', name: 'Board members', text: 'Signing in, meeting materials, messages and onboarding' },
+// Icons and colors follow the About page's Who it serves card: clerks navy with the clipboard,
+// board members teal with the person (as Commissioners); staff liaisons are teal too.
+const roles: { icon: IconName; tone: 'navy' | 'teal'; name: string; text: string }[] = [
+  { icon: 'clipboard', tone: 'navy', name: 'Clerks and administrators', text: 'Boards, members, records, office mail and settings' },
+  { icon: 'users', tone: 'teal', name: 'Staff liaisons', text: 'Meetings, documents, announcements and tasks' },
+  { icon: 'person', tone: 'teal', name: 'Board members', text: 'Signing in, meeting materials, messages and onboarding' },
 ];
 ---
 <PageLayout
@@ -54,7 +56,7 @@ const roles: { icon: IconName; name: string; text: string }[] = [
       </div>
       <ul class="role-list">
         {roles.map((r) => (
-          <li><span class="role-ic"><Icon name={r.icon} /></span><div><div class="role-n">{r.name}</div><div class="role-d">{r.text}</div></div></li>
+          <li class={`role-${r.tone}`}><span class="role-ic"><Icon name={r.icon} /></span><div><div class="role-n">{r.name}</div><div class="role-d">{r.text}</div></div></li>
         ))}
       </ul>
     </div>

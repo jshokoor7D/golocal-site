@@ -61,6 +61,7 @@
 .role-list li{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line-tint);border-radius:16px;box-shadow:var(--shadow-md);padding:16px 20px}
 .role-ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--tint-navy-strong);color:var(--navy);display:grid;place-items:center}
 .role-ic svg{width:18px;height:18px}
+.role-teal .role-ic{background:var(--tint-teal);color:var(--teal)}
 .role-n{font-weight:700;color:var(--navy);line-height:1.4}
 .role-d{font-size:.84rem;color:var(--muted);line-height:1.5}
 
