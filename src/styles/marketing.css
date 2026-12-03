@@ -113,10 +113,22 @@ section{padding:92px 0}
 .faq summary .pm::after{top:3px;left:10px;width:2px;height:16px;transition:transform .2s}
 .faq details[open] summary .pm::after{transform:rotate(90deg)}
 .faq .ans{padding:0 24px 22px;color:var(--muted);font-size:1rem}
+/* on white (Support, /faq) */
+.faq.on-white{background:var(--white)}
+/* "See all questions →" under a page's FAQ, to its tab on /faq */
+.faq-more{max-width:780px;margin:22px auto 0;text-align:center;font-size:.94rem}
+.faq-more a{font-weight:700;color:var(--coral-deep)}
+.faq-more a:hover{text-decoration:underline;text-underline-offset:3px}
+.faq-more a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
 /* final */
 .final{background:var(--white);text-align:center}
 .final h2{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:16px}
 .final p{font-size:1.15rem;color:var(--muted);max-width:540px;margin:0 auto 32px}
+/* About, Support, /faq: light blue background, an eyebrow, two buttons */
+.final.tinted{background:var(--tint-navy)}
+.final .eyebrow{display:block;color:var(--coral-deep);margin-bottom:14px}
+.final .eyebrow ~ p{max-width:620px}
+.final-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 /* brand: two-tone headline highlight */
 .hl-coral{color:var(--coral-heading)}
 @media (max-width:940px){

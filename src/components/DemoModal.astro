@@ -1,5 +1,7 @@
 ---
 // Demo request modal. Opens from any [data-demo] element or the #demo hash; posts to /api/contact.
+// The opener's data-demo is the modal's title; its data-demo-sub, if any, replaces the line under
+// the title for that opening (otherwise the line is the one written here).
 // CSS: src/styles/demo-modal.css (emitted by BaseLayout when demoModal is set).
 ---
 <div class="modal-overlay" id="demoModal" hidden>
@@ -37,10 +39,12 @@
     const submitBtn=document.getElementById('demoSubmit');
     const successEl=document.getElementById('demoSuccess');
     const titleEl=document.getElementById('demoTitle');
+    const subEl=modal.querySelector('.modal-sub');
+    const subDefault=subEl?subEl.textContent:'';
     let lastFocus=null;
-    function openModal(e,label){ if(e) e.preventDefault(); lastFocus=document.activeElement; modal.hidden=false; document.body.classList.add('modal-open'); wrap.hidden=false; successEl.hidden=true; statusEl.textContent=''; if(label) titleEl.textContent=label; const f=form.querySelector('input[name=name]'); if(f) f.focus(); }
+    function openModal(e,label,sub){ if(e) e.preventDefault(); if(subEl) subEl.textContent=sub||subDefault; lastFocus=document.activeElement; modal.hidden=false; document.body.classList.add('modal-open'); wrap.hidden=false; successEl.hidden=true; statusEl.textContent=''; if(label) titleEl.textContent=label; const f=form.querySelector('input[name=name]'); if(f) f.focus(); }
     function closeModal(){ modal.hidden=true; document.body.classList.remove('modal-open'); form.reset(); if(lastFocus&&lastFocus.focus) lastFocus.focus(); if(location.hash==='#demo') history.replaceState(null,'',location.pathname+location.search); }
-    document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('click',(e)=>openModal(e, el.getAttribute('data-demo')||'')));
+    document.querySelectorAll('[data-demo]').forEach(el=>el.addEventListener('click',(e)=>openModal(e, el.getAttribute('data-demo')||'', el.getAttribute('data-demo-sub'))));
     document.getElementById('demoClose').addEventListener('click',closeModal);
     document.getElementById('demoDone').addEventListener('click',closeModal);
     modal.addEventListener('click',(e)=>{ if(e.target===modal) closeModal(); });

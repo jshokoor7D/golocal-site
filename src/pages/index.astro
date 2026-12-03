@@ -6,7 +6,7 @@ import OversightMock from '../components/home/OversightMock.astro';
 import RecordsMock from '../components/home/RecordsMock.astro';
 import ApplicantColumnsMock from '../components/home/ApplicantColumnsMock.astro';
 import Faq from '../components/Faq.astro';
-import { homeFaq } from '../data/home-faq';
+import { faqGroup, faqHref } from '../data/faq';
 import marketingCss from '../styles/marketing.css?raw';
 import workspaceCss from '../styles/workspace.css?raw';
 ---
@@ -125,6 +125,10 @@ import workspaceCss from '../styles/workspace.css?raw';
   .founder-card h2 .hl{color:var(--coral-heading)}
   .founder-card p.lead{font-size:clamp(1.15rem,1.8vw,1.35rem);font-weight:600;color:var(--navy);margin-bottom:20px;position:relative}
   .founder-card p{font-size:1.08rem;color:var(--muted);margin-bottom:15px;position:relative}
+  .founder-card p.founder-more{margin:22px 0 0;font-size:1rem}
+  .founder-more a{font-weight:700;color:var(--coral-text)}
+  .founder-more a:hover{text-decoration:underline;text-underline-offset:3px}
+  .founder-more a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:4px}
   /* founder corner accent (CIVIC-guide tab motif) */
   .founder-card .corner{position:absolute;top:0;left:54px;width:62px;height:6px;background:var(--coral);border-radius:0 0 7px 7px;z-index:1}
   @media (max-width:940px){
@@ -226,7 +230,7 @@ import workspaceCss from '../styles/workspace.css?raw';
           <span style="background:var(--tint-navy);color:var(--navy);font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:9px">Reports</span>
         </div>
         <div style="background:#fff;border:1px solid var(--line-cool);border-radius:12px;padding:6px 14px;margin-bottom:16px">
-          <div data-a="slide" data-d="200" style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-cool)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="flex:1;min-width:0;font-size:.86rem;color:var(--ink)">Agenda - June 18<span class="stag stag-late" style="margin-left:7px;vertical-align:1px">New</span><span data-a="fade" data-d="800" style="display:block;font-size:.72rem;color:var(--muted);margin-top:1px">8 of 9 haven't opened it</span></span><span style="font-size:.72rem;font-weight:700;color:var(--muted)">PDF</span></div>
+          <div data-a="slide" data-d="200" style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-cool)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="flex:1;min-width:0;font-size:.86rem;color:var(--ink)">Agenda - June 18<span class="stag stag-late" style="margin-left:7px;vertical-align:1px">New</span></span><span style="font-size:.72rem;font-weight:700;color:var(--muted)">PDF</span></div>
           <div style="display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line-cool)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="flex:1;font-size:.86rem;color:var(--ink)">Staff memo - rezoning</span><span style="font-size:.72rem;font-weight:700;color:var(--muted)">PDF</span></div>
           <div style="display:flex;align-items:center;gap:11px;padding:9px 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#034872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="flex:1;font-size:.86rem;color:var(--ink)">May 21 minutes</span><span style="font-size:.72rem;font-weight:700;color:var(--muted)">PDF</span></div>
         </div>
@@ -299,14 +303,15 @@ import workspaceCss from '../styles/workspace.css?raw';
       <h2>All your boards in <span class="hl">one workspace.</span></h2>
       <p class="lead">Designed for governments to get more from their boards, and for the people who serve to get more from their time.</p>
       <p>GoLocal comes out of direct experience with local boards and close work with the clerks, commissioners, and city staff who run them. It brings onboarding, board materials, and communication into one place.</p>
-      <p>Boards and commissions do real work for their communities, on housing, planning, the environment, and more, yet they have always run on tools made for something else. GoLocal is made for them, so a new appointee can find their footing quickly, a liaison can run a meeting without chasing documents, and the knowledge a board builds stays with the board.</p>
+      <p class="founder-more"><a href="/about">More about GoLocal <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </div>
 </section>
 <section class="faq" id="faq">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Common questions</span><h2>What <span class="hl-coral">governments</span> ask first.</h2></div>
-    <Faq items={homeFaq} />
+    <Faq items={faqGroup('general').items} />
+    <p class="faq-more"><a href={faqHref('general')}>See all questions <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
 <section class="final" id="contact">

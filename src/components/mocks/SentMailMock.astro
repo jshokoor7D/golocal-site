@@ -1,12 +1,11 @@
 ---
 // Administration, Office mail: the Sent tab, newest first. CSS: mocks.css.
-// Motion: the notice to all liaisons slides in at the top, then its "Read by" count steps from 14
-// to 19 with the fading navy highlight.
+// Motion: the notice to all liaisons slides in at the top, then its "Delivered" tag pops.
 const tabs = [['Sent', true], ['Drafts 2', false], ['Groups 6', false], ['Templates 12', false]] as const;
 const sent = [
-  { t: 'New agenda posting deadline, effective January 1', d: '12/18', to: 'To: All liaisons (24)', tags: [['Delivered', 'stag-ok']], read: { n: '19', was: '14' } },
+  { t: 'New agenda posting deadline, effective January 1', d: '12/18', to: 'To: All liaisons (24)', tags: [['Delivered', 'stag-ok']] },
   { t: 'Conflict of interest disclosure, 2027', d: '12/15', to: 'To: Planning Commission (11)', tags: [['Delivered', 'stag-ok'], ['Filed in records', 'stag-violet']] },
-  { t: 'Your reappointment to the Housing Commission', d: '12/8', to: 'To: Ben Alvarez', tags: [['Delivered', 'stag-ok'], ['Replied', 'stag-review']] },
+  { t: 'Your reappointment to the Housing Commission', d: '12/8', to: 'To: Ben Alvarez', tags: [['Delivered', 'stag-ok']] },
 ];
 ---
 <div class="mk-card mk-mail" data-at>
@@ -19,8 +18,7 @@ const sent = [
       <div class="top"><span class="t">{m.t}</span><span class="d">{m.d}</span></div>
       <div class="to">{m.to}</div>
       <div class="tags">
-        {m.tags.map(([l, c]) => <span class:list={['stag', c]}>{l}</span>)}
-        {m.read && <span class="stag stag-grey">Read by <span data-a="count" data-was={m.read.was} data-d="800">{m.read.n}</span></span>}
+        {m.tags.map(([l, c]) => <span class:list={['stag', c]} data-a={i === 0 ? 'pop' : undefined} data-d={i === 0 ? '700' : undefined}>{l}</span>)}
       </div>
     </div>
   ))}

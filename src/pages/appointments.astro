@@ -14,6 +14,7 @@ import OpenSeatsTable from '../components/mocks/OpenSeatsTable.astro';
 import ApplicationFormMock from '../components/mocks/ApplicationFormMock.astro';
 import ApplicantColumnsMock from '../components/home/ApplicantColumnsMock.astro';
 import AppointedListMock from '../components/mocks/AppointedListMock.astro';
+import { faqGroup, faqHref } from '../data/faq';
 import type { IconName } from '../data/icons';
 
 const sections: { id: string; icon: IconName; name: string; card: string; rail: string }[] = [
@@ -23,12 +24,8 @@ const sections: { id: string; icon: IconName; name: string; card: string; rail: 
   { id: 'appointment-and-onboarding', icon: 'userCheck', name: 'Appointment and onboarding', card: 'Seat, term and onboarding set as soon as the decision is recorded.', rail: 'Seated and ready to serve' },
 ];
 
-const faq = [
-  { q: 'Can we use our own application questions?', a: 'Yes. You build the form for your jurisdiction, with your own questions and the requirements each seat calls for, such as residency or district.' },
-  { q: 'Can residents still apply on paper?', a: 'Yes. You can share the form as a PDF, upload a completed application, or enter one by hand, and it joins the same list as online applications.' },
-  { q: 'Does this replace our current boards page?', a: "It can. Public board pages can replace your current listing, or sit alongside it with a link from your city's website." },
-  { q: 'How is the appointment decision recorded?', a: 'Your council or appointing authority votes as it always does. Once the decision is made, you record it in GoLocal, and the new member is assigned to the seat with their term dates.' },
-];
+// The questions live in src/data/faq.ts, shared with /faq.
+const faq = faqGroup('appointments').items;
 ---
 <ProductLayout
   title="GoLocal | Appointments for boards and commissions"
@@ -86,7 +83,7 @@ const faq = [
       id="applicant-tracking"
       label="Applicant tracking"
       title="Every Applicant in One List"
-      body="See applications across the city, by board or by seat, and move each one through review, interviews and the waitlist. Answers, files and history stay with the applicant, liaisons can weigh in by email, and applicants hear from your city at each key step."
+      body="See applications across the city, by board or by seat, and move each one through review, interviews and the waitlist. Answers, files and history stay with the applicant, and applicants hear from your city at each key step."
       mock="wide"
     >
       <ApplicantColumnsMock />
@@ -101,7 +98,7 @@ const faq = [
     </FeatureSection>
   </FeatureRail>
 
-  <ProductFaq eyebrow="Appointments questions" title="What clerks" highlight="ask first." items={faq} />
+  <ProductFaq eyebrow="Appointments questions" title="What clerks" highlight="ask first." items={faq} allHref={faqHref('appointments')} />
 
   <ClosingCta title="See appointments work" highlight="for your city." body="A short walkthrough from open seat to first meeting, set up around your boards." />
 </ProductLayout>

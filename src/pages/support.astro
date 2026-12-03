@@ -1,0 +1,99 @@
+---
+// /support: how customers get help. Copy is approved; change it only with sign-off. The
+// questions live in src/data/faq.ts ("Using GoLocal"), shared with /faq.
+// "Copy address" needs JavaScript, so it is written hidden and the script below shows it; the
+// address is always on the page as text.
+import PageLayout from '../components/page/PageLayout.astro';
+import ProductFaq from '../components/product/ProductFaq.astro';
+import ClosingCta from '../components/product/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+import { faqGroup, faqHref } from '../data/faq';
+import type { IconName } from '../data/icons';
+
+const SUPPORT_EMAIL = 'support@golocal.org';
+const roles: { icon: IconName; name: string; text: string }[] = [
+  { icon: 'building', name: 'Clerks and administrators', text: 'Boards, members, records, office mail and settings' },
+  { icon: 'users', name: 'Staff liaisons', text: 'Meetings, documents, announcements and tasks' },
+  { icon: 'layout', name: 'Board members', text: 'Signing in, meeting materials, messages and onboarding' },
+];
+---
+<PageLayout
+  title="GoLocal | Support"
+  description="Email support@golocal.org for a reply within one business day, Monday to Friday. Training for clerks, staff liaisons and board members."
+>
+  <header class="hero product-hero info-hero sup-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Support</span>
+        <h1>We're here when <span class="hl-coral">your boards need help.</span></h1>
+        <p class="sub">Email us and a person who knows GoLocal will reply within one business day. Members can also ask their staff liaison about anything to do with their board.</p>
+      </div>
+      <div class="hero-side">
+        <div class="side-card sup-card">
+          <span class="sup-ic"><Icon name="mail" /></span>
+          <h2 class="sc-k">Email support</h2>
+          <p class="sup-addr">{SUPPORT_EMAIL}</p>
+          <ul class="sup-facts">
+            <li><Icon name="clock" />A reply within one business day</li>
+            <li><Icon name="calendar" />Monday to Friday, Eastern Time</li>
+          </ul>
+          <p class="sup-tip">Tell us your city or county, your board, and what you were trying to do. A screenshot helps.</p>
+          <div class="sup-actions"><a class="btn-primary" href={`mailto:${SUPPORT_EMAIL}`}>Email support</a><button class="btn-ghost" type="button" data-copy={SUPPORT_EMAIL} hidden>Copy address</button></div>
+          <span class="sr-only" role="status" id="copyStatus"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="training" aria-labelledby="training-h">
+    <div class="wrap split">
+      <div class="split-head">
+        <span class="eyebrow">Training</span>
+        <h2 id="training-h">Training for your staff <span class="hl-coral">and your members.</span></h2>
+        <p>When your city starts with GoLocal, we train your clerks and liaisons first, then your members. We run refresher sessions whenever new staff join or a new group of members is appointed.</p>
+      </div>
+      <ul class="role-list">
+        {roles.map((r) => (
+          <li><span class="role-ic"><Icon name={r.icon} /></span><div><div class="role-n">{r.name}</div><div class="role-d">{r.text}</div></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ProductFaq eyebrow="Common questions" title="Quick answers" highlight="to common questions." items={faqGroup('using-golocal').items} allHref={faqHref('using-golocal')} onWhite />
+
+  <ClosingCta tinted title="Not using GoLocal" highlight="yet?" body="See how it would work for your boards." />
+<script is:inline>
+  // "Copy address": copies the address and says "Copied" for 2 seconds.
+  (function(){
+    var btn=document.querySelector('[data-copy]');
+    if(!btn) return;
+    var label=btn.textContent, status=document.getElementById('copyStatus'), timer=0;
+    btn.hidden=false;
+    function copied(ok){
+      if(!ok) return;
+      // keep the button's width while it says "Copied"
+      if(btn.textContent===label) btn.style.minWidth=btn.getBoundingClientRect().width+'px';
+      btn.textContent='Copied';
+      if(status) status.textContent='Address copied';
+      clearTimeout(timer);
+      timer=setTimeout(function(){ btn.textContent=label; if(status) status.textContent=''; },2000);
+    }
+    // for browsers (or pages not served over https) without the clipboard API
+    function fallback(text){
+      var ta=document.createElement('textarea'), ok=false;
+      ta.value=text; ta.setAttribute('readonly',''); ta.setAttribute('aria-hidden','true');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try{ ok=document.execCommand('copy'); }catch(e){}
+      ta.remove(); btn.focus();
+      return ok;
+    }
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy');
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ copied(true); },function(){ copied(fallback(text)); });
+      else copied(fallback(text));
+    });
+  })();
+</script>
+</PageLayout>

@@ -10,12 +10,10 @@ import ProductFaq from '../components/product/ProductFaq.astro';
 import ClosingCta from '../components/product/ClosingCta.astro';
 import WorkspaceDevices from '../components/home/WorkspaceDevices.astro';
 import workspaceCss from '../styles/workspace.css?raw';
+import { faqGroup, faqHref } from '../data/faq';
 
-const faq = [
-  { q: 'Does it work on phones?', a: 'Yes. Members can do everything from a phone: open materials, confirm attendance, reply to messages and work through onboarding.' },
-  { q: 'Can members message each other?', a: 'Yes, one to one. There are no group conversations, so a quorum cannot deliberate in a single thread, and announcements from the liaison reach everyone while replies stay private.' },
-  { q: 'How much training do members need?', a: 'Very little. Each member gets a short tour on first sign-in, and their onboarding path walks them through the rest.' },
-];
+// The questions live in src/data/faq.ts, shared with /faq.
+const faq = faqGroup('board-workspace').items;
 ---
 <ProductLayout
   title="GoLocal | Board workspace for members and staff liaisons"
@@ -45,7 +43,7 @@ const faq = [
     ]}
   />
 
-  <ProductFaq eyebrow="Workspace questions" title="What liaisons" highlight="ask first." items={faq} />
+  <ProductFaq eyebrow="Workspace questions" title="What liaisons" highlight="ask first." items={faq} allHref={faqHref('board-workspace')} />
 
   <ClosingCta title="See the workspace" highlight="for your city." body="A short walkthrough from both sides, set up around your boards." />
 </ProductLayout>
