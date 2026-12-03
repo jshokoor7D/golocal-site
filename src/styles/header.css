@@ -68,7 +68,6 @@
 .mm-see{display:inline-block;margin-top:10px;padding:4px 2px;font-weight:700;font-size:.92rem;color:var(--coral-deep)}
 .mm-link{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid var(--line-cool)}
 .mm-link:last-of-type{border-bottom:none}
-.mm-link[aria-current="page"]{font-weight:700;padding-left:12px;box-shadow:inset 3px 0 0 var(--coral)}
 @media (max-width:940px){
   .nav-link,.nav-product{display:none}
   .nav-toggle{display:flex}
