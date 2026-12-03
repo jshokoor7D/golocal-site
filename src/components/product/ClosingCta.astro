@@ -1,8 +1,14 @@
 ---
-// Closing call to action before the footer. The button opens the demo modal.
-interface Props { title: string; highlight: string; body: string }
-const { title, highlight, body } = Astro.props;
+// Closing call to action before the footer. By default one "Request a demo" button, which opens
+// the demo modal. The About, Support and FAQ pages pass an eyebrow, a light blue background
+// (`tinted`) or their own buttons (`actions`): a button with `demo` opens the demo modal under
+// that title (and `demoSub`, its line under the title); one without is a plain link.
+interface Action { label: string; href?: string; demo?: string; demoSub?: string; ghost?: boolean }
+interface Props { title: string; highlight: string; body: string; eyebrow?: string; tinted?: boolean; actions?: Action[] }
+const { title, highlight, body, eyebrow, tinted = false, actions } = Astro.props;
 ---
-<section class="final">
-  <div class="wrap"><h2>{title} <span class="hl-coral">{highlight}</span></h2><p>{body}</p><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a></div>
+<section class:list={['final', { tinted }]}>
+  <div class="wrap">{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h2>{title} <span class="hl-coral">{highlight}</span></h2><p>{body}</p>{actions
+    ? <div class="final-actions">{actions.map((a) => <a class={a.ghost ? 'btn-ghost' : 'btn-primary'} href={a.href ?? '#demo'} data-demo={a.demo} data-demo-sub={a.demoSub}>{a.label}</a>)}</div>
+    : <a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a>}</div>
 </section>

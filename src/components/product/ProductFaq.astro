@@ -1,13 +1,15 @@
 ---
-// Product page FAQ: section head plus the shared FAQ accordion.
+// Page FAQ: section head plus the shared FAQ accordion. `allHref` adds "See all questions →" to
+// the page's tab on /faq; `onWhite` puts the section on white (the Support page).
 import Faq from '../Faq.astro';
 import SectionHead from './SectionHead.astro';
-interface Props { eyebrow: string; title: string; highlight: string; items: { q: string; a: string }[] }
-const { eyebrow, title, highlight, items } = Astro.props;
+interface Props { eyebrow: string; title: string; highlight: string; items: { q: string; a: string }[]; allHref?: string; onWhite?: boolean }
+const { eyebrow, title, highlight, items, allHref, onWhite = false } = Astro.props;
 ---
-<section class="faq" aria-labelledby="faq-h">
+<section class:list={['faq', { 'on-white': onWhite }]} aria-labelledby="faq-h">
   <div class="wrap">
     <SectionHead eyebrow={eyebrow} title={title} highlight={highlight} id="faq-h" />
     <Faq items={items} />
+    {allHref && <p class="faq-more"><a href={allHref}>See all questions <span aria-hidden="true">&rarr;</span></a></p>}
   </div>
 </section>

@@ -1,19 +1,22 @@
 ---
-// Site header, the same on every page: logo, the Product menu, section links, "Get in touch"
+// Site header, the same on every page: logo, the Product menu, About, Support, "Get in touch"
 // (opens the demo modal), and the mobile menu. CSS: src/styles/header.css (emitted by BaseLayout).
+// The link to the page being shown carries aria-current="page" (About or Support).
 //
-// On the homepage, section links are plain fragments (#who) so they scroll in place even
-// when the URL has a query string (e.g. ?utm_source=...). Everywhere else they are /#who.
+// On the homepage, "Get in touch" is a plain fragment (#contact) so it works in place even
+// when the URL has a query string (e.g. ?utm_source=...). Everywhere else it is /#contact.
 //
 // Product menu (above 940px): a button that opens a three-column panel of links, one column per
 // product page (src/data/product-nav.ts). Opens on click, or on hover after a short delay;
 // closes on Escape, a click outside, or focus leaving it. Below 940px the same links sit in the
-// mobile menu as three accordion groups, one open at a time, followed by the section links.
+// mobile menu as three accordion groups, one open at a time, followed by About and Support.
 import Icon from './Icon.astro';
 import { products } from '../data/product-nav';
-interface Props { isHome: boolean }
-const { isHome } = Astro.props;
+interface Props { isHome: boolean; path: string }
+const { isHome, path } = Astro.props;
 const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+const pages = [{ label: 'About', href: '/about' }, { label: 'Support', href: '/support' }];
+const current = (href: string) => (path === href ? 'page' : undefined);
 ---
 <nav class="site-nav">
   <div class="wrap nav-inner">
@@ -29,7 +32,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
           </ul>
         </div>
       ))}
-    </div></div><a class="nav-link" href={sec('who')}>Who it serves</a><a class="nav-link" href={sec('faq')}>FAQ</a><a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
+    </div></div>{pages.map((p) => <a class="nav-link" href={p.href} aria-current={current(p.href)}>{p.label}</a>)}<a class="nav-cta" href={sec('contact')} data-demo="Get in touch">Get in touch</a><button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-clip">
@@ -47,8 +50,7 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
             </div>
           </div>
         ))}
-        <a class="mm-link" href={sec('who')}>Who it serves</a>
-        <a class="mm-link" href={sec('faq')}>FAQ</a>
+        {pages.map((p) => <a class="mm-link" href={p.href} aria-current={current(p.href)}>{p.label}</a>)}
       </div>
     </div>
   </div>

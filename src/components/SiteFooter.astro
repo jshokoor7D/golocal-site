@@ -1,6 +1,7 @@
 ---
-// Site footer, the same on every page. Product links go to the three product pages.
-// "Get in touch" opens the demo modal (DemoModal is on every page).
+// Site footer, the same on every page: Product (the three product pages), Company (About, Who
+// it serves on the homepage, Common questions) and Contact. "Get in touch" opens the demo modal
+// (DemoModal is on every page).
 // CSS: src/styles/footer.css (emitted by BaseLayout).
 import { products } from '../data/product-nav';
 interface Props { isHome: boolean }
@@ -22,9 +23,18 @@ const sec = (id: string) => (isHome ? `#${id}` : `/#${id}`);
           </ul>
         </div>
         <div class="foot-col">
+          <p class="foot-head">Company</p>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href={sec('who')}>Who it serves</a></li>
+            <li><a href="/faq">Common questions</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
           <p class="foot-head">Contact</p>
           <ul>
             <li><a href={sec('contact')} data-demo="Get in touch">Get in touch</a></li>
+            <li><a href="/support">Support</a></li>
             <li><a href="mailto:info@golocal.org">info@golocal.org</a></li>
           </ul>
         </div>

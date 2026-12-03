@@ -1,6 +1,7 @@
 ---
 // /administration: the clerk's office, across every board. Copy is approved; change it only with
-// sign-off. The branding answer is the homepage's, word for word.
+// sign-off. The questions live in src/data/faq.ts, shared with /faq (the branding answer is the
+// homepage's, word for word).
 import ProductLayout from '../components/product/ProductLayout.astro';
 import ProductHero from '../components/product/ProductHero.astro';
 import IncludedCards from '../components/product/IncludedCards.astro';
@@ -16,7 +17,7 @@ import MemberRecordsMock from '../components/mocks/MemberRecordsMock.astro';
 import SentMailMock from '../components/mocks/SentMailMock.astro';
 import ContentLibraryMock from '../components/mocks/ContentLibraryMock.astro';
 import SurveyMock from '../components/mocks/SurveyMock.astro';
-import { brandingFaq } from '../data/home-faq';
+import { faqGroup, faqHref } from '../data/faq';
 import type { IconName } from '../data/icons';
 
 const sections: { id: string; icon: IconName; name: string; card: string; rail: string }[] = [
@@ -29,12 +30,7 @@ const sections: { id: string; icon: IconName; name: string; card: string; rail: 
 ];
 const card = (id: string) => sections.find((s) => s.id === id)!.card;
 
-const faq = [
-  brandingFaq,
-  { q: 'Can we set our own rules?', a: 'Yes. Attendance, quorum, remote participation and term rules are set for your jurisdiction, and each board follows them.' },
-  { q: 'Who can see what?', a: "Clerks see every board. Liaisons see their own board. Members see their board and their own records, and never other members' records." },
-  { q: 'How do we get our boards and members in?', a: 'We do it with you. Send us your current rosters, boards and reference documents, and we set them up before your staff and members sign in.' },
-];
+const faq = faqGroup('administration').items;
 ---
 <ProductLayout
   title="GoLocal | Administration for the clerk's office"
@@ -159,7 +155,7 @@ const faq = [
     </FeatureSection>
   </FeatureRail>
 
-  <ProductFaq eyebrow="Administration questions" title="What clerks" highlight="ask first." items={faq} />
+  <ProductFaq eyebrow="Administration questions" title="What clerks" highlight="ask first." items={faq} allHref={faqHref('administration')} />
 
   <ClosingCta title="See it with your boards" highlight="and your rules." body="A short walkthrough of the clerk's side, set up around your city." />
 </ProductLayout>

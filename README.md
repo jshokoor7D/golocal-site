@@ -24,7 +24,9 @@ npm run preview  # serve the built dist/ locally
 | Product pages and their sections (used by the Product menu, the footer, the homepage platform cards and the section anchors) | `src/data/product-nav.ts` |
 | Footer, the same on every page | `src/components/SiteFooter.astro` + `src/styles/footer.css` |
 | Demo request modal and its script (on every page, posts to `/api/contact`) | `src/components/DemoModal.astro` + `src/styles/demo-modal.css` |
-| Pages | `src/pages/index.astro`, `board-workspace.astro`, `administration.astro`, `appointments.astro`, `privacy.astro`, `terms.astro` |
+| Pages | `src/pages/index.astro`, `board-workspace.astro`, `administration.astro`, `appointments.astro`, `about.astro`, `support.astro`, `faq.astro`, `privacy.astro`, `terms.astro` |
+| Every FAQ on the site, written once (each page shows its group; `/faq` shows all of them as tabs) | `src/data/faq.ts` |
+| About, Support and FAQ page shell and CSS | `src/components/page/PageLayout.astro` + `src/styles/pages.css` |
 | Product page building blocks (hero, What's included, Why it matters, section rail, feature sections, How it works, FAQ, closing call to action) | `src/components/product/` + `src/styles/product.css` |
 | Product page mocks | `src/components/mocks/` + `src/styles/mocks.css`; homepage mocks reused on product pages are in `src/components/home/` |
 | Homepage "The platform" section (three cards linking to the product pages) | `src/components/home/PlatformSection.astro`; card base `.inc-*` in `src/styles/marketing.css`, `.plat-*` in `src/pages/index.astro` |

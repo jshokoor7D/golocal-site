@@ -1,0 +1,18 @@
+---
+// Shell for the About, Support and FAQ pages: BaseLayout plus the shared marketing and product
+// CSS (hero, section heads, cards, FAQ accordion, closing call to action) and pages.css, and a
+// <main class="product-page"> around the page sections.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import marketingCss from '../../styles/marketing.css?raw';
+import productCss from '../../styles/product.css?raw';
+import pagesCss from '../../styles/pages.css?raw';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const styles = [marketingCss, productCss, pagesCss];
+---
+<BaseLayout title={title} description={description}>
+  {styles.map((c) => <style is:inline slot="head" set:html={c}></style>)}
+  <main class="product-page">
+    <slot />
+  </main>
+</BaseLayout>

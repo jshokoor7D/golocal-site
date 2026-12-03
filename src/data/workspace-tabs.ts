@@ -42,7 +42,7 @@ export const workspaceTabs: WorkspaceTab[] = [
     ],
     liaison: [
       'Share documents with the whole board, organized by meeting or topic',
-      'See which new documents members have not opened yet',
+      'Keep the library current as members and staff change',
     ],
   },
   {
@@ -56,7 +56,7 @@ export const workspaceTabs: WorkspaceTab[] = [
       'Message another member or the liaison one to one',
     ],
     liaison: [
-      'Send announcements to the whole board and see who has read them',
+      'Send announcements to the whole board',
       'Message members directly',
     ],
   },

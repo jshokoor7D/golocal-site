@@ -7,6 +7,11 @@
 .nav-right{display:flex;align-items:center;gap:22px}
 .nav-link{font-weight:500;font-size:.96rem;color:var(--muted);transition:color .18s}
 .nav-link:hover{color:var(--navy)}
+/* the page being shown (About or Support) */
+.nav-link[aria-current="page"]{color:var(--navy);font-weight:700}
+.nav-link:focus-visible,.nav-cta:focus-visible,.brand:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
+.nav-cta:focus-visible{border-radius:999px}
+.nav-toggle:focus-visible{border-radius:12px}
 .nav-cta{background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-weight:600;font-size:.94rem;transition:background .2s,transform .2s,box-shadow .2s}
 .nav-cta:hover{background:var(--navy-deep);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;border:1px solid var(--line-cool);border-radius:12px;background:var(--white);cursor:pointer;padding:0}
@@ -46,7 +51,7 @@
    Open/close animates the row height (0fr -> 1fr) and opacity; .mobile-menu-clip
    clips the links while the row is collapsing. visibility keeps closed links out of
    the tab order and away from screen readers. Inside: the three product groups
-   (accordion, one open at a time), then the section links. */
+   (accordion, one open at a time), then About and Support. */
 .mobile-menu{display:none}
 .mobile-menu-clip{overflow:hidden;min-height:0}
 .mobile-menu-list{display:flex;flex-direction:column;padding:6px 28px 20px;border-top:1px solid var(--line-cool);max-height:calc(100vh - 73px);max-height:calc(100dvh - 73px);overflow-y:auto;overscroll-behavior:contain}
@@ -63,6 +68,7 @@
 .mm-see{display:inline-block;margin-top:10px;padding:4px 2px;font-weight:700;font-size:.92rem;color:var(--coral-deep)}
 .mm-link{padding:13px 2px;font-weight:600;font-size:1.02rem;color:var(--navy);border-bottom:1px solid var(--line-cool)}
 .mm-link:last-of-type{border-bottom:none}
+.mm-link[aria-current="page"]{font-weight:700;padding-left:12px;box-shadow:inset 3px 0 0 var(--coral)}
 @media (max-width:940px){
   .nav-link,.nav-product{display:none}
   .nav-toggle{display:flex}

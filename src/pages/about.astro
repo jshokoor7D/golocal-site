@@ -1,0 +1,88 @@
+---
+// /about: what GoLocal is, who it serves and why it exists. Copy is approved; change it only
+// with sign-off. The hero card lists the homepage's three audiences (Who it serves) with the
+// homepage's icons: Commissioners teal, Clerks and liaisons navy, Government leadership coral.
+import PageLayout from '../components/page/PageLayout.astro';
+import SectionHead from '../components/product/SectionHead.astro';
+import ClosingCta from '../components/product/ClosingCta.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../data/icons';
+
+const audiences: { name: string; text: string; icon: IconName; tone: 'teal' | 'navy' | 'coral' }[] = [
+  { name: 'Commissioners', text: 'A home for board materials, on any device', icon: 'person', tone: 'teal' },
+  { name: 'Clerks and liaisons', text: "Every board's health, without chasing anyone", icon: 'clipboard', tone: 'navy' },
+  { name: 'Government leadership', text: 'Consistent, accessible boards that keep their knowledge', icon: 'landmark', tone: 'coral' },
+];
+
+const commitments: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'users', title: 'Built with the people who use it', text: 'We design with clerks, staff liaisons and board members, and their feedback shapes what we build next.' },
+  { icon: 'lock', title: 'Your data stays yours', text: "Your jurisdiction owns its data. Clerks can export reports on boards, members, seats and meetings at any time, and we'll provide a full export whenever you ask." },
+  { icon: 'scale', title: 'Made for open government', text: 'Open meetings and public records rules shape how boards communicate in GoLocal.' },
+  { icon: 'wrench', title: 'We set it up with you', text: 'We bring in your boards and members and train your staff before anyone signs in.' },
+];
+---
+<PageLayout
+  title="GoLocal | About"
+  description="GoLocal is software for the people who keep local boards and commissions running: commissioners, clerks and liaisons, and government leadership."
+>
+  <header class="hero product-hero info-hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">About GoLocal</span>
+        <h1>Software for the people who keep <span class="hl-coral">local boards running.</span></h1>
+        <p class="sub">Boards and commissions shape housing, planning, transportation and parks in every community. GoLocal gives the clerks, staff and residents who run them one place to do that work.</p>
+        <div class="hero-actions"><a class="btn-primary" href="#demo" data-demo="Request a demo">Request a demo</a><a class="btn-ghost" href="#demo" data-demo="Get in touch">Get in touch</a></div>
+      </div>
+      <div class="hero-side">
+        <div class="side-card">
+          <p class="sc-k">Who it serves</p>
+          <h2 class="sc-t">Everyone who keeps a board running</h2>
+          <ul class="who-list">
+            {audiences.map((a) => (
+              <li class={`who-${a.tone}`}><span class="who-ic"><Icon name={a.icon} /></span><div><div class="who-n">{a.name}</div><div class="who-d">{a.text}</div></div></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="why-exist" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div class="split-head">
+        <span class="eyebrow">Why we exist</span>
+        <h2 id="why-h">One place for the people who serve on boards, <span class="hl-coral">and the staff who support them.</span></h2>
+      </div>
+      <div class="split-body">
+        <p>Today a clerk tracks terms and vacancies in a spreadsheet. Agendas and staff reports go out as email attachments. New members learn the job from a binder, if there is one. Applications for open seats arrive by email or on paper. When a liaison moves on, much of what the board knows goes with them.</p>
+        <p>GoLocal puts that work in one place. Members find their meetings, materials and onboarding in their own workspace. Liaisons run their board from it. The clerk's office sees every board, seat and term, and fills open seats from the same system. It's built from experience serving on local boards, with the clerks, liaisons and members who use it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="commit" aria-labelledby="commit-h">
+    <div class="wrap">
+      <SectionHead eyebrow="How we work" title="Four commitments" highlight="to every city." id="commit-h" />
+      <div class="commit-grid">
+        {commitments.map((c) => (
+          <div class="inc-card">
+            <span class="inc-ic"><Icon name={c.icon} /></span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta
+    eyebrow="Pilot partners"
+    title="Help shape"
+    highlight="what comes next."
+    body="We're welcoming a small group of cities and counties as pilot partners. Partners work with us directly, and their clerks, liaisons and members shape what we build. If your boards could use a better way to work, let's talk."
+    actions={[
+      { label: 'Talk about a pilot', demo: 'Talk about a pilot', demoSub: "Tell us about your boards and we'll set up a call." },
+      { label: 'Request a demo', demo: 'Request a demo', ghost: true },
+    ]}
+  />
+</PageLayout>

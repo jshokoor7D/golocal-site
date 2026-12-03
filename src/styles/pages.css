@@ -1,0 +1,96 @@
+/* About, Support and FAQ pages (/about, /support, /faq). Emitted after marketing.css and
+   product.css, whose hero, section heads, cards, FAQ accordion and closing call to action these
+   pages reuse (src/components/page/PageLayout.astro). */
+
+/* --- hero: text on the left, one card on the right --- */
+.info-hero .hero-grid{grid-template-columns:minmax(0,1fr) 400px;gap:56px}
+.info-hero.sup-hero .hero-grid{grid-template-columns:minmax(0,1fr) 420px}
+.info-hero .hero-side{position:relative}
+.side-card{background:var(--white);border:1px solid var(--line-tint);border-radius:var(--radius);box-shadow:var(--shadow-md);padding:26px 28px}
+.sc-k{font-size:.69rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sc-t{font-size:.94rem;line-height:1.4;letter-spacing:0;font-weight:700;color:var(--navy);margin-bottom:8px}
+
+/* About: who it serves. Icon squares: teal, navy, coral */
+.who-list{list-style:none}
+.who-list li{display:flex;gap:12px;align-items:flex-start;padding:11px 0}
+.who-list li + li{border-top:1px solid var(--line-cool)}
+.who-list li:last-child{padding-bottom:0}
+.who-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--tint-navy-strong);color:var(--navy)}
+.who-ic svg{width:17px;height:17px}
+.who-teal .who-ic{background:var(--tint-teal);color:var(--teal)}
+.who-coral .who-ic{background:var(--tint-coral);color:var(--coral-deep)}
+.who-n{font-weight:700;color:var(--navy);font-size:.97rem;line-height:1.4}
+.who-d{font-size:.84rem;color:var(--muted);line-height:1.5}
+
+/* Support: the email card */
+.sup-hero p.sub{margin-bottom:0}
+.side-card.sup-card{padding:28px 30px}
+.sup-ic{width:48px;height:48px;border-radius:13px;background:var(--tint-navy-strong);color:var(--navy);display:grid;place-items:center;margin-bottom:16px}
+.sup-ic svg{width:23px;height:23px}
+.sup-card .sc-k{margin-bottom:6px}
+.sup-addr{font-size:clamp(1.25rem,5.6vw,1.5rem);font-weight:700;color:var(--navy);line-height:1.25;letter-spacing:-.01em;margin-bottom:12px;overflow-wrap:anywhere}
+.sup-facts{list-style:none;margin-bottom:20px}
+.sup-facts li{display:flex;gap:10px;align-items:center;font-size:.906rem;color:var(--ink);line-height:1.45}
+.sup-facts li + li{margin-top:8px}
+.sup-facts svg{width:16px;height:16px;flex:none;color:var(--navy)}
+.sup-tip{font-size:.84rem;color:var(--muted);line-height:1.55;margin-bottom:16px}
+.sup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sup-actions .btn-primary{flex:1 1 auto;text-align:center;padding:13px 18px;box-shadow:none}
+.sup-actions .btn-primary:hover{box-shadow:var(--shadow-sm)}
+.sup-actions .btn-ghost{font-family:inherit;font-size:1rem;line-height:inherit;font-weight:700;cursor:pointer;padding:13px 18px;min-width:138px;text-align:center;flex:0 1 auto}
+@media (max-width:420px){.sup-actions .btn-ghost{flex:1 1 100%}}
+
+/* --- two columns: a heading on the left, text or cards on the right --- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.split-head .eyebrow{display:block;color:var(--coral-deep);margin-bottom:14px}
+.split-head h2{font-size:clamp(1.95rem,3.4vw,2.7rem);color:var(--navy)}
+.split-head h2 + p{margin-top:16px;font-size:1.06rem;color:var(--muted)}
+.split-body p{font-size:1.09rem;line-height:1.7;color:var(--ink)}
+.split-body p + p{margin-top:16px;color:var(--muted)}
+
+/* About: four commitments */
+.commit{background:var(--tint-navy)}
+.commit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.commit-grid .inc-ic{background:var(--tint-navy-strong)}
+.commit-grid .inc-card p{font-size:.94rem;line-height:1.6;margin-bottom:0}
+
+/* Support: training, with one card per role */
+.training{background:var(--tint-navy)}
+.training .split{grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:center}
+.role-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.role-list li{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line-tint);border-radius:16px;box-shadow:var(--shadow-md);padding:16px 20px}
+.role-ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--tint-navy-strong);color:var(--navy);display:grid;place-items:center}
+.role-ic svg{width:18px;height:18px}
+.role-n{font-weight:700;color:var(--navy);line-height:1.4}
+.role-d{font-size:.84rem;color:var(--muted);line-height:1.5}
+
+/* --- /faq: a centered hero, then the question groups.
+   Without JavaScript (no .js on .faq-all) the five groups show stacked, each under its heading.
+   With JavaScript the buttons become a tab list and one group shows at a time. --- */
+.faq-hero{padding-bottom:32px;text-align:center}
+.faq-hero::before{display:none}
+.faq-hero .wrap{position:relative;z-index:1;max-width:860px}
+.faq-hero p.sub{max-width:none;margin:0 auto}
+.product-page .faq-all{padding:24px 0 80px}
+.ft-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:780px;margin:0 auto 28px}
+.ft-tabs[hidden]{display:none}
+.ft-tab{font-family:inherit;font-size:.906rem;font-weight:700;line-height:1.4;padding:9px 18px;border-radius:999px;background:var(--white);border:1px solid var(--line-tint);color:var(--navy);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.ft-tab:hover{border-color:var(--navy)}
+.ft-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ft-h{max-width:780px;margin:0 auto 16px;font-size:1.4rem;line-height:1.2;color:var(--navy)}
+.ft-panel + .ft-panel{margin-top:44px}
+.ft-panel[hidden]{display:none}
+.faq-all.js .ft-h{display:none}
+.faq-all.js .ft-panel + .ft-panel{margin-top:0}
+.faq-all summary:focus-visible{outline:2px solid var(--navy);outline-offset:-2px;border-radius:var(--radius-sm)}
+
+@media (max-width:940px){
+  .info-hero .hero-grid,.info-hero.sup-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .split,.training .split{grid-template-columns:minmax(0,1fr);gap:28px}
+  .product-page .faq-all{padding:16px 0 64px}
+  .faq-hero{padding-bottom:24px}
+}
+@media (max-width:600px){
+  .commit-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .side-card,.side-card.sup-card{padding:22px 20px}
+}

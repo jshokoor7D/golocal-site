@@ -5,7 +5,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:34px}
 .foot-logo{height:30px;width:auto;display:block}
 .foot-tagline{margin-top:14px;font-size:.92rem;max-width:300px}
-.foot-cols{display:flex;gap:72px;flex-wrap:wrap}
+.foot-cols{display:flex;gap:56px;flex-wrap:wrap}
 .foot-head{margin-bottom:10px;font-weight:600;color:#fff}
 .foot-col ul{list-style:none}
 .foot-col li{margin-bottom:8px;font-size:.94rem}
@@ -13,6 +13,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 .foot-col a{font-weight:500}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.85rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .foot-bottom a{font-weight:600}
+footer a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 @media (max-width:940px){
   .foot-logo{height:26px}
 }
